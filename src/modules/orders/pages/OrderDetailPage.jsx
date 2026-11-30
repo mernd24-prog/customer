@@ -138,6 +138,8 @@ export default function OrderDetailPage({ orderId }) {
                   hasCancellableQuantity={hasCancellableQuantity}
                   canRequestReturn={canRequestReturn}
                   selectedItemCanReturn={selectedItemCanReturn}
+                  returnEligibleUntil={returnEligibleUntil}
+                  selectedItemReturnDeadline={selectedItemReturnDeadline}
                   getOrderItemId={getOrderItemId}
                 />
                 <OrderRequestDetails returns={visibleReturns} cancellations={visibleCancellations} items={items} visibleItems={visibleOrderItems} currency={currency} />

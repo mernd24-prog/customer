@@ -36,6 +36,8 @@ export function OrderPackageCard({
   hasCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
+  returnEligibleUntil,
+  selectedItemReturnDeadline,
   selectedOrderItem,
   getOrderItemId,
   ...itemProps
@@ -426,6 +428,8 @@ export function OrderPackageCard({
           hasCancellableQuantity={hasCancellableQuantity}
           canRequestReturn={canRequestReturn}
           selectedItemCanReturn={selectedItemCanReturn}
+          returnEligibleUntil={returnEligibleUntil}
+          selectedItemReturnDeadline={selectedItemReturnDeadline}
           getOrderItemId={getOrderItemId}
         />
       </div>

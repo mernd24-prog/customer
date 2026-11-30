@@ -37,6 +37,7 @@ import { logout } from "../modules/auth/slices/authSlice";
 import { useAuthModal } from "../modules/auth/context/AuthModalContext";
 import { notify } from "../utils/notify";
 import { fetchMe } from "../features/user/userSlice";
+import { fetchNotifications } from "../modules/notifications/slices/notificationSlice";
 import { asArray, hrefOr, keyOr, textOr } from "../utils/content";
 
 const buildCategorySlug = (name = "category") =>
@@ -184,6 +185,27 @@ export const Navbar = ({ icons: propIcons }) => {
   const currentUser = useSelector((s) => s.auth.current);
   const profileUser = useSelector((s) => s.user.current) || currentUser;
   const cartItems = useSelector((s) => s.cart.current?.items) || [];
+  const notifications = useSelector((s) => s.notification?.list) || [];
+  const isNotificationsPage = location.pathname.startsWith("/notifications");
+  const notificationSeenKey = `notification_indicator_seen_at:${
+    currentUser?.id || currentUser?._id || currentUser?.email || "current-user"
+  }`;
+  const [notificationIndicatorSeenAt, setNotificationIndicatorSeenAt] =
+    useState(0);
+  const hasUnreadNotifications =
+    !isNotificationsPage &&
+    notifications.some(
+      (notification) => {
+        const createdAt = new Date(
+          notification.createdAt || notification.created_at || 0,
+        ).getTime();
+        return (
+          !notification.read &&
+          !notification.isRead &&
+          createdAt > notificationIndicatorSeenAt
+        );
+      },
+    );
 
   const displayIcons = propIcons || navData;
 
@@ -217,6 +239,9 @@ export const Navbar = ({ icons: propIcons }) => {
 
   const accountMenuItems = withIcons([
     ...baseAccountMenuItems.map((item) => {
+      if (item.path === "/notifications") {
+        return { ...item, hasUnread: hasUnreadNotifications };
+      }
       if (item.path === "/sign-out" || item.label === "Sign Out") {
         return {
           ...item,
@@ -245,6 +270,30 @@ export const Navbar = ({ icons: propIcons }) => {
     if (currentUser) {
       dispatch(fetchMe());
     }
+  }, [currentUser, dispatch]);
+
+  useEffect(() => {
+    const seenAt = Number(window.localStorage.getItem(notificationSeenKey)) || 0;
+    setNotificationIndicatorSeenAt(seenAt);
+  }, [notificationSeenKey]);
+
+  useEffect(() => {
+    if (!isNotificationsPage) return;
+
+    const seenAt = Date.now();
+    window.localStorage.setItem(notificationSeenKey, String(seenAt));
+    setNotificationIndicatorSeenAt(seenAt);
+  }, [isNotificationsPage, notificationSeenKey]);
+
+  useEffect(() => {
+    if (!currentUser) return undefined;
+
+    const refreshNotifications = () =>
+      dispatch(fetchNotifications({ params: { page: 1, limit: 20 } }));
+
+    refreshNotifications();
+    const intervalId = window.setInterval(refreshNotifications, 60_000);
+    return () => window.clearInterval(intervalId);
   }, [currentUser, dispatch]);
 
   useEffect(() => {
@@ -457,17 +506,26 @@ export const Navbar = ({ icons: propIcons }) => {
                 showChevron
                 icon={
                   <div className="flex items-center gap-2.5">
-                    <img
-                      loading="lazy"
-                      width="400"
-                      height="400"
-                      src={profileAvatar}
-                      alt=""
-                      className="h-8 w-8 rounded-full object-cover min-[375px]:h-9 min-[375px]:w-9 md:h-10 md:w-10"
-                      onError={(event) => {
-                        event.currentTarget.src = "/image/png/person.png";
-                      }}
-                    />
+                    <span className="relative inline-flex shrink-0">
+                      <img
+                        loading="lazy"
+                        width="400"
+                        height="400"
+                        src={profileAvatar}
+                        alt=""
+                        className="h-8 w-8 rounded-full object-cover min-[375px]:h-9 min-[375px]:w-9 md:h-10 md:w-10"
+                        onError={(event) => {
+                          event.currentTarget.src = "/image/png/person.png";
+                        }}
+                      />
+                      {hasUnreadNotifications && (
+                        <span
+                          aria-label="Unread notifications"
+                          title="You have unread notifications"
+                          className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#CE9F2D]"
+                        />
+                      )}
+                    </span>
 
                     <span className="hidden min-w-0 flex-col text-left leading-tight lg:flex">
                       <span className="max-w-[130px] truncate text-[16px] font-bold text-[#2E2E2E]">
