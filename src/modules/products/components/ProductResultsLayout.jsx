@@ -104,7 +104,7 @@ export default function ProductResultsLayout({
     <>
       {" "}
       <ActiveFilterChips filters={filters} onRemove={onRemoveFilter} />{" "}
-      <div className="flex items-start gap-8 w-full my-8 ">
+      <div className="flex items-start gap-8 w-full mb-8 ">
         {" "}
         {/* Hide desktop filter completely on empty state */}{" "}
         {shouldShowFilters && (

@@ -42,7 +42,7 @@ export function SubCategoryStrip({ categories = [], loading }) {
                   to={CUSTOMER_ROUTES.category(category.key)}
                   className="group w-[80px] shrink-0 text-center"
                 >
-                  <div className="relative flex h-[90px] w-[82px] items-center justify-center overflow-hidden rounded-[20px] border-b-[6px] border-[#d1b165] bg-[#F0F1FA] p-2 transition-colors duration-200 group-hover:bg-[#E7E9F8]">
+                  <div className="relative flex h-[85px] w-[82px] items-center justify-center overflow-hidden rounded-[15px] border-b-[6px] border-[#d1b165] bg-[#F0F1FA] p-2 transition-colors duration-200 group-hover:bg-[#E7E9F8]">
                     {category.image ? (
                       <img
                         width="400"
