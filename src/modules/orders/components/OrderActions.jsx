@@ -8,6 +8,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { useSupportController } from "../../support/controllers/useSupportController";
+import { formatDate } from "../utils/orderItems";
 
 
 import DynamicButton from "../../../components/ui/button/button.jsx";
@@ -23,6 +24,8 @@ export default function OrderActions({
   hasCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
+  returnEligibleUntil,
+  selectedItemReturnDeadline,
   getOrderItemId,
 }) {
   const { handleOpenRaiseTicketModal } = useSupportController();
@@ -37,8 +40,14 @@ export default function OrderActions({
   const hasReturnAction =
     (Boolean(selectedOrderItem) && Boolean(selectedItemCanReturn)) ||
     (!selectedOrderItem && Boolean(canRequestReturn));
+  const returnDeadline = selectedOrderItem
+    ? selectedItemReturnDeadline
+    : returnEligibleUntil;
+  const formattedReturnDeadline = hasReturnAction && returnDeadline
+    ? formatDate(returnDeadline)
+    : "";
 const buttonClass =
-  "flex min-h-11 w-full min-w-0 flex-row items-center justify-center gap-2 rounded-lg border border-[#E9DFC8] bg-white px-3 py-2 text-xs font-semibold !text-[#51545A] transition-all duration-200 hover:bg-[#F5F0E7] hover:!text-[#1B1D60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CE9F2D] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-2 sm:py-1"; 
+  "flex min-h-11 w-full min-w-0 flex-row items-center justify-center gap-2 rounded-lg border border-[#E9DFC8] bg-white px-3 py-2 text-xs font-semibold !text-[#51545A] transition-all duration-200 hover:bg-[#F5F0E7] hover:!text-[#1B1D60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CE9F2D] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-2 sm:py-1";
   const iconClass = "shrink-0";
   const textClass = "min-w-0 truncate";
 
@@ -97,7 +106,14 @@ const buttonClass =
         className={buttonClass}
       >
         <RotateCcw size={15} className={iconClass} />
-        <span className={textClass}>Request Return</span>
+        <span className={textClass}>
+          Request Return
+          {formattedReturnDeadline && (
+            <span className="ml-1 font-normal text-[#737783]">
+              · Eligible until {formattedReturnDeadline}
+            </span>
+          )}
+        </span>
       </DynamicButton>,
     );
   }
@@ -143,11 +159,13 @@ const buttonClass =
   ];
 
  return (
-  <div
-  className="grid w-full min-w-0 grid-cols-1 gap-2 border-t border-[#E9DFC8] bg-white p-3 sm:grid-cols-[repeat(var(--action-count),minmax(0,1fr))] sm:gap-0 sm:bg-white sm:p-0 sm:divide-x sm:divide-[#EAE6DC]"
-  style={{ "--action-count": allActions.length }}
->
-  {allActions}
-</div>
+  <div className="border-t border-[#E9DFC8] bg-white">
+    <div
+      className="grid w-full min-w-0 grid-cols-1 gap-2 p-3 sm:grid-cols-[repeat(var(--action-count),minmax(0,1fr))] sm:gap-0 sm:bg-white sm:p-0 sm:divide-x sm:divide-[#EAE6DC]"
+      style={{ "--action-count": allActions.length }}
+    >
+      {allActions}
+    </div>
+  </div>
 );
 }

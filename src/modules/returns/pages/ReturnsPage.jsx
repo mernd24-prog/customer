@@ -60,7 +60,7 @@ function ReturnRequestPage({ orderId }) {
   return (
     <>
       <Seo title="Request Return | Sam Global" />
-      <div className="mx-auto w-full min-w-0 max-w-3xl px-0 pt-3 pb-0 sm:pt-4 lg:pt-0">
+      <div className="mx-auto my-6 w-full min-w-0 max-w-3xl px-0 sm:my-8 lg:my-10">
         <Link
           to="/orders"
           className=" mt-2 mb-2 inline-flex min-h-8 items-center gap-2 text-xs font-semibold text-[#5E6472] transition-colors duration-200 hover:text-[#1B1D60] sm:mb-4 sm:text-sm lg:mb-6"

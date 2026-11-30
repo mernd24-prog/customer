@@ -1,3 +1,5 @@
+import { isReplacementOrder } from "../utils/replacementPresentation";
+import OrderRequestDetails from "../components/OrderRequestDetails";
 import CancelOrderModal from "../components/CancelOrderModal";
 import ApiState from "../../../components/ui/ApiState";
 import { SKELETON_PRESETS } from "../../../components/ui/skeleton/skeletonPresets";
@@ -102,6 +104,7 @@ export default function OrderDetailPage({ orderId }) {
               sidebarClass="w-full lg:w-[320px] xl:w-[350px] 2xl:w-[380px]"
               mainClass=" w-full flex min-w-0 flex-1 flex-col"
               mainContent={
+                <>
                 <OrderItemsSection
                   items={visibleOrderItems}
                   order={order}
@@ -136,13 +139,22 @@ export default function OrderDetailPage({ orderId }) {
                   hasCancellableQuantity={hasCancellableQuantity}
                   canRequestReturn={canRequestReturn}
                   selectedItemCanReturn={selectedItemCanReturn}
+                  returnEligibleUntil={returnEligibleUntil}
+                  selectedItemReturnDeadline={selectedItemReturnDeadline}
                   getOrderItemId={getOrderItemId}
                 />
+                <OrderRequestDetails returns={visibleReturns} cancellations={visibleCancellations} items={items} visibleItems={visibleOrderItems} currency={currency} />
+                </>
               }
               sidebarContent={
                 (subtotal !== undefined || items.length > 0) && (
                   <div className="flex flex-col gap-4">
-                    <OrderPaymentSummary
+                    {isReplacementOrder(order) ? (
+                      <section className="rounded-lg border border-[#E7D9B8] bg-[#FFFDF8] p-5">
+                        <h3 className="font-semibold text-[#1F2430]">Replacement order</h3>
+                        <p className="mt-2 text-sm text-[#6F7480]">This item replaces your original purchase. No additional payment is required.</p>
+                      </section>
+                    ) : <OrderPaymentSummary
                       variant="order"
                       cancellations={visibleCancellations}
                       subtotal={subtotal}
@@ -165,7 +177,7 @@ export default function OrderDetailPage({ orderId }) {
                       currency={currency}
                       formatMoney={formatMoney}
                       asNumber={asNumber}
-                    />
+                    />}
                     {(() => {
                       const globalDocuments = (
                         downloadableDocuments || []

@@ -1,3 +1,4 @@
+import { isReplacementOrder } from "../utils/replacementPresentation";
 import { canRetryOrderPayment } from "../utils/paymentRetry";
 import { useMemo } from "react";
 import OrderActions from "./OrderActions";
@@ -36,6 +37,8 @@ export function OrderPackageCard({
   hasCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
+  returnEligibleUntil,
+  selectedItemReturnDeadline,
   selectedOrderItem,
   getOrderItemId,
   ...itemProps
@@ -346,6 +349,7 @@ export function OrderPackageCard({
                 <OrderItemCard
                   item={item}
                   {...itemProps}
+                  order={order}
                   compact
                   shipment={shipment}
                   isCancelled={isCancelled}
@@ -371,6 +375,7 @@ export function OrderPackageCard({
 
                 <div className="min-w-0 rounded-lg border border-[#E7D9B8] bg-[#FAF6EE] p-3 sm:p-4 md:p-5">
                   <OrderTimeline
+                    isReplacement={isReplacementOrder(order)}
                     isCancelled={isCancelled}
                     isReturned={Boolean(resolvedGroupReturn)}
                     groupCancellation={groupCancellation}
@@ -426,6 +431,8 @@ export function OrderPackageCard({
           hasCancellableQuantity={hasCancellableQuantity}
           canRequestReturn={canRequestReturn}
           selectedItemCanReturn={selectedItemCanReturn}
+          returnEligibleUntil={returnEligibleUntil}
+          selectedItemReturnDeadline={selectedItemReturnDeadline}
           getOrderItemId={getOrderItemId}
         />
       </div>
