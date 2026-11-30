@@ -70,7 +70,7 @@ export default function PromoCampaignCarousel({
     <section
       className={`full-banner relative w-full overflow-hidden bg-transparent sm:bg-[linear-gradient(135deg,_#FFF4D6_0%,_#FAF6EE_50%,_#F2EADC_100%)] ${className}`}
     >
-      <div className="relative z-10 customer-container !px-0 !py-0 sm:!px-4 sm:!py-4 lg:!py-5">
+      <div className="relative z-10 customer-container ">
         <div className="group/carousel relative">
           <CustomSwiper
             showNavigation

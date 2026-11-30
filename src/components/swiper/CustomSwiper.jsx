@@ -56,10 +56,10 @@ export default function CustomSwiper({
     setIsBeginning(Boolean(swiper.isBeginning));
     setIsEnd(Boolean(swiper.isEnd));
 
-    const canOverflow =
-      Boolean(swiper.params?.loop) ||
-      (Array.isArray(swiper.snapGrid) && swiper.snapGrid.length > 1) ||
-      (Array.isArray(swiper.slides) && swiper.slides.length > 1);
+    const canOverflow = Boolean(swiper.params?.loop) ||
+      (swiper.params?.watchOverflow
+        ? !swiper.isLocked
+        : Number(swiper.virtualSize) > Number(swiper.size) + 1);
 
     setHasOverflow(Boolean(canOverflow));
 

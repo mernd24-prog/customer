@@ -471,7 +471,7 @@ export const Navbar = ({ icons: propIcons }) => {
                 <ShoppingCart className="h-4 w-4 fill-current md:h-5 md:w-5" />
 
                 {cartItemCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-[#CE9F2D] px-1 text-xs font-extrabold leading-none text-white shadow-sm">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border-[1.5px] border-white bg-[#CE9F2D] px-0.5 text-[10px] font-extrabold leading-none text-white shadow-sm md:-right-1.5 md:-top-1.5 md:h-[18px] md:min-w-[18px] md:border-2 md:px-1 md:text-[11px]">
                     {cartItemCount > 99 ? "99+" : cartItemCount}
                   </span>
                 )}
@@ -491,7 +491,7 @@ export const Navbar = ({ icons: propIcons }) => {
                 <Heart className="h-4 w-4 fill-current md:h-5 md:w-5" />
 
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-[#CE9F2D] px-1 text-xs font-extrabold leading-none text-white shadow-sm">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border-[1.5px] border-white bg-[#CE9F2D] px-0.5 text-[10px] font-extrabold leading-none text-white shadow-sm md:-right-1.5 md:-top-1.5 md:h-[18px] md:min-w-[18px] md:border-2 md:px-1 md:text-[11px]">
                     {wishlistCount > 99 ? "99+" : wishlistCount}
                   </span>
                 )}
