@@ -45,6 +45,8 @@ function OrderItemsSection({
   hasCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
+  returnEligibleUntil,
+  selectedItemReturnDeadline,
   getOrderItemId,
   ...itemProps
 }) {
@@ -333,6 +335,8 @@ function OrderItemsSection({
     hasCancellableQuantity={hasCancellableQuantity}
     canRequestReturn={canRequestReturn}
     selectedItemCanReturn={selectedItemCanReturn}
+    returnEligibleUntil={returnEligibleUntil}
+    selectedItemReturnDeadline={selectedItemReturnDeadline}
     selectedOrderItem={selectedOrderItem}
     getOrderItemId={getOrderItemId}
     {...itemProps}

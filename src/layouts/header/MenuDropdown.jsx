@@ -17,7 +17,12 @@ function MenuItem({ item }) {
         className={`flex w-full items-center justify-start gap-3 px-4 py-3 text-left text-sm font-semibold text-[var(--customer-ink)] transition-all duration-300 ease-in-out hover:bg-[var(--customer-gold-soft)] hover:text-[var(--customer-navy)] ${item.isLast ? "border-t border-[var(--customer-border)]" : ""}`}
       >
         {item.icon && (
-          <span className="text-[var(--customer-gold-dark)]">{item.icon}</span>
+          <span className="relative text-[var(--customer-gold-dark)]">
+            {item.icon}
+            {item.hasUnread && (
+              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[var(--customer-gold)]" />
+            )}
+          </span>
         )}
         <span>{item.label}</span>
       </a>
@@ -45,7 +50,12 @@ function MenuItem({ item }) {
       className={`flex w-full items-center justify-start gap-3 px-4 py-3 text-left text-sm font-semibold text-[var(--customer-ink)] transition-all duration-300 ease-in-out hover:bg-[var(--customer-gold-soft)] hover:text-[var(--customer-navy)] ${item.isLast ? "border-t border-[var(--customer-border)]" : ""}`}
     >
       {item.icon && (
-        <span className="text-[var(--customer-gold-dark)]">{item.icon}</span>
+        <span className="relative text-[var(--customer-gold-dark)]">
+          {item.icon}
+          {item.hasUnread && (
+            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[var(--customer-gold)]" />
+          )}
+        </span>
       )}
       <span>{item.label}</span>
     </Link>
