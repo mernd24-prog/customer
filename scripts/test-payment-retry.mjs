@@ -10,5 +10,5 @@ for (const status of ['cancelled', 'shipped', 'fulfilled', 'refunded', 'on_hold'
   assert.equal(canRetryOrderPayment({ status, payment_status: 'failed' }), false);
 }
 assert.equal(canRetryOrderPayment({ status: 'pending_payment', payment_provider: 'cod' }), false);
-assert.equal(canRetryOrderPayment({ status: 'confirmed', payment_status: 'initiated' }), false);
+assert.equal(canRetryOrderPayment({ status: 'confirmed', payment_status: 'initiated' }), true);
 console.log('PASS: payment retry follows unpaid online payment state and excludes paid, COD and closed orders.');

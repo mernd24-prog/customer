@@ -1,3 +1,4 @@
+import OrderRequestDetails from "../components/OrderRequestDetails";
 import CancelOrderModal from "../components/CancelOrderModal";
 import ApiState from "../../../components/ui/ApiState";
 import { SKELETON_PRESETS } from "../../../components/ui/skeleton/skeletonPresets";
@@ -102,6 +103,7 @@ export default function OrderDetailPage({ orderId }) {
               sidebarClass="w-full lg:w-[320px] xl:w-[350px] 2xl:w-[380px]"
               mainClass=" w-full flex min-w-0 flex-1 flex-col"
               mainContent={
+                <>
                 <OrderItemsSection
                   items={visibleOrderItems}
                   order={order}
@@ -138,6 +140,8 @@ export default function OrderDetailPage({ orderId }) {
                   selectedItemCanReturn={selectedItemCanReturn}
                   getOrderItemId={getOrderItemId}
                 />
+                <OrderRequestDetails returns={visibleReturns} cancellations={visibleCancellations} items={items} visibleItems={visibleOrderItems} currency={currency} />
+                </>
               }
               sidebarContent={
                 (subtotal !== undefined || items.length > 0) && (

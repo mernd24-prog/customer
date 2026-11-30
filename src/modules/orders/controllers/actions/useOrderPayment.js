@@ -32,7 +32,14 @@ export function useOrderPayment({ orderId, order, userState }) {
       );
       const payment = paymentPayload(paymentResult);
       if (['authorized', 'captured'].includes(String(payment?.status || '').toLowerCase())) {
-        navigate(`/payment/${payment.status === 'captured' ? 'success' : 'failed'}?orderId=${orderId}${payment.status === 'captured' ? '' : '&reason=pending_confirmation'}`);
+        const result = await dispatch(fetchOrderById({ orderId })).unwrap();
+        const current = result?.data?.order || result?.data?.data?.order ||
+          result?.data?.data || result?.order || result?.data || result;
+        const confirmed = String(current?.paymentStatus || current?.payment_status || '').toLowerCase() === 'captured' &&
+          !['pending_payment', 'payment_failed'].includes(getOrderStatus(current));
+        navigate(confirmed
+          ? `/payment/success?orderId=${orderId}`
+          : `/payment/failed?orderId=${orderId}&reason=pending_confirmation`);
         return;
       }
       await openRazorpayCheckout({

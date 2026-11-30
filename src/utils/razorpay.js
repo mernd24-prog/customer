@@ -23,22 +23,32 @@ export const loadRazorpayCheckout = () => {
   if (razorpayScriptPromise) return razorpayScriptPromise;
 
   razorpayScriptPromise = new Promise((resolve, reject) => {
-    const existing = document.querySelector(`script[src="${RAZORPAY_CHECKOUT_SCRIPT}"]`);
-    const handleLoad = () => {
-      if (window.Razorpay) resolve(window.Razorpay);
-      else reject(new Error("Razorpay checkout could not be loaded."));
-    };
-    if (existing) {
-      existing.addEventListener("load", handleLoad, { once: true });
-      existing.addEventListener("error", () => reject(new Error("Razorpay checkout could not be loaded.")), { once: true });
-      return;
+    let script = document.querySelector(`script[src="${RAZORPAY_CHECKOUT_SCRIPT}"]`);
+    const existing = Boolean(script);
+    if (!script) {
+      script = document.createElement("script");
+      script.src = RAZORPAY_CHECKOUT_SCRIPT;
+      script.async = true;
     }
-    const script = document.createElement("script");
-    script.src = RAZORPAY_CHECKOUT_SCRIPT;
-    script.async = true;
-    script.onload = handleLoad;
-    script.onerror = () => { script.remove(); reject(new Error("Razorpay checkout could not be loaded.")); };
-    document.body.appendChild(script);
+    const cleanup = () => {
+      clearTimeout(timeout);
+      script.removeEventListener("load", handleLoad);
+      script.removeEventListener("error", handleError);
+    };
+    const handleError = () => {
+      cleanup();
+      script.remove();
+      reject(new Error("Razorpay checkout could not be loaded. Please try again."));
+    };
+    const handleLoad = () => {
+      if (!window.Razorpay) return handleError();
+      cleanup();
+      resolve(window.Razorpay);
+    };
+    const timeout = setTimeout(handleError, 15000);
+    script.addEventListener("load", handleLoad, { once: true });
+    script.addEventListener("error", handleError, { once: true });
+    if (!existing) document.body.appendChild(script);
   }).catch(error => { razorpayScriptPromise = undefined; throw error; });
 
   return razorpayScriptPromise;

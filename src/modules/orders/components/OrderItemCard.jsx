@@ -1,3 +1,4 @@
+import { returnVisitSchedule } from "../utils/orderRequestDetails";
 import { cancellationRequesterLabel } from "../../../utils/cancellationRequester";
 import { Link } from "react-router-dom";
 import { Package, ExternalLink } from "lucide-react";
@@ -220,7 +221,12 @@ export function OrderItemCard({
     return null;
   };
 
-  const deliveryDateStr = getEstimatedDeliveryDateStr();
+  const returnVisit = returnDetails ? returnVisitSchedule(returnDetails) : null;
+  const hasReturnRequest = isReturned || Boolean(returnDetails);
+  const deliveryDateStr = isCancelled ? null : hasReturnRequest
+    ? (returnVisit ? formatDeliveryDateTime(returnVisit.value) : null)
+    : delivered ? null : getEstimatedDeliveryDateStr();
+  const deliveryDateLabel = returnVisit?.label || "Expected by";
 
   const cancellationId =
     cancellationDetails?.requestNumber ||
@@ -460,14 +466,14 @@ export function OrderItemCard({
             {deliveryDateStr ? (
               <p className="mt-2.5 break-words text-xs leading-5 font-medium text-[#6F7480] sm:mt-2">
                 {" "}
-                Expected by{" "}
+                {deliveryDateLabel}{" "}
                 <span className="font-semibold text-[#1F2430]">
                   {deliveryDateStr}
                 </span>
               </p>
-            ) : eta !== undefined && eta !== null && eta !== "" ? (
+            ) : !isCancelled && !hasReturnRequest && !delivered && eta !== undefined && eta !== null && eta !== "" ? (
               <p className="mt-2 text-xs font-medium text-[#6F7480]">
-                Expected by{" "}
+                {deliveryDateLabel}{" "}
                 <span className="font-semibold text-[#1F2430]">
                   {eta} {Number(eta) === 1 ? "day" : "days"}
                 </span>
@@ -540,7 +546,7 @@ export function OrderItemCard({
           {deliveryDateStr && (
             <p className="mt-2.5 break-words text-xs leading-5 font-medium text-[#6F7480] sm:mt-2">
               {" "}
-              Expected by{" "}
+              {deliveryDateLabel}{" "}
               <span className="font-semibold text-[#1F2430]">
                 {deliveryDateStr}
               </span>

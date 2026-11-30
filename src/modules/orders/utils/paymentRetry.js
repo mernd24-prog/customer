@@ -5,5 +5,5 @@ export function canRetryOrderPayment(order = {}, fallbackStatus = '') {
   if (provider && !['razorpay'].includes(provider)) return false;
   if (['captured', 'paid', 'authorized', 'refunded', 'partially_refunded'].includes(payment)) return false;
   if (['pending_payment', 'payment_failed'].includes(status)) return true;
-  return status === 'confirmed' && payment === 'failed';
+  return status === 'confirmed' && ['initiated', 'failed'].includes(payment);
 }
