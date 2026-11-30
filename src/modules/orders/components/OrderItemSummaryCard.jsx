@@ -1,3 +1,4 @@
+import { isReplacementOrder, replacementStatus, replacementDescription } from "../utils/replacementPresentation";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -27,6 +28,8 @@ export default function OrderItemSummaryCard({
   order,
   item,
   onReviewClick,
+  status: suppliedStatus,
+  returns = [],
   locallyReviewedProducts = new Set(),
 }) {
   const [hoverStar, setHoverStar] = useState(0);
@@ -52,13 +55,16 @@ export default function OrderItemSummaryCard({
       ? order.shipments
       : [];
 
-  const itemStatus = resolveOrderItemDisplayStatus(
+  const replacement = isReplacementOrder(order);
+  const resolvedStatus = suppliedStatus || resolveOrderItemDisplayStatus(
     item,
     getOrderStatus(order),
     shipments,
     [],
     order?.relations?.cancellations || order?.cancellations || [],
+    returns,
   );
+  const itemStatus = replacement ? replacementStatus(resolvedStatus) : resolvedStatus;
 
   const orderedQuantity = Math.max(Number(item.quantity || 0), 0);
 
@@ -81,7 +87,7 @@ export default function OrderItemSummaryCard({
 
   let statusDotColor = "bg-[#FF9F00]";
 
-  if (["delivered", "completed"].includes(status)) {
+  if (["delivered", "completed", "replaced"].includes(status)) {
     statusDotColor = "bg-[#26A541]";
   } else if (
     isPaymentFailed ||
@@ -120,7 +126,9 @@ export default function OrderItemSummaryCard({
   const statusLabel = humanizeOrderStatus(itemStatus, "Processing");
   const orderDate = formatOrderDate(createdAt);
 
-  const statusDescription =
+  const statusDescription = replacement || status.startsWith("replacement_")
+    ? replacementDescription(replacementStatus(status))
+    : status === "replaced" ? "Your item has been replaced." :
     status === "cancellation_requested"
       ? "Your cancellation request is awaiting review."
       : status === "cancellation_approved"
@@ -274,8 +282,9 @@ export default function OrderItemSummaryCard({
 
         <div className="col-span-2 flex min-w-0 flex-col items-start justify-start">
           <span className="text-base font-extrabold tracking-tight text-[#1F2430] sm:text-lg">
-            {formatMoney(itemTotal, currency)}
+            {replacement ? "Replacement" : formatMoney(itemTotal, currency)}
           </span>
+          {replacement && <span className="text-xs text-[#6F7480]">No additional charge</span>}
         </div>
 
         <div className="col-span-4 flex min-w-0 items-start justify-start gap-2 lg:col-span-3">

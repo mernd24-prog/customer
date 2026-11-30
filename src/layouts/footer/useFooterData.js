@@ -6,7 +6,7 @@
  */
 
 import { useMemo } from "react";
-import { SELLER_LOGIN_URL } from "../../config/seller";
+import { SELLER_LOGIN_URL } from "../../config/externalUrls";
 import { useSelector } from "react-redux";
 
 import { useCmsRecord } from "../../hooks/useCmsRecord";

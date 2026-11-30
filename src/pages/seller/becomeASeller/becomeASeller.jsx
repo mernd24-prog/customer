@@ -28,7 +28,7 @@ import ShowMoreText from "../../../utils/showMore";
 
 import { useCmsRecord } from "../../../hooks/useCmsRecord";
 import { FALLBACK_SELLER_PAGE } from "../../../data/fallbackCmsData";
-import { SELLER_LOGIN_URL } from "../../../config/seller";
+import { SELLER_LOGIN_URL } from "../../../config/externalUrls";
 import { sellerStorySlug } from "./SellerStoryDetailPage";
 
 const benefitIcons = [

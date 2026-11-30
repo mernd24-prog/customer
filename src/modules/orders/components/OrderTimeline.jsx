@@ -14,6 +14,7 @@ import {
 import { formatDate } from "../utils/orderItems";
 
 export function OrderTimeline({
+  isReplacement = false,
   isCancelled,
   isReturned,
   groupCancellation,
@@ -145,7 +146,9 @@ export function OrderTimeline({
                       : "text-[#6F7480]"
                   }`}
                 >
-                  {step.label}
+                  {isReplacement && !stepsToRender
+                  ? ({ confirmed: "Replacement being prepared", shipped: "Replacement dispatched", in_transit: "Replacement in transit", delivered: "Replaced" }[step.status] || step.label)
+                  : step.label}
                 </p>
 
                 {isCompleted && displayTime && (
@@ -294,7 +297,9 @@ export function OrderTimeline({
                   isCompleted ? "text-[#2E2E2E]" : "text-[#6F7480]"
                 }`}
               >
-                {step.label}
+                {isReplacement && !stepsToRender
+                  ? ({ confirmed: "Replacement being prepared", shipped: "Replacement dispatched", in_transit: "Replacement in transit", delivered: "Replaced" }[step.status] || step.label)
+                  : step.label}
               </p>
 
               {isCompleted ? (

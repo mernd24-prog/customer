@@ -1,3 +1,4 @@
+import { isReplacementOrder } from "../utils/replacementPresentation";
 import { returnVisitSchedule } from "../utils/orderRequestDetails";
 import { cancellationRequesterLabel } from "../../../utils/cancellationRequester";
 import { Link } from "react-router-dom";
@@ -53,6 +54,7 @@ export function OrderItemCard({
   cancellationDetails,
   returnDetails,
 }) {
+  const replacementOrder = isReplacementOrder(order);
   const productPath =
     getItemProductPath?.(item) || getOrderItemProductPath(item);
 
@@ -483,7 +485,7 @@ export function OrderItemCard({
             <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-2 text-xs font-semibold text-[#1F2430] sm:mt-2">
               {" "}
               <p className="text-lg font-bold text-[#1F2430]">
-                {formatMoney(getCustomerItemLineTotal(item), currency)}
+                {replacementOrder ? "Replacement · No additional charge" : formatMoney(getCustomerItemLineTotal(item), currency)}
               </p>
               <span className="inline-flex items-center gap-1 rounded-full border border-[#E4DDCF]/80 bg-[#FAF6EE] px-2.5 py-0.5">
                 <span className="font-normal text-[#6F7480]">Qty:</span>{" "}
@@ -555,10 +557,10 @@ export function OrderItemCard({
 
           <div className="mt-2">
             <p className="text-lg font-extrabold text-[#1F2430] sm:text-xl">
-              {formatMoney(getCustomerItemLineTotal(item), currency)}
+              {replacementOrder ? "Replacement · No additional charge" : formatMoney(getCustomerItemLineTotal(item), currency)}
             </p>
             <p className="mt-0.5 text-xs font-base text-[#6F7480]">
-              Inclusive of all taxes
+              {replacementOrder ? "Replacement for your original purchase" : "Inclusive of all taxes"}
             </p>
           </div>
 

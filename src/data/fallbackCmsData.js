@@ -1,4 +1,4 @@
-import { SELLER_LOGIN_URL } from "../config/seller";
+import { SELLER_LOGIN_URL } from "../config/externalUrls";
 
 const image = (url, alt = "") => ({ url, alt });
 

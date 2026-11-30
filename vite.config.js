@@ -1,8 +1,25 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const customerEnv = loadEnv(mode, fileURLToPath(new URL(".", import.meta.url)), "VITE_");
+  // Only this public key is read from Admin; no other Admin settings are exposed.
+  const adminEnv = loadEnv(mode, fileURLToPath(new URL("../Admin", import.meta.url)), "SELLER_LOGIN_URL");
+  const sellerLoginUrl = process.env.SELLER_LOGIN_URL || adminEnv.SELLER_LOGIN_URL || customerEnv.VITE_SELLER_LOGIN_URL;
+  const apiBaseUrl = process.env.VITE_API_BASE_URL || customerEnv.VITE_API_BASE_URL;
+  if (!sellerLoginUrl || !/^https?:\/\//i.test(sellerLoginUrl)) {
+    throw new Error("Set SELLER_LOGIN_URL to an http(s) URL in Admin/.env (or VITE_SELLER_LOGIN_URL for a standalone customer build).");
+  }
+  if (!apiBaseUrl || !/^https?:\/\//i.test(apiBaseUrl)) {
+    throw new Error("Set VITE_API_BASE_URL to an http(s) URL in customer/.env.");
+  }
+  const apiOrigin = new URL(apiBaseUrl).origin;
+  return {
+  define: {
+    "import.meta.env.VITE_SELLER_LOGIN_URL": JSON.stringify(sellerLoginUrl),
+  },
   // Remove repeated third-party license comments from emitted bundles.
   // Vite's esbuild minifier remains responsible for production JavaScript.
   esbuild: {
@@ -100,7 +117,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://45.195.90.183:4000",
+        target: apiOrigin,
         changeOrigin: true
       },
     },
@@ -108,7 +125,7 @@ export default defineConfig({
   preview: {
     proxy: {
       "/api": {
-        target: "http://45.195.90.183:4000",
+        target: apiOrigin,
         changeOrigin: true
       },
     },
@@ -117,7 +134,8 @@ export default defineConfig({
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
       "Cross-Origin-Opener-Policy": "same-origin",
-      "Content-Security-Policy": "default-src 'self' http://45.195.90.183:4000 https: data: blob: 'unsafe-inline' 'unsafe-eval'",
+      "Content-Security-Policy": `default-src 'self' ${apiOrigin} https: data: blob: 'unsafe-inline' 'unsafe-eval'`,
     }
   }
+  };
 });
