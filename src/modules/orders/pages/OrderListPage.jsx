@@ -234,6 +234,7 @@ export default function OrderListPage({ returnOnly = false }) {
                         : "Search by order ID, product name or tracking number"
                     }
                     className="w-full sm:max-w-[640px]"
+                    inputClassName="truncate"
                     showButton={false}
                   />
 

@@ -32,7 +32,7 @@ export default function PageHeroBanner({
   cta,
   bottomContent,
   theme = "navy",
-  minHeightClass = "min-h-[570px] lg:min-h-[780px]",
+  minHeightClass = "min-h-[420px] sm:min-h-[570px] lg:min-h-[780px]",
   className = "",
   badgeClassName = "",
   titleClassName = "",
@@ -73,7 +73,7 @@ export default function PageHeroBanner({
 
       <div
         className={cn(
-          "customer-container relative z-20 flex items-center py-12 sm:py-16",
+          "customer-container relative z-20 flex items-center py-8 sm:py-16",
           minHeightClass,
         )}
       >

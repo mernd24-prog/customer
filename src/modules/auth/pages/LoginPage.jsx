@@ -28,9 +28,6 @@ export default function LoginPage() {
 
   const isDisabled = loading || googleLoading;
 
-  const buttonBase =
-    "flex h-10 sm:h-11 md:h-12 w-full items-center justify-center gap-2 rounded-lg px-3 sm:px-4 text-xs sm:text-sm md:text-sm lg:text-base font-semibold tracking-normal sm:tracking-[0.2px] transition-colors duration-200 shadow-none sm:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 disabled:cursor-not-allowed disabled:opacity-60";
-
   return (
     <>
       <Seo

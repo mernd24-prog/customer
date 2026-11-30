@@ -22,8 +22,8 @@ const HeroSwiper = memo(({ slides }) => {
       autoplay={AUTOPLAY_CONFIG}
       showNavigation={false}
       showPagination
-      containerClassName="h-full w-full"
-      className="h-full w-full"
+      containerClassName="h-full min-h-[400px] w-full sm:min-h-[500px] md:min-h-[540px] lg:min-h-[600px] xl:min-h-[650px]"
+      className="!h-[400px] w-full sm:!h-[500px] md:!h-[540px] lg:!h-[600px] xl:!h-[650px] [&_.swiper-wrapper]:!h-full [&_.swiper-slide]:!h-full"
       paginationClassName="hero-banner-pagination"
     >
       {slideList.map((slide, index) => (

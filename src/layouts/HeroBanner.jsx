@@ -65,7 +65,7 @@ const HeroBanner = memo(() => {
   const slides = cmsSlides?.length ? cmsSlides : FALLBACK_HERO_SLIDES;
 
   return (
-    <section className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] flex h-[460px] w-screen items-center overflow-hidden bg-[#1B1D60] sm:h-[500px] md:h-[540px] lg:h-[600px] xl:h-[650px]">
+    <section className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] flex h-[400px] w-screen items-center overflow-hidden bg-[#1B1D60] sm:h-[500px] md:h-[540px] lg:h-[600px] xl:h-[650px]">
       <HeroSwiper slides={slides} />
 
       <div className="pointer-events-none absolute right-0 top-0 z-20 h-full w-1/2 bg-gradient-to-l from-black/20 to-transparent" />

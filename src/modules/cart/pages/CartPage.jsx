@@ -80,20 +80,6 @@ export default function CartPage() {
     currentUser,
   } = useCart();
 
-  const savedCardClass =
-    "relative cursor-pointer overflow-hidden rounded-[18px] border border-border bg-white px-4 py-4 shadow-[0_12px_32px_rgba(31,36,48,0.06)] transition-all duration-300 ease-in-out  hover:border-gold/50 hover:shadow-[0_18px_45px_rgba(31,36,48,0.1)] sm:px-5";
-  const savedCardStripClass = "absolute left-0 top-0 h-full w-1  ";
-  const savedCardContentClass =
-    "flex min-w-0 flex-col gap-4 pl-2 sm:flex-row sm:items-center sm:justify-between";
-  const savedCardInfoClass = "flex min-w-0 items-center gap-4";
-  const savedCardImageWrapperClass =
-    "flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-cream ring-1 ring-border sm:h-20 sm:w-20 object-top";
-  const savedCardActionClass =
-    "flex shrink-0 flex-col items-stretch gap-2 sm:min-w-[150px] sm:items-end";
-  const savedCardLabelClass =
-    "hidden text-xs font-semibold uppercase text-muted sm:block";
-  const moveToCartButtonClass =
-    "h-9 w-full border-gold/40 px-4 text-xs font-bold text-ink sm:w-auto";
   const stockBlockedItems = selectedItems.filter((item) => {
     if (item?.stock === null || item?.stock === undefined) return false;
     const stock = Number(item.stock);

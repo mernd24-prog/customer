@@ -262,17 +262,18 @@ export default function ContactUs() {
                           onClick={() => handleInquirySelect(inquiry)}
                           aria-pressed={isSelected}
                           variant={isSelected ? "contactChipActive" : "contactChip"}
+                          className="!h-auto !min-h-11 !w-full !min-w-0 !justify-start !gap-2 !whitespace-normal !px-2 !py-2 sm:!justify-center sm:!px-3"
                         >
                           <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
                               isSelected
                                 ? "bg-white text-[#B98212] shadow-xs"
                                 : "bg-[#F5F6FA] text-[#171B65] group-hover:bg-white group-hover:text-[#B98212]"
                             }`}
                           >
-                            <Icon size={21} strokeWidth={1.8} />
+                            <Icon size={18} strokeWidth={1.8} />
                           </span>
-                          <span className="text-xs font-semibold leading-4">
+                          <span className="min-w-0 break-words text-left text-xs font-semibold leading-4 sm:text-center">
                             {inquiry.label}
                           </span>
                         </DynamicButton>

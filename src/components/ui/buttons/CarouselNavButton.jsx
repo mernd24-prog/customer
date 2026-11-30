@@ -6,14 +6,14 @@ import { GoldOutlineButton } from "../button/buttonSpecialized";
 const CarouselNavButton = forwardRef(function CarouselNavButton(
   {
     direction = "prev",
-    onClick,
-    disabled = false,
     className = "",
     ariaLabel,
     iconSize = 20,
     strokeWidth = 2,
     children,
     type = "button",
+    disabled = false,
+    onClick,
     ...rest
   },
   ref,
@@ -27,11 +27,9 @@ const CarouselNavButton = forwardRef(function CarouselNavButton(
       size="icon"
       shape="circle"
       disabled={disabled}
-      aria-label={
-        ariaLabel || (isPrev ? "Previous slide" : "Next slide")
-      }
-      onClick={onClick}
+      aria-label={ariaLabel || (isPrev ? "Previous slide" : "Next slide")}
       className={className}
+      onClick={onClick}
       {...rest}
     >
       {children ||
