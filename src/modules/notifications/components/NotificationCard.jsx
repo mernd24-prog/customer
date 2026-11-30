@@ -1,4 +1,3 @@
-
 import React from "react";
 import { formatRelativeTime, getTypeConfig } from "../utils/notificationUtils";
 

@@ -83,7 +83,7 @@ export const inputVariants = {
     "w-full rounded-[6px] border border-border-strong outline-none transition-all duration-300 ease-in-out focus:border-gold focus:ring-2 focus:ring-gold/20",
 
   uiCompactSearch:
-    "w-full min-w-0 flex-1 border-none bg-transparent text-[#1F2430] outline-none ring-0 placeholder:text-[#6F7480] focus:outline-none focus:ring-0",
+    "w-full min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap border-none bg-transparent text-[#1F2430] outline-none ring-0 placeholder:text-[#6F7480] placeholder:text-ellipsis focus:outline-none focus:ring-0",
 
   uiHeaderSearch:
     "w-full min-w-0 flex-1 border-none bg-transparent font-medium tracking-normal text-[#2E2E2E] outline-none ring-0 text-ellipsis overflow-hidden whitespace-nowrap placeholder:text-[#6e6d6d] placeholder:text-ellipsis focus:ring-0 focus-visible:outline-none",

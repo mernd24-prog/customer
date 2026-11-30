@@ -25,6 +25,7 @@ export function getBrandName(brand) {
   );
 }
 
+
 export function matchesBrandSearch(brand, searchText = "") {
   const rawQuery = String(searchText ?? "").trim();
   if (!rawQuery) return true;

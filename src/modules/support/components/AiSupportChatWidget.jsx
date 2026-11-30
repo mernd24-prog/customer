@@ -1,17 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import {
-  X,
-  Send,
-  Loader2,
-  MessageCircle,
-} from "lucide-react";
+import { X, Send, Loader2, MessageCircle } from "lucide-react";
 
 import { supportService } from "../services/supportService";
 import { useSupportController } from "../controllers/useSupportController";
 import { useAuthModal } from "../../auth/context/AuthModalContext";
-
 
 import DynamicButton from "../../../components/ui/button/button.jsx";
 import DynamicInput from "../../../components/ui/input/input";
@@ -33,17 +27,13 @@ const INITIAL_GREETING = {
 
 /* Reusable support avatar */
 function AgentAvatar({ size = "md" }) {
-  const dim =
-    size === "sm"
-      ? "h-7 w-7 text-xs"
-      : "h-10 w-10 text-sm";
+  const dim = size === "sm" ? "h-7 w-7 text-xs" : "h-10 w-10 text-sm";
 
   return (
     <div
       className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white ${dim}`}
       style={{
-        background:
-          "linear-gradient(135deg, #3E4093 0%, #1B1D60 100%)",
+        background: "linear-gradient(135deg, #3E4093 0%, #1B1D60 100%)",
       }}
     >
       SG
@@ -84,16 +74,10 @@ export default function AiSupportChatWidget() {
       setIsOpen(true);
     };
 
-    window.addEventListener(
-      "open-ai-chat",
-      handleOpenAiChat,
-    );
+    window.addEventListener("open-ai-chat", handleOpenAiChat);
 
     return () => {
-      window.removeEventListener(
-        "open-ai-chat",
-        handleOpenAiChat,
-      );
+      window.removeEventListener("open-ai-chat", handleOpenAiChat);
     };
   }, []);
 
@@ -121,9 +105,7 @@ export default function AiSupportChatWidget() {
    */
   const handleSendMessage = useCallback(
     async (textToSend) => {
-      const messageContent = (
-        textToSend || inputText
-      ).trim();
+      const messageContent = (textToSend || inputText).trim();
 
       if (!messageContent || isTyping) {
         return;
@@ -136,33 +118,24 @@ export default function AiSupportChatWidget() {
         createdAt: new Date().toISOString(),
       };
 
-      setMessages((prev) => [
-        ...prev,
-        userMsg,
-      ]);
+      setMessages((prev) => [...prev, userMsg]);
 
       setInputText("");
       setIsTyping(true);
 
       const historyPayload = messages
         .slice(-10)
-        .filter(
-          (message) => message.id !== "welcome-msg",
-        )
+        .filter((message) => message.id !== "welcome-msg")
         .map((message) => ({
-          role:
-            message.role === "assistant"
-              ? "model"
-              : "user",
+          role: message.role === "assistant" ? "model" : "user",
           content: message.text,
         }));
 
       try {
-        const response =
-          await supportService.sendAiChatMessage(
-            messageContent,
-            historyPayload,
-          );
+        const response = await supportService.sendAiChatMessage(
+          messageContent,
+          historyPayload,
+        );
 
         const aiData = response?.data || {};
 
@@ -176,56 +149,40 @@ export default function AiSupportChatWidget() {
 
           found: aiData.found !== false,
 
-          suggestedCategory:
-            aiData.suggestedCategory ||
-            "ORDER_ISSUE",
+          suggestedCategory: aiData.suggestedCategory || "ORDER_ISSUE",
 
           suggestedSubject:
-            aiData.suggestedSubject ||
-            messageContent.slice(0, 70),
+            aiData.suggestedSubject || messageContent.slice(0, 70),
 
-          suggestedMessage:
-            aiData.suggestedMessage ||
-            messageContent,
+          suggestedMessage: aiData.suggestedMessage || messageContent,
 
-          relevantLinks:
-            Array.isArray(aiData.relevantLinks)
-              ? aiData.relevantLinks
-              : [],
+          relevantLinks: Array.isArray(aiData.relevantLinks)
+            ? aiData.relevantLinks
+            : [],
 
-          createdAt:
-            new Date().toISOString(),
+          createdAt: new Date().toISOString(),
         };
 
-        setMessages((prev) => [
-          ...prev,
-          assistantMsg,
-        ]);
+        setMessages((prev) => [...prev, assistantMsg]);
       } catch (error) {
         const fallbackErrorMsg = {
           id: `ai-err-${Date.now()}`,
           role: "assistant",
 
-          text:
-            "I'm having trouble reaching our system right now. Would you like to raise a support ticket so our team can help you directly?",
+          text: "I'm having trouble reaching our system right now. Would you like to raise a support ticket so our team can help you directly?",
 
           found: false,
 
           suggestedCategory: "OTHER",
 
-          suggestedSubject:
-            messageContent.slice(0, 70),
+          suggestedSubject: messageContent.slice(0, 70),
 
           suggestedMessage: messageContent,
 
-          createdAt:
-            new Date().toISOString(),
+          createdAt: new Date().toISOString(),
         };
 
-        setMessages((prev) => [
-          ...prev,
-          fallbackErrorMsg,
-        ]);
+        setMessages((prev) => [...prev, fallbackErrorMsg]);
       } finally {
         setIsTyping(false);
       }
@@ -237,10 +194,7 @@ export default function AiSupportChatWidget() {
    * Enter key support
    */
   const handleKeyDown = (e) => {
-    if (
-      e.key === "Enter" &&
-      !e.shiftKey
-    ) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
     }
@@ -256,18 +210,11 @@ export default function AiSupportChatWidget() {
     }
 
     handleOpenRaiseTicketModal({
-      category:
-        msg.suggestedCategory ||
-        "ORDER_ISSUE",
+      category: msg.suggestedCategory || "ORDER_ISSUE",
 
-      subject:
-        msg.suggestedSubject ||
-        "Inquiry from Support Chat",
+      subject: msg.suggestedSubject || "Inquiry from Support Chat",
 
-      message:
-        msg.suggestedMessage ||
-        msg.text ||
-        "",
+      message: msg.suggestedMessage || msg.text || "",
     });
 
     setIsOpen(false);
@@ -277,20 +224,12 @@ export default function AiSupportChatWidget() {
    * Render basic markdown bold
    */
   const renderMessageContent = (text = "") => {
-    const parts = text.split(
-      /(\*\*.*?\*\*)/g,
-    );
+    const parts = text.split(/(\*\*.*?\*\*)/g);
 
     return parts.map((part, index) => {
-      if (
-        part.startsWith("**") &&
-        part.endsWith("**")
-      ) {
+      if (part.startsWith("**") && part.endsWith("**")) {
         return (
-          <strong
-            key={index}
-            className="font-semibold text-slate-900"
-          >
+          <strong key={index} className="font-semibold text-slate-900">
             {part.slice(2, -2)}
           </strong>
         );
@@ -302,34 +241,31 @@ export default function AiSupportChatWidget() {
 
   return (
     <>
-      {/* Floating Chat Button */}
       <DynamicButton
-        onClick={() =>
-          setIsOpen((prev) => !prev)
-        }
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#1B1D60] text-white shadow-[0_8px_24px_rgba(27,29,96,0.28)] transition-colors hover:bg-[#252877] active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#1B1D60]/20"
-        aria-label={
-          isOpen
-            ? "Close Support Chat"
-            : "Open Support Chat"
-        }
+        variant="navy"
+        shape="circle"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? "Close Support Chat" : "Open Support Chat"}
+        title={isOpen ? "Close Support Chat" : "Open Support Chat"}
+        className={`fixed bottom-4 sm:bottom-5 md:bottom-6 right-4 sm:right-6 z-40 flex h-11 w-11 min-h-[44px] min-w-[44px] sm:h-12 sm:w-12 sm:min-h-[48px] sm:min-w-[48px] items-center justify-center p-0 transition-transform duration-200 active:scale-95 ${
+          isOpen ? "shadow-[0_8px_24px_rgba(27,29,96,0.28)]" : "animate-chat-glow-vibrate"
+        }`}
       >
         {isOpen ? (
-          <X size={20} />
+          <X className="h-5 w-5 sm:h-5.5 sm:w-5.5 shrink-0" />
         ) : (
-          <MessageCircle size={21} />
+          <MessageCircle className="h-5 w-5 sm:h-5.5 sm:w-5.5 shrink-0" />
         )}
       </DynamicButton>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-3 sm:right-6 z-50 flex h-[570px] max-h-[84vh] w-[calc(100vw-1.5rem)] sm:w-[400px] flex-col overflow-hidden rounded-lg  border border-slate-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.14)]">
+        <div className="fixed bottom-16 sm:bottom-20 md:bottom-24 right-3 sm:right-6 z-50 flex h-[570px] max-h-[82vh] w-[calc(100vw-1.5rem)] sm:w-[400px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.14)]">
           {/* Header */}
           <div
             className="flex items-center justify-between px-4 py-3 text-white"
             style={{
-              background:
-                "linear-gradient(135deg, #1B1D60 0%, #3E4093 100%)",
+              background: "linear-gradient(135deg, #1B1D60 0%, #3E4093 100%)",
             }}
           >
             <div className="flex items-center gap-3">
@@ -344,29 +280,27 @@ export default function AiSupportChatWidget() {
                   <h3 className="text-sm font-bold tracking-tight text-white">
                     SAM-GLOBAL Support
                   </h3>
-
-                 
                 </div>
 
                 <p className="mt-0.5 text-xs font-medium text-blue-200">
                   {isSignedIn
                     ? `Hi ${
-                        user?.name?.split(" ")[0] ||
-                        "there"
+                        user?.name?.split(" ")[0] || "there"
                       }, how can we help?`
                     : "Typically replies instantly"}
                 </p>
               </div>
             </div>
 
-            {/* Only necessary header icon */}
+            {/* Header close button */}
             <DynamicButton
-              onClick={() =>
-                setIsOpen(false)
-              }
-              title="Close"
+              variant="iconNeutral"
+              size="iconSm"
+              shape="circle"
+              onClick={() => setIsOpen(false)}
+              title="Close Support Chat"
               aria-label="Close Support Chat"
-              className="rounded-lg p-1.5 text-blue-100 transition hover:bg-white/10 hover:text-white"
+              className="text-white hover:bg-white/20 active:bg-white/30"
             >
               <X size={18} />
             </DynamicButton>
@@ -378,9 +312,7 @@ export default function AiSupportChatWidget() {
               <div
                 key={msg.id}
                 className={`flex gap-2.5 ${
-                  msg.role === "user"
-                    ? "flex-row-reverse"
-                    : "flex-row"
+                  msg.role === "user" ? "flex-row-reverse" : "flex-row"
                 }`}
               >
                 {/* Avatar */}
@@ -394,9 +326,7 @@ export default function AiSupportChatWidget() {
 
                 <div
                   className={`flex max-w-[82%] flex-col ${
-                    msg.role === "user"
-                      ? "items-end"
-                      : "items-start"
+                    msg.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
                   {/* Message Bubble */}
@@ -408,62 +338,47 @@ export default function AiSupportChatWidget() {
                     }`}
                   >
                     <div className="whitespace-pre-line break-words">
-                      {renderMessageContent(
-                        msg.text,
-                      )}
+                      {renderMessageContent(msg.text)}
                     </div>
 
                     {/* Relevant Links */}
-                    {msg.role ===
-                      "assistant" &&
+                    {msg.role === "assistant" &&
                       msg.relevantLinks &&
-                      msg.relevantLinks.length >
-                        0 && (
+                      msg.relevantLinks.length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-2.5">
-                          {msg.relevantLinks.map(
-                            (link, index) => (
-                              <Link
-                                key={index}
-                                to={link.url}
-                                onClick={() =>
-                                  setIsOpen(false)
-                                }
-                                className="rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#1B1D60] transition hover:bg-blue-100"
-                              >
-                                {link.label}
-                              </Link>
-                            ),
-                          )}
+                          {msg.relevantLinks.map((link, index) => (
+                            <Link
+                              key={index}
+                              to={link.url}
+                              onClick={() => setIsOpen(false)}
+                              className="rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#1B1D60] transition hover:bg-blue-100"
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
                         </div>
                       )}
                   </div>
 
                   {/* Support CTA */}
-                  {msg.role ===
-                    "assistant" &&
-                    msg.found === false && (
-                      <div className="mt-2 w-full rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
-                        <p className="text-xs font-semibold text-slate-900">
-                          Need more help?
-                        </p>
+                  {msg.role === "assistant" && msg.found === false && (
+                    <div className="mt-2 w-full rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+                      <p className="text-xs font-semibold text-slate-900">
+                        Need more help?
+                      </p>
 
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
-                          Our support team can
-                          help you directly.
-                        </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                        Our support team can help you directly.
+                      </p>
 
-                        <DynamicButton
-                          onClick={() =>
-                            handleRaiseTicketFromChat(
-                              msg,
-                            )
-                          }
-                          className="mt-2.5 w-full rounded-lg bg-[#1B1D60] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#252877] active:scale-[0.98]"
-                        >
-                          Contact support team
-                        </DynamicButton>
-                      </div>
-                    )}
+                      <DynamicButton
+                        onClick={() => handleRaiseTicketFromChat(msg)}
+                        className="mt-2.5 w-full rounded-lg bg-[#1B1D60] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#252877] active:scale-[0.98]"
+                      >
+                        Contact support team
+                      </DynamicButton>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -495,32 +410,25 @@ export default function AiSupportChatWidget() {
           </div>
 
           {/* Quick Questions */}
-          {messages.length <= 2 &&
-            !isTyping && (
-              <div className="border-t border-slate-100 bg-white px-3.5 py-2.5">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  Quick questions
-                </p>
+          {messages.length <= 2 && !isTyping && (
+            <div className="border-t border-slate-100 bg-white px-3.5 py-2.5">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Quick questions
+              </p>
 
-                <div className="grid grid-cols-2 gap-1.5">
-                  {QUICK_PROMPTS.map(
-                    (prompt) => (
-                      <DynamicButton
-                        key={prompt}
-                        onClick={() =>
-                          handleSendMessage(
-                            prompt,
-                          )
-                        }
-                        className="min-h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left text-xs font-medium leading-tight text-slate-600 transition hover:border-[#1B1D60]/30 hover:bg-[#1B1D60]/5 hover:text-[#1B1D60] active:scale-[0.98]"
-                      >
-                        {prompt}
-                      </DynamicButton>
-                    ),
-                  )}
-                </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {QUICK_PROMPTS.map((prompt) => (
+                  <DynamicButton
+                    key={prompt}
+                    onClick={() => handleSendMessage(prompt)}
+                    className="min-h-8 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left text-xs font-medium leading-tight text-slate-600 transition hover:border-[#1B1D60]/30 hover:bg-[#1B1D60]/5 hover:text-[#1B1D60] active:scale-[0.98]"
+                  >
+                    {prompt}
+                  </DynamicButton>
+                ))}
               </div>
-            )}
+            </div>
+          )}
 
           {/* Input */}
           <div className="border-t border-slate-100 bg-white p-3">
@@ -534,34 +442,21 @@ export default function AiSupportChatWidget() {
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={
-                  isTyping
-                    ? "Waiting for response..."
-                    : "Type your message..."
+                  isTyping ? "Waiting for response..." : "Type your message..."
                 }
                 disabled={isTyping}
               />
 
               <DynamicButton
-                onClick={() =>
-                  handleSendMessage()
-                }
-                disabled={
-                  isTyping ||
-                  !inputText.trim()
-                }
+                onClick={() => handleSendMessage()}
+                disabled={isTyping || !inputText.trim()}
                 aria-label="Send message"
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1B1D60] text-white transition-colors hover:bg-[#252877] active:scale-95 disabled:opacity-40"
               >
                 {isTyping ? (
-                  <Loader2
-                    size={14}
-                    className="animate-spin"
-                  />
+                  <Loader2 size={14} className="animate-spin" />
                 ) : (
-                  <Send
-                    size={13}
-                    className="ml-0.5"
-                  />
+                  <Send size={13} className="ml-0.5" />
                 )}
               </DynamicButton>
             </div>
