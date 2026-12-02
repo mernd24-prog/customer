@@ -44,7 +44,7 @@ export default function ProductListingLayout({
 
       {topContent}
 
-      <div className="my-3 md:my-6">
+      <div className="my-3 md:my-6 ">
         <ProductResultsLayout
           totalResults={totalResults}
           pageSize={pageSize}

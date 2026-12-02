@@ -24,16 +24,17 @@ export default function QuantitySelector({
         fluid
           ? "w-full"
           : fullWidth
-            ? "w-full sm:w-[128px]"
-            : "w-[150px] sm:w-[170px]"
+            ? "w-[130px] sm:w-[150px]"
+            : "w-[130px] sm:w-[150px] "
       }`}
     >
       <div
         className={[
           "flex w-full items-center justify-between",
-          "h-10 p-1",
+          "h-10 px-2 py-1",
           resolveInputClasses({
             variant: "quantity",
+            size: "none",
           }),
         ].join(" ")}
       >

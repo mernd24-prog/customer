@@ -339,7 +339,7 @@ export default function ProductDetailPage() {
                     </div>
                   )}
 
-                  <div className="grid min-w-0 w-full grid-cols-2 items-start gap-3 sm:gap-4 lg:w-[65%]">
+                  <div className="grid min-w-0 w-full grid-cols-2 items-start gap-2 lg:w-[65%]">
                     {/* Quantity */}
                     <div className="flex min-w-0 flex-col gap-1.5">
                       <span className="text-xs uppercase tracking-wider text-[#6F7480] font-bold">

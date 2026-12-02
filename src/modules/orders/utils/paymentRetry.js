@@ -7,3 +7,4 @@ export function canRetryOrderPayment(order = {}, fallbackStatus = '') {
   if (['pending_payment', 'payment_failed'].includes(status)) return true;
   return status === 'confirmed' && ['initiated', 'failed'].includes(payment);
 }
+

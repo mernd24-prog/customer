@@ -17,9 +17,9 @@ import GuestOtpAuthModal from "../../../components/ui/overlay/GuestOtpAuthModal"
 import Loader from "../../../components/ui/Loader";
 import { CHECKOUT_PAGE_SKELETON } from "../../../components/ui/skeleton/layouts";
 import { PageContainer } from "../../../components/ui/layout";
-import { DynamicButton } from "../../../components/ui/button";
 import { GoldButton } from "../../../components/ui/button/buttonSpecialized";
 import { DynamicInput } from "../../../components/ui/input";
+import { StockErrorAlert } from "../../../components/ui";
 
 export default function CheckoutPage() {
   const {
@@ -54,6 +54,7 @@ export default function CheckoutPage() {
     handleInvalidCheckout,
     handleAddNewAddress,
     checkoutActionLoading,
+    savingAddress,
     handleSaveShippingAddressOnly,
     submit,
     quoteData,
@@ -85,12 +86,41 @@ export default function CheckoutPage() {
     setValue("useNewAddress", false);
   }, [setValue]);
 
+  const handleExcludeUnavailableItems = useCallback(() => {
+    if (isBuyNowCheckout) return;
+    deliverabilityBlockers.forEach(excludeBlockedItem);
+  }, [deliverabilityBlockers, excludeBlockedItem, isBuyNowCheckout]);
+
   const isAddressAvailable = Boolean(
     !useNewAddress &&
       addresses.length > 0 &&
       selectedAddressId &&
       quoteShippingAddress
   );
+  const deliveryBlockerReasons = [
+    ...new Set(
+      deliverabilityBlockers.map((blocker) => {
+        const reason = String(blocker.reason || "");
+        if (/^delivery unavailable[.!]?$/i.test(reason.trim())) {
+          return "Delivery unavailable";
+        }
+        if (/not deliverable|allowed pincode|pin ?code/i.test(reason)) {
+          const postalCode = reason.match(/\b\d{6}\b/)?.[0];
+          return `Delivery unavailable${postalCode ? ` to ${postalCode}` : ""}`;
+        }
+        return reason;
+      }),
+    ),
+  ].filter(Boolean);
+  const specificDeliveryReason = deliveryBlockerReasons.find((reason) =>
+    reason.startsWith("Delivery unavailable to "),
+  );
+  const deliveryReasonSummary = deliveryBlockerReasons
+    .filter(
+      (reason) =>
+        reason !== "Delivery unavailable" || !specificDeliveryReason,
+    )
+    .join(", ");
 
   return (
     <AppErrorBoundary>
@@ -122,50 +152,17 @@ export default function CheckoutPage() {
             onSubmit={handleSubmit(submit, handleInvalidCheckout)}
             noValidate
           >
-            {errors.root?.message && (
-              <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                {errors.root.message}
-              </div>
-            )}
-
-            {deliverabilityBlockers.length > 0 && (
-              <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
-                <p className="font-semibold text-amber-900">
-                  This product is no longer available. Please remove it from
-                  your cart and try again later.
-                </p>
-
-                <div className="mt-3 space-y-2">
-                  {deliverabilityBlockers.map((blocker) => (
-                    <div
-                      key={blocker.lineKey || blocker.productId}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-white px-3 py-2"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-gray-800">
-                          {blocker.title}
-                        </p>
-                        <p className="text-xs text-gray-600">
-                          {blocker.reason}
-                        </p>
-                      </div>
-
-                      {!isBuyNowCheckout && (
-                        <DynamicButton
-                          onClick={() => excludeBlockedItem(blocker)}
-                          variant="unstyled"
-                          size="none"
-                          shape="none"
-                          className="shrink-0 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
-                        >
-                          Exclude item
-                        </DynamicButton>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="mb-4 sm:mb-5">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Cart", href: "/cart" },
+                  { label: "Checkout" },
+                ]}
+                heading="Checkout"
+                rightContent={null}
+              />
+            </div>
 
             <DynamicInput
               unwrapped
@@ -184,18 +181,31 @@ export default function CheckoutPage() {
             />
 
             <OrderDetailLayout>
-              <div className="flex min-w-0 flex-col">
-                <Breadcrumbs
-                  items={[
-                    { label: "Home", href: "/" },
-                    { label: "Cart", href: "/cart" },
-                    { label: "Checkout" },
-                  ]}
-                  heading="Checkout"
-                  rightContent={null}
-                />
+              <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:gap-6">
+                {errors.root?.message && (
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {errors.root.message}
+                  </div>
+                )}
 
-                <div className=" flex flex-col gap-4 sm:gap-5 lg:gap-6">
+                {deliverabilityBlockers.length > 0 && (
+                  <StockErrorAlert
+                    title={
+                      deliverabilityBlockers.length === 1
+                        ? "1 item is unavailable"
+                        : `${deliverabilityBlockers.length} items are unavailable`
+                    }
+                    reasonSummary={deliveryReasonSummary}
+                    items={deliverabilityBlockers}
+                    actionLabel={
+                      !isBuyNowCheckout
+                        ? "Remove unavailable items"
+                        : undefined
+                    }
+                    onAction={handleExcludeUnavailableItems}
+                  />
+                )}
+
                   {addresses.length > 0 && (
                     <AddressSelection
                       addresses={addresses}
@@ -249,7 +259,7 @@ export default function CheckoutPage() {
                         formState: { errors },
                       }}
                       idPrefix="shipping"
-                      loading={checkoutActionLoading}
+                      loading={savingAddress}
                       countries={countries}
                       states={states}
                       cities={cities}
@@ -276,31 +286,29 @@ export default function CheckoutPage() {
                     quoteLoading={quoteLoading}
                     isCouponDebouncing={isCouponDebouncing}
                   />
-                </div>
               </div>
 
               <OrderDetailAside>
-                <div className="lg:mt-16">
-                  <CheckoutSummary
-                    items={items}
-                    subtotal={subtotal}
-                    shipping={shipping}
-                    total={total}
-                    quote={quoteData}
-                    quoteLoading={quoteLoading}
-                    quoteError={quoteError}
-                    loading={checkoutActionLoading}
-                    paymentOptions={paymentOptions}
-                    selectedPaymentProvider={paymentProvider}
-                    onPaymentProviderChange={setPaymentProvider}
-                    getPaymentProviderLabel={getPaymentProviderLabel}
-                    disabled={
-                      Boolean(quoteError) ||
-                      deliverabilityBlockers.length > 0 ||
-                      !isAddressAvailable
-                    }
-                  />
-                </div>
+                <CheckoutSummary
+                  items={items}
+                  subtotal={subtotal}
+                  shipping={shipping}
+                  shippingUnavailable={deliverabilityBlockers.length > 0}
+                  total={total}
+                  quote={quoteData}
+                  quoteLoading={quoteLoading}
+                  quoteError={quoteError}
+                  loading={checkoutActionLoading}
+                  paymentOptions={paymentOptions}
+                  selectedPaymentProvider={paymentProvider}
+                  onPaymentProviderChange={setPaymentProvider}
+                  getPaymentProviderLabel={getPaymentProviderLabel}
+                  disabled={
+                    Boolean(quoteError) ||
+                    deliverabilityBlockers.length > 0 ||
+                    !isAddressAvailable
+                  }
+                />
               </OrderDetailAside>
             </OrderDetailLayout>
           </form>

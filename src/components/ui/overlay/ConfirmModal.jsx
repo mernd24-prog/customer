@@ -8,6 +8,7 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
     title = "Are you sure?",
     description,
     confirmLabel = "Confirm",
+    confirmLoadingLabel = "Processing…",
     confirmDisabled = false,
     confirmLoading = false,
     loading = false,
@@ -91,7 +92,8 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
           <div className=" mt-5 flex flex-col-reverse gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             {cancelLabel && (
               <GoldOutlineButton
-              
+                 size="sm"
+               shape="square"
                 onClick={onCancel}
               >
                 {cancelLabel}
@@ -106,7 +108,9 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
               disabled={confirmDisabled || confirmLoading || loading}
               className={`w-full sm:w-auto sm:min-w-[96px] ${confirmClassName}`}
             >
-              {confirmLabel}
+              {loading || confirmLoading
+                ? confirmLoadingLabel || confirmLabel
+                : confirmLabel}
             </PillButton
             >
           </div>

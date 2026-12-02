@@ -68,6 +68,8 @@ export default function CancelOrderModal({
       confirmLabel={
         state.loading ? "Submitting..." : "Submit cancellation request"
       }
+      confirmLoadingLabel="Submitting cancellation request…"
+      loading={state.loading}
       confirmDisabled={state.loading || !hasSelectedQuantity}
       cancelLabel={selectedOrderItem ? "Keep item" : "Keep order"}
       onCancel={() => {

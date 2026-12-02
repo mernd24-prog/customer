@@ -10,6 +10,7 @@ export default function FormField({
   label,
   registration,
   type = "text",
+  as: Component = "input",
   className = "",
   loading = false,
   required = false,
@@ -73,17 +74,18 @@ export default function FormField({
         {isRequired && <span className="ml-0.5 text-red-500">*</span>}
       </span>
       <span className="relative">
-        <input
+        <Component
           placeholder={placeholder}
           id={id}
-          type={inputType}
+          type={Component === "textarea" ? undefined : inputType}
           inputMode={isWallet ? "decimal" : undefined}
-          className={`customer-input ${error?.message ? "!border-red-500 focus:!border-red-500" : ""} ${isPassword || loading ? "!pr-12" : ""} ${className}`}
+          className={`customer-input ${Component === "textarea" ? "resize-y" : ""} ${error?.message ? "!border-red-500 focus:!border-red-500" : ""} ${isPassword || loading ? "!pr-12" : ""} ${className}`}
           aria-invalid={Boolean(error)}
           {...registration}
           {...props}
           onChange={handleChange}
-          maxLength={props.maxLength ?? (isEmail ? 254 : undefined)}
+          maxLength={props.maxLength ?? (isPassword ? 16 : isEmail ? 254 : undefined)}
+          rows={Component === "textarea" ? (props.rows ?? 4) : undefined}
         />
         {loading ? (
           <div className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#CE9F2D]">
@@ -103,7 +105,7 @@ export default function FormField({
         ) : null}
       </span>
       {(reserveErrorSpace || error?.message) && (
-        <span className={`${reserveErrorSpace ? "min-h-4" : ""} text-xs font-normal text-red-600`}>
+        <span className={`${reserveErrorSpace ? "min-h-4" : ""} text-xs leading-4 font-normal text-red-600`}>
           {error?.message}
         </span>
       )}

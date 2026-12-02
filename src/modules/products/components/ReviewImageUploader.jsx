@@ -178,13 +178,14 @@ export default function ReviewImageUploader({
             )}
             <DynamicButton
               variant="iconNeutral"
+              size="iconSm"
               shape="circle"
-              className="absolute right-1 top-1 grid size-6 place-items-center shadow-sm"
+              className="absolute right-1 top-1 !h-5 !w-5 !min-h-0 !min-w-0 !p-0 shadow-sm"
               onClick={() => removeImage(index)}
               disabled={disabled || uploading}
               aria-label="Remove Image"
             >
-              <X size={14} />
+              <X />
             </DynamicButton>
           </div>
         ))}

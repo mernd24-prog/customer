@@ -8,10 +8,9 @@ import {
 } from "../../../utils/ecommerce";
 import { calculateDiscountPercent } from "../../../utils/ecommerce/money";
 import { Link } from "react-router-dom";
-import { Heart, Trash2, Zap } from "lucide-react";
+import { CircleAlert, Heart, Trash2, Zap } from "lucide-react";
 import { FaShoppingCart } from "react-icons/fa";
 import ProductPriceBlock from "../../products/components/ProductPriceBlock";
-import ProductStockStatus from "../../products/components/ProductStockStatus";
 import StarRating from "../../../components/ui/display/StarRating";
 import DynamicButton from "../../../components/ui/button/button";
 import DynamicInput from "../../../components/ui/input/input";
@@ -32,6 +31,7 @@ export default function CartItemCard({
   fullWidth = false,
   showQuantitySelector = true,
   isWishlisted = false,
+  isHighlighted = false,
 }) {
   const [isSaving, setIsSaving] = useState(false);
 
@@ -45,7 +45,6 @@ export default function CartItemCard({
   const stock =
     item?.stock ?? item?.stockQuantity ?? item?.availableQty ?? null;
 
-  const selectedVariant = item?.selectedVariant ?? item?.variant ?? null;
   const maxQty = item?.maxQuantity ?? item?.max_quantity ?? null;
   const quantity = Number(item?.quantity || 1);
 
@@ -72,9 +71,15 @@ export default function CartItemCard({
   const isWishlistAction =
     saveForLaterLabel === "Save for later" ||
     saveForLaterLabel === "Move to Wishlist";
+  const showFilledHeart = isWishlisted || isOutOfStock;
+  const saveActionLabel = isOutOfStock
+    ? "Save"
+    : isWishlisted
+      ? "Saved"
+      : "Save";
 
   const handleSaveForLater = async () => {
-    if (isWishlistAction && (isWishlisted || isSaving)) return;
+    if (isWishlistAction && ((isWishlisted && !isOutOfStock) || isSaving)) return;
 
     if (!isWishlistAction) {
       onSaveForLater?.(item?.id);
@@ -92,7 +97,7 @@ export default function CartItemCard({
 
   return (
     <article
-      className={`group w-full min-w-0 overflow-hidden rounded-lg border border-[#E9DFC8] bg-[#FFFEFB] transition-colors hover:bg-[#FFFCF4] ${
+      className={`group w-full min-w-0 overflow-hidden rounded-lg border ${isHighlighted ? "border-red-500" : "border-[#E9DFC8]"} bg-[#FFFEFB] transition-all duration-300 hover:bg-[#FFFCF4] ${
         fullWidth ? "xl:max-w-none" : "xl:max-w-[1161px]"
       }`}
     >
@@ -182,10 +187,10 @@ export default function CartItemCard({
 
           {/* Rating and stock */}
           <div
-            className={`w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${
-              Number.isFinite(ratingValue) && ratingValue > 0
-                ? "flex"
-                : "hidden sm:flex"
+            className={`flex w-full min-w-0 gap-x-2 gap-y-1 ${
+              isOutOfStock
+                ? "flex-col items-start"
+                : "flex-wrap items-center"
             }`}
           >
             {Number.isFinite(ratingValue) && ratingValue > 0 && (
@@ -194,15 +199,22 @@ export default function CartItemCard({
               </div>
             )}
 
-            <div className="min-w-0">
-              <ProductStockStatus
-                inStock={!isOutOfStock}
-                selectedVariant={selectedVariant}
-                product={item}
-                availableStock={hasStockQuantity ? stockQuantity : undefined}
-                hideOnMobile={true}
-              />
-            </div>
+            {isOutOfStock ? (
+              <div className="flex min-w-0 flex-col items-start gap-0.5">
+                <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
+                  <CircleAlert size={14} className="shrink-0" />
+                  Out of Stock
+                </span>
+                <span className="text-xs leading-4 text-red-700">
+                  This item is currently out of stock.
+                </span>
+              </div>
+            ) : (
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
+                In Stock
+              </span>
+            )}
           </div>
 
           {/* Product price */}
@@ -220,7 +232,7 @@ export default function CartItemCard({
           </div>
 
           {/* Quantity selector */}
-          {showQuantitySelector && (
+          {showQuantitySelector && !isOutOfStock && (
             <div className="flex min-w-0 flex-col items-start gap-1">
               <QuantitySelector
                 quantity={item.quantity}
@@ -242,18 +254,18 @@ export default function CartItemCard({
         <DynamicButton
           as="button"
           onClick={handleSaveForLater}
-          disabled={isWishlistAction && (isWishlisted || isSaving)}
-          aria-label={isWishlisted ? "Wishlisted" : saveForLaterLabel}
-          className={`flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[10px] font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] sm:min-h-[36px] sm:flex-row sm:gap-2 sm:px-2 sm:py-1 sm:text-xs ${
-            isWishlisted ? "text-[#1B1D60]" : ""
+          disabled={isWishlistAction && isWishlisted && !isOutOfStock || isSaving}
+          aria-label={showFilledHeart ? saveActionLabel : saveForLaterLabel}
+          className={`flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-sm font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] sm:min-h-[40px] sm:flex-row sm:gap-2 sm:px-4 sm:py-1.5 sm:text-base ${
+            showFilledHeart ? "text-[#1B1D60]" : ""
           }`}
         >
           <Heart
             size={15}
             className="shrink-0"
-            fill={isWishlisted ? "currentColor" : "none"}
+            fill={showFilledHeart ? "currentColor" : "none"}
           />
-          <span className="truncate">{isWishlisted ? "Saved" : "Save"}</span>
+          <span className="truncate">{saveActionLabel}</span>
         </DynamicButton>
 
         {/* Remove */}
@@ -261,7 +273,7 @@ export default function CartItemCard({
           as="button"
           onClick={() => onRemove?.(item?.id)}
           aria-label={removeLabel}
-          className="flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[10px] font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] sm:min-h-[36px] sm:flex-row sm:gap-2 sm:px-2 sm:py-1 sm:text-xs"
+          className="flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-sm font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] sm:min-h-[40px] sm:flex-row sm:gap-2 sm:px-4 sm:py-1.5 sm:text-base"
         >
           <Trash2 size={15} className="shrink-0" />
           <span className="truncate">Remove</span>
@@ -273,7 +285,7 @@ export default function CartItemCard({
           onClick={() => onBuyNow?.(item?.id)}
           disabled={!onBuyNow || isOutOfStock}
           aria-label="Buy this now"
-          className="flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[10px] font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[36px] sm:flex-row sm:gap-2 sm:px-2 sm:py-1 sm:text-xs"
+          className="flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-sm font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[40px] sm:flex-row sm:gap-2 sm:px-4 sm:py-1.5 sm:text-base"
         >
           <Zap size={15} className="shrink-0" />
           <span className="truncate">Buy Now</span>

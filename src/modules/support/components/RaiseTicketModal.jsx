@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useSelector } from "react-redux";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Ticket, Sparkles, Info } from "lucide-react";
 
 import ConfirmModal from "../../../components/ui/overlay/ConfirmModal";
 import CustomDropdown from "../../../components/ui/CustomDropdown";
-import { TextInput, TextareaInput } from "../../../components/ui/input";
+import FormField from "../../../components/ui/FormField";
 import { useAuthModal } from "../../../modules/auth/context/AuthModalContext";
 import { useSupportController } from "../controllers/useSupportController";
+import { raiseTicketSchema } from "../../../validations/validationSchemas";
 
 const CUSTOMER_SUPPORT_CATEGORIES = [
   { value: "ORDER_ISSUE", label: "Order Issue" },
@@ -23,6 +26,8 @@ const INITIAL_FORM = {
   subject: "",
   message: "",
 };
+const MAX_SUBJECT_LENGTH = 220;
+const MAX_MESSAGE_LENGTH = 5000;
 
 export function RaiseTicketModal() {
   const {
@@ -37,7 +42,22 @@ export function RaiseTicketModal() {
   const isSignedIn = Boolean(user);
   const { openAuthModal } = useAuthModal();
 
-  const [form, setForm] = useState({ ...INITIAL_FORM });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(raiseTicketSchema),
+    mode: "onChange",
+    reValidateMode: "onChange",
+    defaultValues: INITIAL_FORM,
+  });
+  const subjectValue = watch("subject", "");
+  const messageValue = watch("message", "");
+  const categoryValue = watch("category", INITIAL_FORM.category);
   const isFromAiChat = Boolean(
     raiseTicketModalData?.subject || raiseTicketModalData?.message,
   );
@@ -46,48 +66,31 @@ export function RaiseTicketModal() {
   useEffect(() => {
     if (raiseTicketModalOpen) {
       if (raiseTicketModalData) {
-        setForm({
+        reset({
           category: raiseTicketModalData.category || INITIAL_FORM.category,
           subject: raiseTicketModalData.subject || "",
           message: raiseTicketModalData.message || "",
         });
       } else {
-        setForm({ ...INITIAL_FORM });
+        reset(INITIAL_FORM);
       }
     }
-  }, [raiseTicketModalOpen, raiseTicketModalData]);
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((current) => ({
-      ...current,
-      [name]: value,
-    }));
-  };
+  }, [raiseTicketModalOpen, raiseTicketModalData, reset]);
 
   const handleCategoryChange = (val) => {
-    setForm((prev) => ({ ...prev, category: val }));
+    setValue("category", val, { shouldDirty: true, shouldValidate: true });
   };
 
-  const handleSubmit = async () => {
+  const onValidSubmit = async (form) => {
     if (!isSignedIn) {
       openAuthModal?.();
       return;
     }
-
-    if (!form.category || !form.subject.trim() || !form.message.trim()) {
-      return;
-    }
-
     const success = await submitTicket(form);
     if (success) {
-      setForm({ ...INITIAL_FORM });
+      reset(INITIAL_FORM);
     }
   };
-
-  const isFormValid = Boolean(
-    form.category && form.subject.trim() && form.message.trim(),
-  );
 
   return (
     <ConfirmModal
@@ -96,9 +99,10 @@ export function RaiseTicketModal() {
       description="Our support team will respond to your query directly."
       confirmLabel={supportSubmitting ? "Submitting..." : "Submit Ticket"}
       confirmLoading={supportSubmitting}
-      confirmDisabled={supportSubmitting || !isFormValid}
+      confirmLoadingLabel="Submitting ticket…"
+      confirmDisabled={supportSubmitting}
       cancelLabel="Cancel"
-      onConfirm={handleSubmit}
+      onConfirm={handleSubmit(onValidSubmit)}
       onCancel={handleCloseRaiseTicketModal}
       icon={Ticket}
       iconBgClassName="bg-amber-50"
@@ -121,27 +125,46 @@ export function RaiseTicketModal() {
         <CustomDropdown
           label="Issue Category"
           options={CUSTOMER_SUPPORT_CATEGORIES}
-          value={form.category}
+          value={categoryValue}
           onChange={handleCategoryChange}
           placeholder="Select Category"
         />
 
-        <TextInput
-          name="subject"
-          label="Subject"
-          value={form.subject}
-          onChange={handleChange}
-          placeholder="e.g. Order #1234 Delivery Delay"
-        />
+        <div className="space-y-1">
+          <FormField
+            id="support-ticket-subject"
+            name="subject"
+            label="Subject"
+            registration={register("subject")}
+            maxLength={MAX_SUBJECT_LENGTH}
+            required
+            error={errors.subject}
+            reserveErrorSpace={false}
+            placeholder="e.g. Order #1234 Delivery Delay"
+          />
+          <div className="text-right text-xs text-slate-500">
+            {subjectValue.length}/{MAX_SUBJECT_LENGTH}
+          </div>
+        </div>
 
-        <TextareaInput
-          name="message"
-          label="Detailed Description"
-          value={form.message}
-          onChange={handleChange}
-          rows={4}
-          placeholder="Describe your issue with order numbers, items, or screenshots..."
-        />
+        <div className="space-y-1">
+          <FormField
+            as="textarea"
+            id="support-ticket-message"
+            name="message"
+            label="Detailed Description"
+            registration={register("message")}
+            maxLength={MAX_MESSAGE_LENGTH}
+            required
+            error={errors.message}
+            reserveErrorSpace={false}
+            rows={4}
+            placeholder="Describe your issue with order numbers, items, or screenshots..."
+          />
+          <div className="text-right text-xs text-slate-500">
+            {messageValue.length.toLocaleString()}/{MAX_MESSAGE_LENGTH.toLocaleString()}
+          </div>
+        </div>
 
         {!isSignedIn && (
           <p className="text-center text-xs font-medium text-slate-500 flex items-center justify-center gap-1.5">

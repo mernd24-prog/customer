@@ -35,6 +35,9 @@ export default function AddressEditModal({
        iconBgClassName = "bg-[#F5E9C9]"
       iconClassName={iconClassName}
       confirmLabel={submitLabel}
+      confirmLoadingLabel={
+        submitLabel === "Save Address" ? "Saving Address…" : "Saving Changes…"
+      }
       cancelLabel="Cancel"
       loading={loading}
       maxWidth="max-w-2xl"

@@ -65,11 +65,16 @@ export const buyerRegisterSchema = registerOtpSchema;
 //   "confirmPassword",
 // );
 
-export const resetSchema = z.object({
-  email: commonFieldValidators.email,
-  otp: commonFieldValidators.otp,
-  newPassword: commonFieldValidators.password,
-});
+export const resetSchema = withMatchingFields(
+  z.object({
+    email: commonFieldValidators.email,
+    otp: commonFieldValidators.otp,
+    newPassword: commonFieldValidators.password,
+    confirmPassword: confirmPasswordField,
+  }),
+  "newPassword",
+  "confirmPassword",
+);
 
 export { profileSchema } from "./profileSchemas";
 

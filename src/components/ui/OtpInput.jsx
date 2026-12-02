@@ -6,6 +6,7 @@ export default function OtpInput({
   length = 6,
   onChange,
   error = "",
+  showErrorMessage = true,
 }) {
   const inputRefs = useRef([]);
   const digits = Array.from({ length }, (_, i) => value[i] || "");
@@ -74,7 +75,9 @@ export default function OtpInput({
           />
         ))}
       </div>
-      {error ? <p className="mt-2  text-xs text-red-600">{error}</p> : null}
+      {error && showErrorMessage ? (
+        <p className="mt-2 text-xs text-red-600">{error}</p>
+      ) : null}
     </div>
   );
 }

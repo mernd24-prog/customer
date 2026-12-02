@@ -167,8 +167,8 @@ export default function DeliveryChecker({
               {/* Pincode Input Wrapper */}
               <div
                 className={cn(
-                  "flex h-10 w-full items-center gap-1 p-1",
-                  resolveInputClasses({ variant: "quantity" }),
+                  "flex h-10 w-full items-center gap-1 px-2 py-1",
+                  resolveInputClasses({ variant: "quantity", size: "none" }),
                 )}
               >
                 {/* Pincode Trigger */}
@@ -179,7 +179,7 @@ export default function DeliveryChecker({
                   shape="rounded"
                   onClick={() => setIsModalOpen(true)}
                   disabled={loading}
-                  className="!h-full !min-w-0 !flex-1 !justify-start !px-3 !py-0"
+                  className="!h-full !min-w-0 !flex-1 !justify-start !px-0 !py-0"
                 >
                   <span className="flex min-w-0 w-full items-center justify-start gap-2">
                     {loading ? (
@@ -288,6 +288,8 @@ export default function DeliveryChecker({
         iconClassName="text-[#A96F14]"
         description="Enter your 6-digit delivery pincode to check estimated arrival times, shipping costs, and COD availability for your location."
         confirmLabel={loading ? "Checking..." : "Check Availability"}
+        confirmLoadingLabel="Checking availability…"
+        loading={loading}
         confirmDisabled={loading || pincode.length !== 6}
         cancelLabel="Close"
         onConfirm={check}

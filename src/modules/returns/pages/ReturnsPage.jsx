@@ -440,8 +440,8 @@ function ReturnRequestPage({ orderId }) {
                     }
                     className="w-full"
                   >
-                    <RotateCcw size={18} />
-                    Submit Return Request
+                    {!loading && <RotateCcw size={18} />}
+                    {loading ? "Submitting Return Request…" : "Submit Return Request"}
                   </PillButton>
                 </>
               )}

@@ -51,14 +51,13 @@ export default function ForgotPasswordPage() {
             loading={loading}
             disabled={!isValid || loading}
           >
-            <Mail size={18} /> Send Reset Otp
+            <Mail /> Send Reset Otp
           </PillButton>
 
           <p className="text-center  text-[0.8rem] text-muted">
             Remember Your Password?{" "}
             <DynamicButton 
-            type="button"
-            size="xs"
+           
             variant="link"
              to={AUTH_ROUTES.login}>
               Back to Login
