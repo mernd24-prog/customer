@@ -1,5 +1,4 @@
 import { isReplacementOrder } from "../utils/replacementPresentation";
-import OrderRequestDetails from "../components/OrderRequestDetails";
 import CancelOrderModal from "../components/CancelOrderModal";
 import ApiState from "../../../components/ui/ApiState";
 import { SKELETON_PRESETS } from "../../../components/ui/skeleton/skeletonPresets";
@@ -143,7 +142,6 @@ export default function OrderDetailPage({ orderId }) {
                   selectedItemReturnDeadline={selectedItemReturnDeadline}
                   getOrderItemId={getOrderItemId}
                 />
-                <OrderRequestDetails returns={visibleReturns} cancellations={visibleCancellations} items={items} visibleItems={visibleOrderItems} currency={currency} />
                 </>
               }
               sidebarContent={
