@@ -67,10 +67,6 @@ export function useProductsPageController() {
     [searchParams],
   );
 
-  const selectedBrands = useMemo(
-    () => parseMultiValue(searchParams.get("brand")),
-    [searchParams],
-  );
   const selectedRatings = useMemo(
     () => parseMultiValue(searchParams.get("rating")),
     [searchParams],
@@ -99,23 +95,10 @@ export function useProductsPageController() {
     [productFacets],
   );
 
-  const facetBrandOptions = useMemo(() => {
-    const options = getFacetList(productFacets, ["brand", "brands"]).map(
-      normalizeFacetOption,
-    );
-    // Once a brand is selected, the result total is authoritative for that
-    // brand. Some facet responses contain a stale pre-filter count (for
-    // example 2 while the filtered result contains 3 products).
-    if (selectedBrands.length) {
-      return options.map((option) => {
-        const value = String(option?.value ?? option?.id ?? option?.slug ?? "");
-        return selectedBrands.includes(value)
-          ? { ...option, count: pageInfo.total }
-          : option;
-      });
-    }
-    return options;
-  }, [pageInfo.total, productFacets, selectedBrands]);
+  const facetBrandOptions = useMemo(
+    () => getFacetList(productFacets, ["brand", "brands"]).map(normalizeFacetOption),
+    [productFacets],
+  );
 
   const facetRatingCounts = useMemo(() => {
     const ratings = getFacetList(productFacets, ["ratings", "rating"]);

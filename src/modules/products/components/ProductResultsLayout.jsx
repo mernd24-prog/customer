@@ -103,12 +103,7 @@ export default function ProductResultsLayout({
   return (
     <>
       {" "}
-      {/* Brand selections are already shown with their checked option in the
-          sidebar. Keeping a second chip here made the same brand appear twice. */}
-      <ActiveFilterChips
-        filters={filters.filter((filter) => filter?.type !== "brand")}
-        onRemove={onRemoveFilter}
-      />{" "}
+      <ActiveFilterChips filters={filters} onRemove={onRemoveFilter} />{" "}
       <div className="flex items-start gap-8 w-full mb-8 ">
         {" "}
         {/* Hide desktop filter completely on empty state */}{" "}

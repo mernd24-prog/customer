@@ -27,6 +27,26 @@ export function getFilterSections({
 }) {
   const selectedBrands = parseMultiValue(searchParams.get("brand"));
   const selectedRatings = parseMultiValue(searchParams.get("rating"));
+  const brandGroups = new Map();
+  for (const option of brandOptions) {
+    const key = String(option.label || option.name || option.value).trim().toLowerCase();
+    const group = brandGroups.get(key) || [];
+    group.push(option);
+    brandGroups.set(key, group);
+  }
+  const brandRows = Array.from(brandGroups.values(), (group) => {
+    const selected = selectedBrands.filter((value) =>
+      group.some((option) => String(option.value) === value),
+    );
+    const representative = group.find((option) => String(option.value) === selected[0]) || group[0];
+    return {
+      option: group.length === 1 ? representative : {
+        ...representative,
+        count: group.reduce((total, item) => total + (Number(item.count ?? item.doc_count) || 0), 0),
+      },
+      selected,
+    };
+  });
 
   return [
     categoryOptions.length > 0 && {
@@ -50,12 +70,15 @@ export function getFilterSections({
       content: (
         <OptionFilter
           name="brand"
-          options={brandOptions}
+          options={brandRows.length === brandOptions.length ? brandOptions : brandRows.map(({ option }) => option)}
           selected={selectedBrands}
           multiple
-          onChange={(values) =>
-            updateParam("brand", serializeMultiValue(values))
-          }
+          onChange={(values) => {
+            const removedAliases = new Set(brandRows.flatMap(({ option, selected }) =>
+              selected.length && !values.includes(String(option.value)) ? selected : [],
+            ));
+            updateParam("brand", serializeMultiValue(values.filter((value) => !removedAliases.has(value))));
+          }}
         />
       ),
     },
