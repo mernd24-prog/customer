@@ -22,7 +22,6 @@ import {
 } from "../utils/supportUtils";
 import useProfileImage from "../../../hooks/useProfileImage";
 
-
 import DynamicButton from "../../../components/ui/button/button.jsx";
 import DynamicInput from "../../../components/ui/input/input";
 const SUPPORT_BREADCRUMBS = [
@@ -122,7 +121,9 @@ export default function SupportTicketDetailsPage() {
   const [ticketsLoading, setTicketsLoading] = useState(false);
   const [error, setError] = useState("");
   const [replyText, setReplyText] = useState("");
+  const [replyError, setReplyError] = useState("");
   const [sendingReply, setSendingReply] = useState(false);
+  const MAX_REPLY_LENGTH = 5000;
 
   const rawUserAvatar =
     profileUser?.profile?.avatarUrl ||
@@ -291,9 +292,14 @@ export default function SupportTicketDetailsPage() {
     if (e) e.preventDefault();
     const text = replyText.trim();
     if (!text || sendingReply || !ticket) return;
+    if (text.length > MAX_REPLY_LENGTH) {
+      setReplyError(`Message must be ${MAX_REPLY_LENGTH.toLocaleString()} characters or fewer.`);
+      return;
+    }
 
     try {
       setSendingReply(true);
+      setReplyError("");
       await supportService.sendReply(ticket.id || ticketId, text);
       setReplyText("");
       const result = await supportService.fetchSupportTicket(
@@ -313,6 +319,11 @@ export default function SupportTicketDetailsPage() {
       }, 60);
     } catch (err) {
       console.error("Failed to send reply:", err);
+      setReplyError(
+        err?.message?.includes("5000")
+          ? `Message must be ${MAX_REPLY_LENGTH.toLocaleString()} characters or fewer.`
+          : err?.message || "Unable to send your message. Please try again.",
+      );
     } finally {
       setSendingReply(false);
     }
@@ -376,163 +387,205 @@ export default function SupportTicketDetailsPage() {
             ]}
             skeletonContainerClass="mt-6"
           >
-            {ticket && (
-              <div className="mt-4 sm:mt-6 grid gap-4 sm:gap-5 lg:h-[calc(100vh-210px)] lg:min-h-[520px] lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-0">
-                <section className="flex h-[calc(100vh-220px)] min-h-[450px] flex-col overflow-hidden rounded-lg border border-[#E3DCCE] bg-white shadow-sm lg:h-auto lg:min-h-0 lg:rounded-r-none lg:border-r-[#CE9F2D]/50">
-                  <div className="flex items-center gap-2.5 border-b border-white/10 bg-gradient-to-r from-[#111538] via-[#1B1D60] to-[#252875] px-3.5 py-3.5 text-white sm:gap-3 sm:px-5 sm:py-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 backdrop-blur-xs text-[#F5C451] shadow-2xs sm:h-11 sm:w-11">
-                      <Headphones size={20} className="sm:hidden" />
-                      <Headphones size={22} className="hidden sm:block" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <h1 className="truncate text-sm font-bold tracking-tight text-white sm:text-lg">
-                          Sam Global Support
-                        </h1>
-                        <span
-                          className={`inline-flex items-center shrink-0 whitespace-nowrap rounded-full px-2.5 py-[8px] text-xs sm:text-xs font-semibold leading-none ${statusClass(ticket.status)}`}
-                        >
-                          {statusLabel(ticket.status)}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 truncate text-xs font-medium text-white/80 sm:text-xs">
-                        {ticket.subject} ·{" "}
-                        {ticket.categoryLabel || ticket.category}
-                      </p>
-                    </div>
-                    <DynamicButton
-                      onClick={() => navigate("/support")}
-                      className="hidden h-9 rounded-[10px] border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition hover:bg-white/20 active:scale-95 sm:block"
+           
+{ticket && (
+  <div className="mt-4 grid gap-4 sm:mt-6 lg:h-[calc(100vh-210px)] lg:min-h-[520px] lg:grid-cols-[minmax(0,1fr)_360px]">
+
+    {/* Chat Section */}
+    <section className="flex h-[calc(100vh-220px)] min-h-[450px] flex-col overflow-hidden rounded-lg border border-[#E8E5DC] bg-white shadow-sm lg:h-auto lg:min-h-0">
+
+      {/* Chat Header */}
+      <div className="flex items-center gap-2.5 bg-gradient-to-r from-[#111538] via-[#1B1D60] to-[#252875] px-3.5 py-3.5 text-white sm:gap-3 sm:px-5 sm:py-4">
+
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#F5C451] sm:h-11 sm:w-11">
+          <Headphones size={20} className="sm:hidden" />
+          <Headphones size={22} className="hidden sm:block" />
+        </span>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-center gap-2">
+            <h1 className="truncate text-sm font-bold tracking-tight text-white sm:text-lg">
+              Sam Global Support
+            </h1>
+
+            <span
+              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold leading-none ${statusClass(ticket.status)}`}
+            >
+              {statusLabel(ticket.status)}
+            </span>
+          </div>
+
+          <p className="mt-1 truncate text-xs font-medium text-white/75">
+            {ticket.subject} · {ticket.categoryLabel || ticket.category}
+          </p>
+        </div>
+
+        <DynamicButton
+          onClick={() => navigate("/support")}
+          className="hidden h-9 shrink-0 rounded-lg border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition hover:bg-white/20 sm:block"
+        >
+          Support Center
+        </DynamicButton>
+      </div>
+
+      {/* Conversation Messages */}
+      <div
+        ref={chatContainerRef}
+        className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-[linear-gradient(180deg,#FAF9F6_0%,#F5F3ED_100%)] px-3 py-4 sm:space-y-5 sm:px-5 sm:py-6 custom-scrollbar"
+      >
+        {conversationItems.map((item, index) => (
+          <ChatBubble
+            key={item.key || `${item.type}-${index}`}
+            align={item.type === "customer" ? "right" : "left"}
+            name={
+              item.type === "customer"
+                ? "You"
+                : "Sam Global Support"
+            }
+            time={item.time}
+            avatarUrl={item.type === "customer" ? userAvatar : null}
+          >
+            {item.body}
+          </ChatBubble>
+        ))}
+      </div>
+
+      {/* Reply Input */}
+      <form
+        onSubmit={handleSendReply}
+        className="sticky bottom-0 z-10 border-t border-[#EAE7DF] bg-white p-2.5 sm:p-4"
+      >
+        <div className="flex items-center gap-2 rounded-full border border-[#DDD8C9] bg-[#F8F7F3] px-3.5 py-2 transition-all focus-within:border-[#CE9F2D] focus-within:bg-white focus-within:ring-3 focus-within:ring-[#CE9F2D]/10">
+
+          <DynamicInput
+            unwrapped
+            variant="uiSupportReply"
+            type="text"
+            value={replyText}
+            maxLength={MAX_REPLY_LENGTH}
+            onChange={(e) => {
+              setReplyText(e.target.value);
+              if (replyError) setReplyError("");
+            }}
+            placeholder="Type your message to support..."
+            disabled={sendingReply}
+          />
+
+          <DynamicButton
+            type="submit"
+            disabled={!replyText.trim() || sendingReply}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all sm:h-9 sm:w-9 ${
+              replyText.trim() && !sendingReply
+                ? "bg-gradient-to-r from-[#CE9F2D] to-[#B88200] text-white shadow-sm hover:brightness-105 active:scale-95"
+                : "cursor-not-allowed bg-[#DCDAD2] text-white"
+            }`}
+            title="Send reply"
+          >
+            <Send size={15} />
+          </DynamicButton>
+
+        </div>
+        <div className="mt-1 flex justify-between gap-3 px-2 text-[11px]">
+          <p role={replyError ? "alert" : undefined} className={replyError ? "text-red-600" : "text-transparent"}>
+            {replyError || " "}
+          </p>
+          <span className="shrink-0 text-[#858997]">
+            {replyText.length.toLocaleString()}/{MAX_REPLY_LENGTH.toLocaleString()}
+          </span>
+        </div>
+      </form>
+    </section>
+
+    {/* All Tickets Sidebar */}
+    <aside className="hidden min-h-0 flex-col overflow-hidden rounded-lg border border-[#E8E5DC] bg-white shadow-sm lg:flex">
+
+      {/* Sidebar Header */}
+      <div className="border-b border-[#EEEAE1] bg-[#FAF9F6] px-4 py-4">
+        <div className="flex items-center justify-between gap-3">
+
+          <div className="min-w-0">
+            <h2 className="text-sm font-bold tracking-tight text-[#1B1D60]">
+              All Tickets
+            </h2>
+
+            <p className="mt-1 text-xs font-medium text-[#858585]">
+              Manage your support conversations
+            </p>
+          </div>
+
+          <span className="inline-flex h-7 shrink-0 items-center justify-center rounded-full border border-[#E8E5DC] bg-white px-2.5 text-xs font-bold text-[#1B1D60]">
+            {tickets.length}
+          </span>
+
+        </div>
+      </div>
+
+      {/* Ticket List */}
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-white p-3 custom-scrollbar">
+
+        {ticketsLoading ? (
+          <div className="space-y-2 p-1">
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="h-16 animate-pulse rounded-lg bg-[#F7F6F2]"
+              />
+            ))}
+          </div>
+        ) : tickets.length ? (
+          tickets.map((item) => {
+            const active = String(item.id) === String(ticket.id);
+
+            return (
+              <Link
+                key={item.id}
+                to={`/support/tickets/${encodeURIComponent(item.id)}`}
+                className={`block rounded-lg border px-3 py-3 transition-all duration-200 ${
+                  active
+                    ? "border-[#CE9F2D]/50 bg-[#FFFCF5] shadow-sm"
+                    : "border-[#EEEAE1] bg-white hover:border-[#D8C89F] hover:bg-[#FCFAF5]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2.5">
+
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={`truncate text-xs font-bold ${
+                        active
+                          ? "text-[#1B1D60]"
+                          : "text-[#333746]"
+                      }`}
                     >
-                      Support Center
-                    </DynamicButton>
+                      {item.subject}
+                    </p>
+
+                    <p className="mt-1.5 truncate text-[11px] font-medium text-[#858997]">
+                      {item.categoryLabel} · {item.updatedAt}
+                    </p>
                   </div>
 
-                  <div
-                    ref={chatContainerRef}
-                    className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-[linear-gradient(180deg,#FAF8F2_0%,#F5F3ED_100%)] px-3 py-4 sm:space-y-5 sm:px-5 sm:py-6 custom-scrollbar"
+                  <span
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[10px] font-semibold leading-none ${statusClass(item.status)}`}
                   >
-                    {conversationItems.map((item, index) => (
-                      <ChatBubble
-                        key={item.key || `${item.type}-${index}`}
-                        align={item.type === "customer" ? "right" : "left"}
-                        name={
-                          item.type === "customer"
-                            ? "You"
-                            : "Sam Global Support"
-                        }
-                        time={item.time}
-                        avatarUrl={item.type === "customer" ? userAvatar : null}
-                      >
-                        {item.body}
-                      </ChatBubble>
-                    ))}
-                  </div>
+                    {statusLabel(item.status)}
+                  </span>
 
-                  <form
-                    onSubmit={handleSendReply}
-                    className="sticky bottom-0 z-10 border-t border-[#E3DCCE] bg-white p-2.5 sm:p-4"
-                  >
-                    <div className="flex items-center gap-2 rounded-full border border-[#DDD8C9] bg-[#F5F4F0] px-3.5 py-2 transition-all focus-within:border-[#CE9F2D] focus-within:bg-white focus-within:ring-3 focus-within:ring-[#CE9F2D]/15">
-                      <DynamicInput
-                        unwrapped
-                        variant="uiSupportReply"
-                        type="text"
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        placeholder="Type your message to support..."
-                        disabled={sendingReply}
-                      />
-                      <DynamicButton
-                        type="submit"
-                        disabled={!replyText.trim() || sendingReply}
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all sm:h-9 sm:w-9 ${
-                          replyText.trim() && !sendingReply
-                            ? "bg-gradient-to-r from-[#CE9F2D] to-[#B88200] text-white hover:brightness-105 shadow-sm active:scale-95"
-                            : "bg-[#DCDAD2] text-white cursor-not-allowed"
-                        }`}
-                        title="Send reply"
-                      >
-                        <Send size={15} />
-                      </DynamicButton>
-                    </div>
-                  </form>
-                </section>
+                </div>
+              </Link>
+            );
+          })
+        ) : (
+          <p className="p-4 text-center text-sm font-medium text-[#858585]">
+            No support tickets found.
+          </p> 
+        )}
 
-                <aside className="hidden min-h-0 flex-col overflow-hidden rounded-r-lg border border-l-2 border-l-[#CE9F2D]/60 border-[#E3DCCE] bg-[#FCFAF5] shadow-sm lg:flex">
-                  <div className="border-b border-[#E3DCCE] bg-gradient-to-r from-[#FAF6ED] to-[#F3EAD7] px-4 py-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <h2 className="text-base font-extrabold text-[#1B1D60]">
-                          All Tickets
-                        </h2>
-                        <p className="mt-0.5 text-xs font-semibold text-[#666666]">
-                          {tickets.length
-                            ? `${tickets.length} tickets`
-                            : "No tickets"}
-                        </p>
-                      </div>
-                      {ticket.resolvedAt ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 shadow-2xs">
-                          <CheckCircle2 size={12} />
-                          Resolved
-                        </span>
-                      ) : null}
-                    </div>
-                  </div>
+      </div>
+    </aside>
 
-                  <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5 custom-scrollbar">
-                    {ticketsLoading ? (
-                      <div className="space-y-2 p-2">
-                        {[1, 2, 3].map((item) => (
-                          <div
-                            key={item}
-                            className="h-16 animate-pulse rounded-[10px] bg-[#F7EED8]"
-                          />
-                        ))}
-                      </div>
-                    ) : tickets.length ? (
-                      tickets.map((item) => {
-                        const active = String(item.id) === String(ticket.id);
-                        return (
-                          <Link
-                            key={item.id}
-                            to={`/support/tickets/${encodeURIComponent(item.id)}`}
-                            className={`block rounded-lg border px-3.5 py-3 transition-all ${
-                              active
-                                ? "border-[#CE9F2D]/50 bg-white shadow-sm"
-                                : "border-[#EEE7D8] bg-white hover:border-[#CE9F2D]/40 hover:bg-[#FFF9EA]"
-                            }`}
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-                                <p
-                                  className={`truncate text-sm font-bold ${active ? "text-[#1B1D60]" : "text-[#2E3142]"}`}
-                                >
-                                  {item.subject}
-                                </p>
-                                <p className="mt-1 truncate text-xs font-medium text-[#717684]">
-                                  {item.categoryLabel} · {item.updatedAt}
-                                </p>
-                              </div>
-                              <span
-                                className={`shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold leading-none ${statusClass(item.status)}`}
-                              >
-                                {statusLabel(item.status)}
-                              </span>
-                            </div>
-                          </Link>
-                        );
-                      })
-                    ) : (
-                      <p className="p-4 text-sm font-medium text-[#666666]">
-                        No support tickets found.
-                      </p>
-                    )}
-                  </div>
-                </aside>
-              </div>
-            )}
+  </div>
+)}
+
           </ApiState>
         )}
       </main>

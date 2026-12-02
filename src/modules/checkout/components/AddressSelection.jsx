@@ -377,6 +377,7 @@ export default function AddressSelection({
                         type="radio"
                         name="addressSelect"
                         value={addrId}
+                        inputClassName="mt-1"
                         checked={selectedAddressId === addrId && !useNewAddress}
                         onChange={() => {
                           setValue("selectedAddressId", addrId, {
@@ -455,8 +456,8 @@ export default function AddressSelection({
           <div className="flex justify-center w-full mt-2 mb-4">
             <GoldOutlineButton
               onClick={() => setShowAllAddresses(!showAllAddresses)}
-              shape="pill"
-              className="flex w-[90%] sm:w-[60%] max-w-[350px] items-center justify-center gap-2"
+              shape="square"
+             
             >
               {showAllAddresses ? (
                 <>

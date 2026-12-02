@@ -117,16 +117,15 @@ export default function RegisterOtpPage() {
             className="w-full"
           >
             <Smartphone size={18} />
-            Send OTP &amp; register
+            Send OTP &amp; register 
           </PillButton>
 
           <p className="text-center text-sm leading-[20px] text-muted">
-            Already Have an Account?{" "}
+            Already Have an Account? ddd{" "}
             <DynamicButton
               type="button"
               variant="link"
               to={AUTH_ROUTES.login}
-              className="inline p-0 font-semibold text-gold underline-offset-4 hover:text-gold-dark hover:underline"
             >
               Login
             </DynamicButton>

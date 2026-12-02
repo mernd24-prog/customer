@@ -9,16 +9,20 @@ export function useWatchlistProducts({ fallback = [] } = {}) {
   const [hiddenFallbackIds, setHiddenFallbackIds] = useState([]);
   const [fetchedProducts, setFetchedProducts] = useState({});
   const wishlist = useSelector((state) => state.cart.current?.wishlist);
-  const wishlistIds = useMemo(
-    () => Array.from(new Set((Array.isArray(wishlist) ? wishlist : []).map((item) => getProductId(item)).filter(Boolean))),
+  const wishlistEntries = useMemo(
+    () => {
+      const uniqueEntries = new Map();
+      (Array.isArray(wishlist) ? wishlist : []).forEach((value) => {
+        const entry = normalizeWishlistItem(value);
+        if (entry.productId) uniqueEntries.set(wishlistItemKey(entry), entry);
+      });
+      return [...uniqueEntries.values()];
+    },
     [wishlist],
   );
-  const wishlistEntries = useMemo(
-    () =>
-      (Array.isArray(wishlist) ? wishlist : [])
-        .map(normalizeWishlistItem)
-        .filter((item) => item.productId),
-    [wishlist],
+  const wishlistIds = useMemo(
+    () => Array.from(new Set(wishlistEntries.map((item) => item.productId))),
+    [wishlistEntries],
   );
   const productEntities = useSelector((state) => state.product.entities) || {};
   const allProducts = useSelector((state) => state.product.list) || [];
@@ -102,12 +106,14 @@ export function useWatchlistProducts({ fallback = [] } = {}) {
       )
       .filter(Boolean);
 
-    if (matchedProducts.length === wishlistIds.length && matchedProducts.length > 0) {
+    if (
+      matchedProducts.length === wishlistEntries.length &&
+      matchedProducts.length > 0
+    ) {
       return { products: matchedProducts, isUsingFallback: false };
     }
 
     // Fallback to list if available
-    const wishlistSet = new Set(wishlistIds);
     const fromList = wishlistEntries
       .map((entry) => decorate(allProducts.find((product) => getProductId(product) === entry.productId), entry))
       .filter(Boolean);

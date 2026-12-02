@@ -89,11 +89,14 @@ export function normalizeWishlistItem(value) {
     getDefaultVariant(item) ||
     getDefaultVariant(wishlistEntry) ||
     null;
+  const variantId =
+    savedVariantId || normalizeObjectId(variant?._id || variant?.id);
+  const variantSku = savedVariantSku || variant?.sku || "";
 
   return {
     productId,
-    variantId: savedVariantId,
-    variantSku: savedVariantSku,
+    variantId,
+    variantSku,
     variantTitle: savedVariantTitle || variant?.title || "",
     attributes:
       item.attributes ||
@@ -215,14 +218,12 @@ function mergeCartItems(items = []) {
 
 export function normalizeCartPayloadForWrite(cart = {}) {
   const items = mergeCartItems(cart?.items || []);
-  const wishlist = Array.from(
-    new Map(
-      (cart?.wishlist || [])
-        .map(normalizeWishlistItem)
-        .filter((item) => item.productId)
-        .map((item) => [wishlistItemKey(item), item]),
-    ).values(),
-  );
+  const uniqueWishlistItems = new Map();
+  (cart?.wishlist || []).forEach((value) => {
+    const item = normalizeWishlistItem(value);
+    if (item.productId) uniqueWishlistItems.set(wishlistItemKey(item), item);
+  });
+  const wishlist = [...uniqueWishlistItems.values()];
   return { items, wishlist };
 }
 

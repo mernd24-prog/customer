@@ -52,7 +52,7 @@ const inquiryTypes = [
   { label: "Returns & Refunds", icon: RefreshCw, subject: "Returns & Refunds" },
   { label: "Business Partnership", icon: Handshake, subject: "Business Partnership" },
   { label: "Seller Support", icon: Store, subject: "Seller Support" },
-  { label: "Customer Support", icon: Headset, subject: "Customer Support" },
+
 ];
 
 export default function ContactUs() {
@@ -251,7 +251,7 @@ export default function ContactUs() {
                     </p>
                   </div>
 
-                  <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+                  <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
                     {inquiryTypes.map((inquiry) => {
                       const Icon = inquiry.icon;
                       const isSelected = selectedInquiry === inquiry.label;

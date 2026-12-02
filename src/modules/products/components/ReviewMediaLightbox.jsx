@@ -1,4 +1,5 @@
 
+import { createPortal } from "react-dom";
 import { IoIosStar } from "react-icons/io";
 import { X } from "lucide-react";
 
@@ -50,7 +51,9 @@ export default function ReviewMediaLightbox({
   onClose,
   onIndexChange,
 }) {
-  if (!images.length) return null;
+  if (!images.length || typeof document === "undefined" || !document.body) {
+    return null;
+  }
 
   const safeIndex = Math.min(Math.max(index, 0), images.length - 1);
   const showNavigation = images.length > 1;
@@ -103,15 +106,15 @@ export default function ReviewMediaLightbox({
 
   const hasReviewDetails = Boolean(review);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 backdrop-blur-xs transition-opacity sm:p-6"
+      className="customer-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm transition-opacity sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`relative flex w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl md:flex-row ${
+        className={`relative flex w-full translate-y-4 flex-col overflow-hidden rounded-lg bg-white shadow-2xl md:flex-row ${
           hasReviewDetails
             ? "max-h-[640px] h-[85vh] max-w-4xl"
             : "max-h-[80vh] max-w-3xl"
@@ -244,6 +247,7 @@ export default function ReviewMediaLightbox({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

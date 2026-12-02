@@ -625,6 +625,7 @@ export default function ProfileTab({ user }) {
         confirmLabel="Verify email"
         confirmDisabled={emailBusy || emailOtp.length !== 6}
         confirmLoading={emailBusy}
+        confirmLoadingLabel="Verifying email…"
         onCancel={() => {
           setEmailOtpSent(false);
           setEmailOtp("");
@@ -660,18 +661,17 @@ export default function ProfileTab({ user }) {
             </p>
           )}
 
-          <div className="flex justify-end">
+        
             <DynamicButton
               variant="link"
-              size="sm"
+             
               onClick={handleSendEmailOtp}
               disabled={emailBusy}
-              className="text-sm font-semibold text-[#1B1D60] underline-offset-4 hover:underline disabled:opacity-50"
             >
               Resend code
             </DynamicButton>
           </div>
-        </div>
+        
       </ConfirmModal>
     </form>
   );

@@ -129,6 +129,7 @@ export default function useCheckout() {
   const fetchedIdsRef = useRef(new Set());
 
   const [quoteData, setQuoteData] = useState(null);
+  const [savingAddress, setSavingAddress] = useState(false);
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [quoteError, setQuoteError] = useState("");
   const [deliveryCheckLoading, setDeliveryCheckLoading] = useState(false);
@@ -1070,25 +1071,30 @@ export default function useCheckout() {
       return labelValue || "home";
     };
 
-    await run(
-      dispatch,
-      addAddress({
-        label: getFormLabel(),
-        fullName: addressValues.fullName,
-        phone: addressValues.phone,
-        line1: addressValues.line1.trim(),
-        line2: addressValues.line2?.trim() || "",
-        city: addressValues.city,
-        state: addressValues.state,
-        postalCode: addressValues.postalCode,
-        country: "India",
-        isDefault: false,
-      }),
-      "Address saved successfully",
-    );
+    setSavingAddress(true);
+    try {
+      await run(
+        dispatch,
+        addAddress({
+          label: getFormLabel(),
+          fullName: addressValues.fullName,
+          phone: addressValues.phone,
+          line1: addressValues.line1.trim(),
+          line2: addressValues.line2?.trim() || "",
+          city: addressValues.city,
+          state: addressValues.state,
+          postalCode: addressValues.postalCode,
+          country: "India",
+          isDefault: false,
+        }),
+        "Address saved successfully",
+      );
 
-    await dispatch(fetchMe());
-    setValue("useNewAddress", false, { shouldValidate: true });
+      await dispatch(fetchMe());
+      setValue("useNewAddress", false, { shouldValidate: true });
+    } finally {
+      setSavingAddress(false);
+    }
   };
 
   const submit = async (values) => {
@@ -1463,6 +1469,7 @@ export default function useCheckout() {
     excludeBlockedItem,
     prevQuotePayloadRef,
     checkoutActionLoading,
+    savingAddress,
     saveCheckoutAddress,
     handleSaveShippingAddressOnly,
     submit,

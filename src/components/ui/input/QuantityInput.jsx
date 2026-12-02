@@ -34,7 +34,7 @@ export default function QuantityInput({
   return (
     <div
       className={cn(
-        "flex w-fit items-center overflow-hidden",
+        "flex w-fit items-center overflow-hidden ",
         resolveInputClasses({ variant: "quantity", size }),
         disabled && "opacity-60",
         className,

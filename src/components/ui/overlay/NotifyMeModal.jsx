@@ -123,7 +123,7 @@ export default function NotifyMeModal({
       return;
     }
 
-    const payload = {
+    const payload = { 
       userId: resolvedUserId,
       name: fullName.trim(),
       email: email.trim(),
@@ -166,6 +166,7 @@ export default function NotifyMeModal({
       iconClassName={submitted ? "text-[#CE9F2D]" : "text-[#3E4093]"}
       confirmLabel={submitted ? "Done" : "Notify Me"}
       confirmLoading={submitting}
+      confirmLoadingLabel="Sending request…"
       confirmDisabled={!submitted && (!isFormValid || submitting)}
       cancelLabel={submitted ? "" : "Cancel"}
       onConfirm={submitted ? onClose : handleSubmit}

@@ -1,5 +1,7 @@
 import { isReplacementOrder } from "../utils/replacementPresentation";
-import { canRetryOrderPayment } from "../utils/paymentRetry";
+import {
+  canRetryOrderPayment,
+} from "../utils/paymentRetry";
 import { useMemo } from "react";
 import OrderActions from "./OrderActions";
 import OrderDocuments from "./OrderDocuments";
@@ -307,6 +309,8 @@ export function OrderPackageCard({
     isSingleItemView,
   ]);
 
+  const hideEmptyTimeline = canRetryOrderPayment(order, status || orderStatus);
+
   return (
     <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#E9DFC8] bg-[#FFFEFB] transition-colors hover:bg-[#FFFCF4]">
       <div className="flex w-full min-w-0 flex-col gap-3 p-2 sm:p-3 md:p-4 lg:p-5">
@@ -373,21 +377,23 @@ export function OrderPackageCard({
                   onReviewClick={setReviewTarget}
                 />
 
-                <div className="min-w-0 rounded-lg border border-[#E7D9B8] bg-[#FAF6EE] p-3 sm:p-4 md:p-5">
-                  <OrderTimeline
-                    isReplacement={isReplacementOrder(order)}
-                    isCancelled={isCancelled}
-                    isReturned={Boolean(resolvedGroupReturn)}
-                    groupCancellation={groupCancellation}
-                    resolvedGroupReturn={resolvedGroupReturn}
-                    group={group}
-                    events={events}
-                    currentRank={currentRank}
-                    shipment={shipment}
-                    expectedDelivery={expectedDelivery}
-                    {...itemProps}
-                  />
-                </div>
+                {!hideEmptyTimeline && (
+                  <div className="min-w-0 rounded-lg border border-[#E7D9B8] bg-[#FAF6EE] p-3 sm:p-4 md:p-5">
+                    <OrderTimeline
+                      isReplacement={isReplacementOrder(order)}
+                      isCancelled={isCancelled}
+                      isReturned={Boolean(resolvedGroupReturn)}
+                      groupCancellation={groupCancellation}
+                      resolvedGroupReturn={resolvedGroupReturn}
+                      group={group}
+                      events={events}
+                      currentRank={currentRank}
+                      shipment={shipment}
+                      expectedDelivery={expectedDelivery}
+                      {...itemProps}
+                    />
+                  </div>
+                )}
 
                 {canShowExistingReview && (
                   <div className="min-w-0">
@@ -414,9 +420,21 @@ export function OrderPackageCard({
         )}
 
         {canRetryOrderPayment(order, status || orderStatus) && (
-          <div role="status" className="mx-3 mb-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:mx-4">
-            Payment is not confirmed. Use Retry Payment below to pay for this existing order. If money was deducted, check the payment status before trying again.
-          </div>
+          hideEmptyTimeline ? (
+            <button
+              type="button"
+              role="status"
+              onClick={handleRetryPayment}
+              disabled={retrying}
+              className="mx-3 mb-3 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-left text-sm text-red-800 transition-colors hover:bg-red-100 disabled:cursor-wait disabled:opacity-70 sm:mx-4"
+            >
+              Payment failed and this order is not confirmed. Click here to retry payment for this order. If money was deducted, check the payment status before trying again.
+            </button>
+          ) : (
+            <div role="status" className="mx-3 mb-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:mx-4">
+              Payment is not confirmed. Use Retry Payment below to pay for this existing order. If money was deducted, check the payment status before trying again.
+            </div>
+          )
         )}
         {/* Full-width bottom action bar */}
         <OrderActions

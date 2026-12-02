@@ -1,7 +1,7 @@
 import { CheckCircle } from "lucide-react";
 import AuthCard from "../../../components/ui/AuthCard";
 import FormField from "../../../components/ui/FormField";
-import OtpInput from "../../../components/ui/OtpInput";
+import AuthOtpField from "../components/AuthOtpField";
 import Seo from "../../../components/ui/Seo";
 import useVerifyRegistration from "../controllers/useVerifyRegistration";
 import { DynamicButton } from "../../../components/ui/button";
@@ -67,15 +67,10 @@ export default function VerifyRegistrationPage() {
             />
           )}
 
-          <label className="text-sm font-semibold text-ink">
-            OTP Code<span className="ml-0.5 text-red-500">*</span>
-          </label>
-          <DynamicInput unwrapped variant="uiHidden" type="hidden" registration={register("otp")} />
-          <OtpInput
-            value={watch("otp") || ""}
-            onChange={(otp) =>
-              setValue("otp", otp, { shouldValidate: true, shouldDirty: true })
-            }
+          <AuthOtpField
+            registration={register("otp")}
+            watch={watch}
+            setValue={setValue}
             error={errors.otp?.message}
           />
 
@@ -87,8 +82,8 @@ export default function VerifyRegistrationPage() {
             disabled={!isValid || loading || verifying}
             className="w-full"
           >
-            <CheckCircle size={18} />
-            Verify &amp; activate account
+            {!verifying && <CheckCircle size={18} />}
+            {verifying ? "Verifying account…" : "Verify & activate account"}
           </PillButton>
           <p className="text-center text-[0.8rem] text-muted">
             Didn&apos;t receive the code?{" "}

@@ -8,6 +8,7 @@ import { ORDER_ROUTES } from "../modules/orders/routes/apiRoutes";
 import { CHECKOUT_ROUTES } from "../modules/checkout/routes/apiRoutes";
 import { CART_ROUTES } from "../modules/cart/routes/apiRoutes";
 import Loader from "../components/ui/Loader";
+import AppErrorBoundary from "../components/ui/AppErrorBoundary";
 import { HomePage } from "../modules/home/pages/HomePage";
 
 const CategoryListingPage = lazy(
@@ -180,8 +181,9 @@ function RouteFallback() {
 
 export default function AppRoutes() {
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <Routes>
+    <AppErrorBoundary>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         <Route element={<AppLayout />}>
           {/* ── Auth routes (guest only) ───────────────────────────────── */}
           <Route element={<GuestRoute />}>
@@ -488,7 +490,8 @@ export default function AppRoutes() {
           {/* ── 404 catch-all ─────────────────────────────────────────── */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </AppErrorBoundary>
   );
 }

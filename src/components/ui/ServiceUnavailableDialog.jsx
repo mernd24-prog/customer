@@ -131,6 +131,8 @@ export default function ServiceUnavailableDialog() {
       iconClassName="text-[var(--customer-gold-dark)]"
       iconSize={26}
       confirmLabel={checking ? "Checking connection..." : "Try again"}
+      confirmLoadingLabel="Checking connection…"
+      loading={checking}
       confirmDisabled={checking || failure.kind === "offline"}
       onConfirm={retry}
       onCancel={() => setFailure(null)}

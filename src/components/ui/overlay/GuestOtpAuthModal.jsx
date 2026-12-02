@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 
 import { cn } from "../../../utils/common";
 import AuthCard from "../../ui/AuthCard";
-import OtpInput from "../../ui/OtpInput";
+import AuthOtpField from "../../../modules/auth/components/AuthOtpField";
 import Button from "../buttons/Button";
 import { otpAuth } from "../../../modules/auth/slices/authSlice";
 import { AUTH_ROUTES } from "../../../modules/auth/routes/apiRoutes";
@@ -15,7 +15,7 @@ import { fetchCart, updateCart } from "../../../modules/cart/slices/cartSlice";
 import { syncGuestCartWithServer } from "../../../utils/ecommerce/cart";
 import { notify } from "../../../utils/notify";
 import DynamicButton from "../../../components/ui/button/button.jsx";
-import DynamicInput from "../../ui/input/input";
+import PhoneField from "../PhoneField";
 
 import { PillButton } from "../../ui/button/buttonSpecialized.jsx";
 
@@ -306,70 +306,35 @@ export default function GuestOtpAuthModal({
             {step === 1 ? (
               <form onSubmit={handleSendOtp} className="space-y-4" noValidate>
                 <div>
-                  <label
-                    htmlFor="guest-mobile"
-                    className="mb-2 block text-sm font-medium text-[#2E2E2E]"
-                  >
-                    Mobile Number (login or registration)
-                    <span className="text-red-500">*</span>
-                  </label>
+                  <PhoneField
+                    id="guest-mobile"
+                    label="Mobile Number (login or registration)"
+                    inputRef={mobileInputRef}
+                    value={mobile}
+                    onChange={(event) => {
+                      const value = event.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
 
-                  <div
-                    className={cn(
-                      "flex h-11 w-full min-w-0 overflow-hidden rounded-md border bg-transparent transition-all duration-200",
-                      errorMessage
-                        ? "border-red-500 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/20"
-                        : "border-[#D6D9DE] focus-within:border-[#CE9F2D] focus-within:ring-2 focus-within:ring-[#CE9F2D]/20",
-                    )}
-                  >
-                    <div className="flex w-[92px] shrink-0 items-center justify-center gap-1 rounded-l-md bg-transparent px-2 text-sm font-medium text-[#5F6470]">
-                      <span>{selectedDialCode}</span>
-                    </div>
+                      setMobile(value);
 
-                    <div className="my-auto h-5 w-px shrink-0 bg-[#D6D9DE]" />
-
-                    <DynamicInput
-                      unwrapped
-                      variant="uiGuestPhone"
-                      id="guest-mobile"
-                      ref={mobileInputRef}
-                      type="tel"
-                      inputMode="numeric"
-                      autoComplete="tel-national"
-                      maxLength={10}
-                      value={mobile}
-                      onChange={(event) => {
-                        const value = event.target.value
-                          .replace(/\D/g, "")
-                          .slice(0, 10);
-
-                        setMobile(value);
-
-                        if (
-                          value.length === 10 &&
-                          selectedDialCode === "+91" &&
-                          !/^[6-9]/.test(value)
-                        ) {
-                          setErrorMessage(
-                            "Mobile number must start with 6, 7, 8, or 9.",
-                          );
-                        } else {
-                          setErrorMessage("");
-                        }
-                      }}
-                      placeholder="Mobile Number"
-                      required
-                    />
-                  </div>
-
-                  {errorMessage && (
-                    <p
-                      role="alert"
-                      className="mt-1.5 text-xs font-semibold text-red-600"
-                    >
-                      {errorMessage}
-                    </p>
-                  )}
+                      if (
+                        value.length === 10 &&
+                        selectedDialCode === "+91" &&
+                        !/^[6-9]/.test(value)
+                      ) {
+                        setErrorMessage(
+                          "Mobile number must start with 6, 7, 8, or 9.",
+                        );
+                      } else {
+                        setErrorMessage("");
+                      }
+                    }}
+                    error={errorMessage ? { message: errorMessage } : undefined}
+                    autoComplete="tel-national"
+                    placeholder="Mobile Number"
+                    required
+                  />
                 </div>
 
                 <PillButton
@@ -384,14 +349,14 @@ export default function GuestOtpAuthModal({
 
                 <p className="text-center text-[0.8rem] text-muted">
                   New numbers create a phone-verified account automatically.
-                  Prefer email and password?
+                  Prefer email and password? 
                   <DynamicButton
-                    size="xs"
+                    className="ml-1"
                     to={AUTH_ROUTES.register}
                     onClick={() => onClose?.()}
                     variant="link"
                   >
-                    Complete registration form
+                       Complete registration form
                   </DynamicButton>
                 </p>
               </form>
@@ -412,18 +377,14 @@ export default function GuestOtpAuthModal({
                     </DynamicButton>
                   </div>
 
-                  <OtpInput
+                  <AuthOtpField
                     value={otp}
-                    length={6}
                     onChange={(value) => {
-                      setOtp(
-                        String(value || "")
-                          .replace(/\D/g, "")
-                          .slice(0, 6),
-                      );
+                      setOtp(value);
                       setErrorMessage("");
                     }}
                     error=""
+                    showLabel={false}
                   />
                 </div>
 
@@ -450,6 +411,7 @@ export default function GuestOtpAuthModal({
                 <PillButton
                  type="submit"
                   size="md"
+                   className="w-full"
                   disabled={isSubmitting || otp.length !== 6}
                 >
                   {isSubmitting

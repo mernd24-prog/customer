@@ -12,7 +12,9 @@ export default class AppErrorBoundary extends React.Component {
     return { hasError: true };
   }
 
-  componentDidCatch(error, errorInfo) {}
+  componentDidCatch(error, errorInfo) {
+    console.error("Page render failed:", error, errorInfo);
+  }
 
   handleReload = () => {
     window.location.reload();

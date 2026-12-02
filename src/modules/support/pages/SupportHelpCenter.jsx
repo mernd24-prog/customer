@@ -24,6 +24,7 @@ import { useCmsRecord } from "../../../hooks/useCmsRecord";
 import { useAuthModal } from "../../auth/context/AuthModalContext";
 import FAQContentSection from "../../../components/faq/FAQContentSection";
 import { cn } from "../../../utils/common";
+import { GoldOutlineButton } from "../../../components/ui/button/buttonSpecialized";
 
 import {
   FALLBACK_SUPPORT,
@@ -445,7 +446,7 @@ export default function SupportHelpCenter() {
                     )}
                   {!supportLoading &&
                     !supportError &&
-                    supportQueries.map((ticket) => (
+                    supportQueries.slice(0, 2).map((ticket) => (
                       <Link
                         key={ticket.id}
                         to={`/support/tickets/${encodeURIComponent(ticket.id)}`}
@@ -466,6 +467,16 @@ export default function SupportHelpCenter() {
                       </Link>
                     ))}
                 </div>
+                {supportQueries.length > 2 && (
+                  <div className="flex justify-center border-t border-[#E7D9B8] bg-white px-2 py-2">
+                    <GoldOutlineButton
+                      to={`/support/tickets/${encodeURIComponent(supportQueries[0].id)}`}
+                      size="xs"
+                    >
+                      View All
+                    </GoldOutlineButton>
+                  </div>
+                )}
               </section>
             </div>
           }

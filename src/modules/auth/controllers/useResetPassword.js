@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -18,7 +18,9 @@ export default function useResetPassword() {
   const navigate = useNavigate();
   const location = useLocation();
   const run = useToastThunk();
-  const { loading, error } = useSelector((s) => s.auth);
+  const { error } = useSelector((s) => s.auth);
+  const [loading, setLoading] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
 
   useEffect(() => {
     dispatch(clearError());
@@ -37,10 +39,12 @@ export default function useResetPassword() {
       email: location.state?.email || "",
       otp: "",
       newPassword: "",
+      confirmPassword: "",
     },
   });
 
   const submit = useCallback(async (values) => {
+    setLoading(true);
     try {
       const response = await run(
         dispatch,
@@ -59,17 +63,18 @@ export default function useResetPassword() {
       }, 1500);
     } catch (requestError) {
       // Errors handled by thunk/toast
+    } finally {
+      setLoading(false);
     }
   }, [dispatch, run, navigate]);
 
   const handleResendOtp = useCallback(() => {
     const email = watch("email");
     if (!email) return;
-    run(
-      dispatch,
-      resendOtp({ email, purpose: "forgot_password" }),
-      "OTP resent",
-    );
+    setResendLoading(true);
+    run(dispatch, resendOtp({ email, purpose: "forgot_password" }), "OTP resent")
+      .catch(() => {})
+      .finally(() => setResendLoading(false));
   }, [watch, dispatch, run]);
 
   return {
@@ -80,6 +85,7 @@ export default function useResetPassword() {
     errors,
     isValid,
     loading,
+    resendLoading,
     error,
     submit,
     handleResendOtp

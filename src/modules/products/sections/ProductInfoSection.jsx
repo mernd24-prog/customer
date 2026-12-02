@@ -72,8 +72,8 @@ function ProductDescription({ content }) {
         <DynamicButton
           onClick={() => setExpanded((prev) => !prev)}
           variant="link"
-          size="none"
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold"
+
+          className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold"
         >
           <span>{expanded ? "Read Less" : "Read More"}</span>
           {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}

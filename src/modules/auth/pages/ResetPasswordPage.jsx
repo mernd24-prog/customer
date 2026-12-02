@@ -1,15 +1,14 @@
 import AuthCard from "../../../components/ui/AuthCard";
 import FormField from "../../../components/ui/FormField";
-import OtpInput from "../../../components/ui/OtpInput";
+import AuthOtpField from "../components/AuthOtpField";
 import Seo from "../../../components/ui/Seo";
 import { AUTH_ROUTES } from "../routes/apiRoutes";
 import AppErrorBoundary from "../../../components/ui/AppErrorBoundary";
 import useResetPassword from "../controllers/useResetPassword";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, LoaderCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { DynamicButton } from "../../../components/ui/button";
 import { PillButton } from "../../../components/ui/button/buttonSpecialized";
-import { DynamicInput } from "../../../components/ui/input";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -21,6 +20,7 @@ export default function ResetPasswordPage() {
     errors,
     isValid,
     loading,
+    resendLoading,
     error,
     submit,
     handleResendOtp,
@@ -48,20 +48,11 @@ export default function ResetPasswordPage() {
             required
           />
 
-          <label className="text-sm font-semibold text-ink">
-            Otp Code<span className="ml-0.5 text-red-500">*</span>
-          </label>
-          <DynamicInput
-            unwrapped
-            variant="uiHidden"
-            type="hidden"
+          <AuthOtpField
+            label="Otp Code"
             registration={register("otp")}
-          />
-          <OtpInput
-            value={watch("otp") || ""}
-            onChange={(otp) =>
-              setValue("otp", otp, { shouldValidate: true, shouldDirty: true })
-            }
+            watch={watch}
+            setValue={setValue}
             error={errors.otp?.message}
           />
 
@@ -76,7 +67,7 @@ export default function ResetPasswordPage() {
             required
           />
 
-          <DynamicInput
+          <FormField
             id="confirmPassword"
             label="Confirm Password"
             type="password"
@@ -86,7 +77,8 @@ export default function ResetPasswordPage() {
             placeholder="Confirm Your New Password"
             required
           />
-
+          
+          
           {error && (
             <div
               className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3  text-sm text-red-700"
@@ -107,14 +99,17 @@ export default function ResetPasswordPage() {
             Reset Password
           </PillButton>
 
-          <p className="text-center text-[0.8rem] text-muted">
+          <p className="flex items-center justify-center text-[0.8rem] text-muted">
             Didn&apos;t receive the OTP?{" "}
             <DynamicButton
               type="button"
               variant="link"
+              className="ml-1 inline-flex w-[124px] justify-start whitespace-nowrap"
+              disabled={resendLoading}
               onClick={handleResendOtp}
             >
-              Resend OTP
+              {resendLoading && <LoaderCircle size={14} className="mr-1 animate-spin" />}
+              {resendLoading ? "Resending OTP..." : "Resend OTP"}
             </DynamicButton>
           </p>
 
@@ -124,7 +119,7 @@ export default function ResetPasswordPage() {
               variant="link"
               to={AUTH_ROUTES.login}
             >
-              <ArrowLeft />
+              <ArrowLeft size={14} />
               Back to Login
             </DynamicButton>
           </p>

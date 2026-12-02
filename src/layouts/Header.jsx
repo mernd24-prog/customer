@@ -528,7 +528,7 @@ export const Navbar = ({ icons: propIcons }) => {
                     </span>
 
                     <span className="hidden min-w-0 flex-col text-left leading-tight lg:flex">
-                      <span className="max-w-[130px] truncate text-[16px] font-bold text-[#2E2E2E]">
+                      <span className="capitalize max-w-[130px] truncate text-[16px] font-bold text-[#2E2E2E]">
                         {accountLabel}
                       </span>
 

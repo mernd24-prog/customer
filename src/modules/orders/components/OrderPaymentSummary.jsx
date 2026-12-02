@@ -129,6 +129,7 @@ function OrderPaymentSummary({
   walletDiscount,
   shipping,
   shippingLoading = false,
+  shippingUnavailable = false,
   customerPlatformFee,
   customerPlatformFeeTax,
   customerAmount,
@@ -313,8 +314,19 @@ function OrderPaymentSummary({
           <SummaryRow
             label="Shipping (Collected for Seller)"
             value={
-              shippingLoading
-                ? "Calculating..."
+              shippingUnavailable
+                ? "Unavailable"
+                : shippingLoading
+                ? (
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      Calculating...
+                      <Loader2
+                        size={15}
+                        className="animate-spin text-[#CE9F2D]"
+                        aria-label="Calculating shipping"
+                      />
+                    </span>
+                  )
                 : asNumber?.(shipping) === 0
                   ? "FREE"
                   : formatMoney(shipping || 0, currency)
@@ -427,7 +439,7 @@ function OrderPaymentSummary({
                 />
 
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium leading-6 text-[#2E2E2E] sm:text-[15px] md:text-[16px]">
+                  <span className=" block text-sm font-medium leading-6 text-[#2E2E2E] sm:text-[15px] md:text-[16px]">
                     {option.label}
                   </span>
                   {option.enabled === false && option.disabledReason ? (

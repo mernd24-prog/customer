@@ -51,7 +51,7 @@ export default function AddressTab({ user }) {
     handleShowAllAddresses,
   } = useAddressBook(user);
 
-  const visibleAddresses = showAllAddresses ? addresses : addresses.slice(0, 4);
+  const visibleAddresses = showAllAddresses ? addresses : addresses.slice(0, 2);
 
   if ((loading || !user) && !showAddForm) {
     return (
@@ -162,7 +162,7 @@ export default function AddressTab({ user }) {
                 );
               })}
             </div>
-            {addresses.length > 4 && (
+            {addresses.length > 2 && (
               <div className="flex justify-center border-t border-[#E7D9B8] px-4 py-4">
                 <GoldOutlineButton
                   onClick={handleShowAllAddresses}
@@ -174,7 +174,7 @@ export default function AddressTab({ user }) {
                     </>
                   ) : (
                     <>
-                      Show {addresses.length - 4} More Addresses
+                      Show More Addresses
                       <ChevronDown size={16} />
                     </>
                   )}
@@ -203,6 +203,8 @@ export default function AddressTab({ user }) {
         iconSize={22}
         description="This saved address will be removed from your account. You can add it again later if needed."
         confirmLabel={loading ? "Deleting..." : "Delete Address"}
+        confirmLoadingLabel="Deleting address…"
+        loading={loading}
         cancelLabel="Keep Address"
         onCancel={() => setDeleteAddressId(null)}
         onConfirm={confirmDelete}

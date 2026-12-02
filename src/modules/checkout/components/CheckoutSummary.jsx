@@ -55,6 +55,7 @@ export default function CheckoutSummary({
   subtotal,
   total,
   quote,
+  shippingUnavailable = false,
   quoteLoading = false,
   quoteError = "",
   loading,
@@ -152,7 +153,8 @@ export default function CheckoutSummary({
         discount={quoteDiscount}
         walletDiscount={quoteWallet}
         shipping={quoteShipping}
-        shippingLoading={!hasQuoteShipping}
+        shippingLoading={!hasQuoteShipping && !shippingUnavailable}
+        shippingUnavailable={shippingUnavailable}
         customerPlatformFee={customerPlatformFee}
         customerPlatformFeeTax={customerPlatformFeeTax}
         couponDiscount={quoteCouponDiscount}

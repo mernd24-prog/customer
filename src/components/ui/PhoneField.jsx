@@ -7,6 +7,7 @@ export default function PhoneField({
   countries = [],
   phoneRegistration,
   dialCodeRegistration,
+  inputRef,
   error,
   placeholder = "Enter your phone",
   required = false,
@@ -28,11 +29,11 @@ export default function PhoneField({
       </span>
 
       <div
-        className={`relative flex h-11 w-full min-w-0 overflow-hidden rounded-lg border bg-transparent shadow-sm transition-colors duration-200 ease-out focus-within:border-[var(--customer-gold)]/70 ${
+        className={`relative box-border flex h-[42px] min-h-[42px] max-h-[42px] w-full min-w-0 overflow-hidden rounded-[var(--customer-radius-sm)] border bg-transparent shadow-sm transition-colors duration-200 ease-out focus-within:border-[var(--customer-gold)]/70 ${
           error ? "border-red-500" : "border-[var(--customer-border)]"
         }`}
       >
-        <div className=" flex h-full w-[45px] shrink-0 items-center justify-center px-2 text-lg  font-normal leading-5 text-[var(--customer-ink)]">
+        <div className=" flex h-full w-[45px] shrink-0 items-center justify-center px-2 text-base  font-normal leading-5 text-[var(--customer-ink)]">
           <span>{FIXED_INDIAN_DIAL_CODE}</span>
         </div>
 
@@ -48,6 +49,7 @@ export default function PhoneField({
         {/* Phone number */}
         <input
           id={id}
+          ref={inputRef}
           type="tel"
           placeholder={placeholder}
           maxLength={10}
@@ -64,7 +66,7 @@ export default function PhoneField({
 
       {(reserveErrorSpace || error?.message) && (
         <span
-          className={`mt-0.5 text-xs font-normal leading-[18px] text-red-600 ${reserveErrorSpace ? "min-h-[18px]" : ""}`}
+          className={`mt-0.5 text-xs leading-4 font-normal text-red-600 ${reserveErrorSpace ? "min-h-4" : ""}`}
           aria-live="polite"
         >
           {error?.message}
