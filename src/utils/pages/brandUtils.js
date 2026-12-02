@@ -1,4 +1,5 @@
 import { getImageUrlFromValue } from "../../utils/ecommerce/index.js";
+import { brandToSlug } from "../ecommerce/brand.js";
 
 export const isReferenceId = (value) => /^[a-f\d]{24}$/i.test(String(value || "").trim());
 
@@ -68,8 +69,11 @@ export function slugifyBrand(value = "") {
 
 export function getBrandRouteKey(brand) {
   if (!brand) return "";
-  if (typeof brand === "string") return slugifyBrand(brand);
-  return brand.slug || (isReferenceId(brand.code) ? "" : brand.code) || slugifyBrand(getBrandName(brand));
+  if (typeof brand === "string") return brandToSlug(brand);
+  // Use the same canonical name-based slug everywhere. Provider/API slugs
+  // may encode punctuation differently (for example H&M -> h-m), while the
+  // brand route and search resolver use H&M -> hm.
+  return brandToSlug(getBrandName(brand)) || (isReferenceId(brand.code) ? "" : brand.code);
 }
 
 export function getBrandLogo(brand) {

@@ -1,6 +1,6 @@
 import { formatMoney } from '../../../utils/ecommerce';
 import { label } from '../utils/orderItems';
-import { requestItemDetails, requestItemId, requestRefundDetails } from '../utils/orderRequestDetails';
+import { requestItemDetails, requestItemId, requestRefundDetails, requestItemRefundAmount } from '../utils/orderRequestDetails';
 
 const date = value => {
   if (!value) return null;
@@ -40,11 +40,12 @@ export default function OrderRequestDetails({ returns = [], cancellations = [], 
         </dl>
         {affected.length > 0 && <div className="mt-4 border-t border-[#EEE8DC] pt-3"><h4 className="text-sm font-semibold">Affected items</h4><ul className="mt-2 space-y-3">{affected.map((entry, itemIndex) => {
           const item = requestItemDetails(entry, items);
+          const itemRefund = requestItemRefundAmount(record, entry, type);
           return <li key={`${item.id}-${itemIndex}`} className="text-sm text-[#1F2430]"><p className="font-medium">{item.title}</p>
             {item.variant && <p>Variant: {item.variant}</p>}{item.attributes && <p>{item.attributes}</p>}{item.sku && <p className="text-xs text-[#707070]">SKU: {item.sku}</p>}
             <p className="mt-1">{item.quantity != null && `Requested quantity: ${item.quantity}`}{item.approved != null && ` · Approved: ${item.approved}`}{item.received != null && ` · Received: ${item.received}`}</p>
             {item.collected != null && <p>Collected quantity: {item.collected}</p>}
-            {!replacement && item.refundAmount !== null && <p>Item refund amount: {money(item.refundAmount)}</p>}
+            {!replacement && itemRefund !== null && <p>Item refund amount: {money(itemRefund)}{type === 'cancellation' && <span className="text-xs text-[#707070]"> (including allocated eligible charges)</span>}</p>}
           </li>;
         })}</ul></div>}
         <div className="mt-4 border-t border-[#EEE8DC] pt-3">

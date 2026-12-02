@@ -409,9 +409,13 @@ export default function ImageGallery({
         <IconActionButton
           title="Add to Wishlist"
           onClick={onWishlist}
-          className="text-[#1B1D60]"
+          className={isWishlisted ? "border-rose-200 bg-rose-50/90 text-rose-500" : "text-[#1B1D60] hover:text-rose-500"}
         >
-          <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
+          <Heart
+            size={18}
+            fill={isWishlisted ? "#e11d48" : "none"}
+            stroke={isWishlisted ? "#e11d48" : "currentColor"}
+          />
         </IconActionButton>
 
         <div ref={shareRef} className="relative">

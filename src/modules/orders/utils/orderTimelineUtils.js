@@ -81,6 +81,10 @@ export const getCancellationSteps = (
       scenario === "sellerCancellation",
   );
   const isMerchantFault = isRtoCancellation || isSellerCancellation;
+  const refundStatus = effectiveCancellation.refund_status || effectiveCancellation.refundStatus;
+  const hasRefundAllocation = Number(effectiveCancellation.wallet_refund_amount ?? effectiveCancellation.walletRefundAmount ?? 0) > 0 ||
+    Number(effectiveCancellation.provider_refund_amount ?? effectiveCancellation.providerRefundAmount ?? 0) > 0;
+  const noRefundRequired = refundStatus === 'not_required' || (isCodOrder && !hasRefundAllocation && !['completed', 'processed'].includes(refundStatus));
 
   steps.push({
     label: isRtoCancellation
@@ -128,16 +132,18 @@ export const getCancellationSteps = (
       effectiveCancellation.status === "cancellation_approved" ||
       effectiveCancellation.status === "cancelled";
     steps.push({
-      label: isMerchantFault ? "Refund eligibility confirmed" : "Cancellation approved",
+      label: isMerchantFault && !noRefundRequired ? "Refund eligibility confirmed" : "Cancellation approved",
       completed: Boolean(isApproved),
       status: "approved",
       time: timelineEvent?.created_at || null,
       note: isApproved
         ? isMerchantFault
-          ? "The item amount and eligible customer-paid delivery and platform fees will be returned."
+          ? noRefundRequired ? "Cancellation request has been approved. No payment was collected, so no refund is required." : "The item amount and eligible customer-paid delivery and platform fees will be returned."
           : "Cancellation request has been approved."
         : null,
     });
+
+    if (noRefundRequired) return steps;
 
     const isRefunded =
       effectiveCancellation.refund_status === "completed" ||

@@ -19,11 +19,12 @@ export function useProductDetailImages({ product, selectedVariant }) {
       ? [product.imageUrl]
       : [];
 
-  const rawMergedImages = (
-    variantImages.length > 0
-      ? [...variantImages, ...commonImages]
-      : [...productImages, ...commonImages]
-  ).filter(Boolean);
+  const rawMergedImages = [
+    ...variantImages,
+    ...productImages,
+    ...commonImages,
+    ...(Array.isArray(product?.imageUrls) ? product.imageUrls : []),
+  ].filter(Boolean);
 
   const images = Array.from(
     new Set(

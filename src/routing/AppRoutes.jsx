@@ -217,8 +217,7 @@ export default function AppRoutes() {
 
           <Route path="/faq" element={<FAQPage />} />
 
-          {/* Not working */}
-          <Route path="/contact-us" element={<ContactUs />} />
+
 
           <Route path="/support" element={<SupportHelpCenter />} />
 

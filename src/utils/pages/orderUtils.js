@@ -591,7 +591,6 @@ export const resolveOrderItemDisplayStatus = (
     return fallback;
   }
   const effective = item.effective_status || item.effectiveStatus;
-  if (effective && effective !== "initiated") return String(effective).toLowerCase();
 
   let actualFulfillmentGroups = Array.isArray(fulfillmentGroups) ? fulfillmentGroups : [];
   let actualReturns = Array.isArray(returns) ? returns : [];
@@ -665,7 +664,12 @@ export const resolveOrderItemDisplayStatus = (
       "",
     ).toLowerCase();
 
-    if (["rejected", "qc_failure_upheld", "replaced"].includes(retStatus) || (retStatus === "closed" && refundStatus !== "completed")) {
+    const exchange = ['replacement', 'exchange'].includes(matchingReturn.resolution);
+    const exchangeCompleted = exchange && (['replaced', 'replacement_delivered'].includes(retStatus) ||
+      matchingReturn.collectionQc?.exchangeCompletedAt || ['delivered', 'completed'].includes(matchingReturn.replacement?.status));
+    if (exchangeCompleted) {
+      resolvedReturnStatus = 'replaced';
+    } else if (["rejected", "qc_failure_upheld"].includes(retStatus) || (retStatus === "closed" && refundStatus !== "completed")) {
       resolvedReturnStatus = "";
     } else if (refundStatus === "completed" || retStatus === "refunded") {
       resolvedReturnStatus = "refunded";
@@ -731,6 +735,7 @@ export const resolveOrderItemDisplayStatus = (
     timelineCancellationStatus ||
     (isFullyCancelled ? "cancelled" : "") ||
     resolvedReturnStatus ||
+    (effective && effective !== 'initiated' ? String(effective).toLowerCase() : '') ||
     item.return_status ||
     item.returnStatus ||
     fulfillmentReturnStatus ||

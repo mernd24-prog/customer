@@ -10,6 +10,7 @@ import ShowMoreText from "../../../utils/showMore";
 import { getOpaqueOrderPath } from "../../../utils/routeTokens";
 import { formatMoney } from "../../../utils/ecommerce";
 import { getReviewProductId, getReviewOrderItemId } from "../utils/orderItems";
+import { returnedItemRefundAmount } from "../utils/orderRequestDetails";
 import {
   getOrderId,
   getOrderStatus,
@@ -56,19 +57,21 @@ export default function OrderItemSummaryCard({
       : [];
 
   const replacement = isReplacementOrder(order);
-  const resolvedStatus = suppliedStatus || resolveOrderItemDisplayStatus(
+  const itemReturns = returns.length ? returns : order?.relations?.returns || order?.returns || [];
+  const resolvedStatus = resolveOrderItemDisplayStatus(
     item,
-    getOrderStatus(order),
+    suppliedStatus || getOrderStatus(order),
     shipments,
     [],
     order?.relations?.cancellations || order?.cancellations || [],
-    returns,
+    itemReturns,
   );
   const itemStatus = replacement ? replacementStatus(resolvedStatus) : resolvedStatus;
 
   const orderedQuantity = Math.max(Number(item.quantity || 0), 0);
 
   const itemTotal = getCustomerItemLineTotal(item);
+  const refundAmount = replacement ? null : returnedItemRefundAmount(item, itemReturns);
 
   const itemDetailPath = getOpaqueOrderPath(id, {
     query: itemId ? `?orderItemId=${encodeURIComponent(itemId)}` : "",
@@ -192,6 +195,7 @@ export default function OrderItemSummaryCard({
       </p>
 
       {/* Mobile: show quantity only, never show color */}
+      {refundAmount !== null && <p className="mt-1 text-xs font-semibold text-[#1F2430]">Refund amount: {formatMoney(refundAmount, currency)}</p>}
       <div className="mt-1.5 flex items-center gap-x-2 text-xs text-[#777777]">
         {orderedQuantity > 1 && (
           <span>Qty: {orderedQuantity}</span>
@@ -285,6 +289,7 @@ export default function OrderItemSummaryCard({
             {replacement ? "Replacement" : formatMoney(itemTotal, currency)}
           </span>
           {replacement && <span className="text-xs text-[#6F7480]">No additional charge</span>}
+          {refundAmount !== null && <span className="mt-1 text-xs font-semibold text-[#1F2430]">Refund amount: {formatMoney(refundAmount, currency)}</span>}
         </div>
 
         <div className="col-span-4 flex min-w-0 items-start justify-start gap-2 lg:col-span-3">

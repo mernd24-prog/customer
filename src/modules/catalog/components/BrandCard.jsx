@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "../../../utils/common";
 import { getOptimizedCloudinaryUrl } from "../../../utils/ecommerce";
+import { brandToSlug } from "../../../utils/ecommerce/brand";
 
 
 import DynamicButton from "../../../components/ui/button/button.jsx";
@@ -35,7 +36,7 @@ export default function BrandCard({
 
   const to =
     href ||
-    `/brands/${encodeURIComponent((name || "").toLowerCase().replace(/\s+/g, "-"))}`;
+    `/brands/${encodeURIComponent(brandToSlug(name || ""))}`;
 
 
   const content = (

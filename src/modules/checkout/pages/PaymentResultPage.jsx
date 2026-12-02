@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -11,6 +11,8 @@ import {
 } from "../../../components/ui/button/buttonSpecialized";
 import { fetchOrderById } from "../../orders/slices/orderSlice";
 import { fetchMe } from "../../../features/user/userSlice";
+import { reconcilePayment } from "../../../features/payment/paymentSlice";
+import { paymentPayload } from "../../../utils/razorpay";
 
 import {
   findFetchedOrder,
@@ -30,6 +32,8 @@ import PaymentStatusCard from "../components/PaymentStatusCard";
 
 export function PaymentResultPage() {
   const dispatch = useDispatch();
+  const [checkingPayment, setCheckingPayment] = useState(false);
+  const [paymentCheckMessage, setPaymentCheckMessage] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -260,7 +264,16 @@ export function PaymentResultPage() {
                   status={status}
                   title={title}
                   description={description}
-                  action={actionButton}
+                  action={<>{status !== "success" && !isCod && <GoldOutlineButton size="sm" disabled={checkingPayment} onClick={async () => {
+                    if (checkingPayment) return;
+                    setCheckingPayment(true); setPaymentCheckMessage("");
+                    try {
+                      const result = paymentPayload(await dispatch(reconcilePayment({ orderId })).unwrap());
+                      setPaymentCheckMessage(result.reviewRequired ? "Your payment needs finance review. Contact support before paying again." : result.status === "captured" ? "Payment confirmed." : "Final confirmation has not arrived. Please do not pay twice.");
+                      await dispatch(fetchOrderById({ orderId })).unwrap();
+                    } catch (error) { setPaymentCheckMessage(error.message || "Unable to check payment status. Please try again shortly."); }
+                    finally { setCheckingPayment(false); }
+                  }}>{checkingPayment ? "Checking..." : "Check payment status"}</GoldOutlineButton>}{actionButton}{paymentCheckMessage && <span role="status" className="text-sm">{paymentCheckMessage}</span>}</>}
                   orderRef={displayOrderRef}
                   deliveryLabel={
                     status === "success" ||

@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useToastThunk } from "../../../../hooks/useToastThunk";
 import { fetchOrderById, retryOrderPayment } from "../../slices/orderSlice";
-import { initiatePayment, verifyPayment } from "../../../../features/payment/paymentSlice";
+import { initiatePayment, verifyPayment, reconcilePayment } from "../../../../features/payment/paymentSlice";
 import { openRazorpayCheckout, paymentPayload } from "../../../../utils/razorpay";
 import { notify } from "../../../../utils/notify";
 import { getOrderStatus } from "../../../../utils/pages/orderUtils";
@@ -19,6 +19,16 @@ export function useOrderPayment({ orderId, order, userState }) {
     setRetrying(true);
     let checkoutStarted = false;
     try {
+      const reconciliation = paymentPayload(await dispatch(reconcilePayment({ orderId })).unwrap());
+      if (reconciliation.reviewRequired) {
+        notify.error("This payment needs review. Please contact support before paying again.");
+        return;
+      }
+      if (["captured", "authorized", "partially_refunded", "refunded"].includes(reconciliation.status)) {
+        await dispatch(fetchOrderById({ orderId })).unwrap();
+        navigate(`/payment/${reconciliation.status === "captured" ? "success" : "failed"}?orderId=${orderId}&reason=pending_confirmation`);
+        return;
+      }
       await run(dispatch, retryOrderPayment({ orderId }), null);
       const paymentResult = await run(
         dispatch,

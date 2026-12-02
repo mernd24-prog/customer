@@ -1,5 +1,5 @@
 import { isReplacementOrder } from "../utils/replacementPresentation";
-import { returnVisitSchedule } from "../utils/orderRequestDetails";
+import { returnVisitSchedule, returnedItemRefundAmount } from "../utils/orderRequestDetails";
 import { cancellationRequesterLabel } from "../../../utils/cancellationRequester";
 import { Link } from "react-router-dom";
 import { Package, ExternalLink } from "lucide-react";
@@ -263,17 +263,7 @@ export function OrderItemCard({
     item?.returnLifecycle?.returnId ||
     null;
 
-  const refundAmount =
-    returnDetails?.refundAmount ??
-    returnDetails?.refund_amount ??
-    returnDetails?.refund?.requestedAmount ??
-    returnDetails?.refund?.amount ??
-    returnDetails?.refundBreakup?.totalRefundAmount ??
-    returnDetails?.refund_breakup?.total_refund_amount ??
-    item?.return_lifecycle?.refundAmount ??
-    item?.return_lifecycle?.refund_amount ??
-    item?.returnLifecycle?.refundAmount ??
-    null;
+  const refundAmount = returnedItemRefundAmount(item, returnDetails ? [returnDetails] : []);
 
   const returnReason =
     returnDetails?.reason ||

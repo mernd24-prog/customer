@@ -420,6 +420,10 @@ function OrderPaymentSummary({
                   checked={selectedPaymentProvider === option.provider}
                   disabled={option.enabled === false}
                   onChange={(e) => onPaymentProviderChange?.(e.target.value)}
+                  inputClassName="m-0 mt-0.5 h-5 w-5 shrink-0 self-start"
+                  name="checkout-payment-provider"
+                  id={`checkout-payment-${option.provider}`}
+                  aria-label={option.label}
                 />
 
                 <span className="min-w-0 flex-1">

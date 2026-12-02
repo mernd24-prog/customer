@@ -848,6 +848,8 @@ export const CategoryBar = ({
 
   if (compact) {
     return (
+      <>
+      <div aria-hidden="true" className="h-[45px] lg:h-[47px]" />
       <nav
         ref={categoryBarRef}
         aria-label="Category Navigation"
@@ -923,6 +925,7 @@ export const CategoryBar = ({
           </div>
         </div>
       </nav>
+      </>
     );
   }
 

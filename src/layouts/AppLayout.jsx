@@ -144,9 +144,7 @@ export default function AppLayout() {
       <Header />
 
       <main
-        className={`main-content customer-container pt-[var(--customer-header-height,0px)] ${
-          showCategoryBar ? "mt-[30px]" : ""
-        }`}
+        className="main-content customer-container pt-[var(--customer-header-height,0px)]"
       >
         {showCategoryBar && <CategoryBar compact />}
 

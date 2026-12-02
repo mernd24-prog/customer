@@ -96,6 +96,7 @@ export const endpoints = {
     options: `${API_PREFIX}/payments/options`,
     initiate: `${API_PREFIX}/payments/initiate`,
     verify: `${API_PREFIX}/payments/verify`,
+    reconcile: `${API_PREFIX}/payments/reconcile`,
   },
   delivery: {
     serviceability: `${API_PREFIX}/delivery/serviceability`,

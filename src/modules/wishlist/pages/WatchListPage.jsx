@@ -22,11 +22,15 @@ export default function WatchlistPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef(null);
 
-  const visibleProducts = products.slice(0, visibleCount);
-  const hasMore = visibleCount < products.length;
+  const uniqueProducts = products.filter((product, index, list) => {
+    const key = wishlistItemKey(product.wishlistEntry || product);
+    return list.findIndex((item) => wishlistItemKey(item.wishlistEntry || item) === key) === index;
+  });
+  const visibleProducts = uniqueProducts.slice(0, visibleCount);
+  const hasMore = visibleCount < uniqueProducts.length;
   useEffect(() => {
-    setVisibleCount((prev) => Math.max(PAGE_SIZE, prev));
-  }, [products.length]);
+    setVisibleCount((prev) => Math.min(Math.max(PAGE_SIZE, prev), uniqueProducts.length));
+  }, [uniqueProducts.length]);
   useEffect(() => {
     if (!sentinelRef.current || !hasMore) return;
 
@@ -34,7 +38,7 @@ export default function WatchlistPage() {
       (entries) => {
         if (entries[0].isIntersecting) {
           setVisibleCount((prev) =>
-            Math.min(prev + PAGE_SIZE, products.length),
+            Math.min(prev + PAGE_SIZE, uniqueProducts.length),
           );
         }
       },
@@ -43,7 +47,7 @@ export default function WatchlistPage() {
 
     observer.observe(sentinelRef.current);
     return () => observer.disconnect();
-  }, [hasMore, products.length]);
+  }, [hasMore, uniqueProducts.length]);
 
   const removeProduct = (product) => {
     if (isUsingFallback) {

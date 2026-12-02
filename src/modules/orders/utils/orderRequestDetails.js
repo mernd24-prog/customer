@@ -6,6 +6,42 @@ export const requestAmount = (...values) => {
   return Number.isFinite(number) && number >= 0 ? number : null;
 };
 export const requestItemId = item => String(item?.orderItemId ?? item?.order_item_id ?? item?.id ?? '');
+// Cancellation item snapshots contain product value only. Allocate the request's
+// eligible shipping/fees in paise so item refunds add up to its actual total.
+export const requestItemRefundAmount = (record = {}, entry = {}, type = 'return') => {
+  const entries = Array.isArray(record.items) ? record.items : [];
+  const total = requestAmount(record.refundAmount, record.refund_amount, record.refund?.amount, record.refundBreakup?.totalRefundAmount);
+  const own = requestAmount(entry.refundAmount, entry.refund_amount);
+  if (type !== 'cancellation') return own ?? (entries.length === 1 ? total : null);
+  if (total === null || !entries.length) return own;
+  const index = entries.indexOf(entry) >= 0 ? entries.indexOf(entry) : entries.findIndex(item => requestItemId(item) === requestItemId(entry));
+  if (index < 0) return own;
+  if (entries.length === 1) return total;
+  const weights = entries.map(item => requestAmount(item.refundAmount, item.refund_amount));
+  if (weights.some(amount => amount === null)) return own;
+  const sum = weights.reduce((amount, value) => amount + value, 0);
+  if (sum === 0) return total === 0 ? 0 : null;
+  const totalPaise = Math.round(total * 100);
+  // Allocate by cumulative rounding to preserve the exact request total.
+  const before = weights.slice(0, index).reduce((amount, value) => amount + value, 0);
+  return (Math.round(totalPaise * (before + weights[index]) / sum) - Math.round(totalPaise * before / sum)) / 100;
+};
+
+export const returnedItemRefundAmount = (item = {}, returns = []) => {
+  const records = returns.filter(record => !['rejected', 'cancelled', 'qc_failure_upheld'].includes(String(record.status || '').toLowerCase()) &&
+    !['replacement', 'exchange'].includes(record.resolution));
+  let amount = null;
+  for (const record of records) {
+    const entry = record.items?.find(candidate => requestItemId(candidate) === requestItemId(item));
+    if (!entry) continue;
+    const value = requestItemRefundAmount(record, entry, 'return');
+    if (value !== null) amount = Math.round(((amount ?? 0) + value) * 100) / 100;
+  }
+  if (amount !== null) return amount;
+  const lifecycle = item.return_lifecycle || item.returnLifecycle || {};
+  if (['replacement', 'exchange'].includes(lifecycle.resolution) || ['rejected', 'cancelled', 'qc_failure_upheld'].includes(lifecycle.status)) return null;
+  return requestAmount(lifecycle.refundAmount, lifecycle.refund_amount);
+};
 export const requestItemDetails = (entry = {}, orderItems = []) => {
   const source = orderItems.find(item => requestItemId(item) === requestItemId(entry));
   const item = source || entry;

@@ -103,7 +103,12 @@ export default function ProductResultsLayout({
   return (
     <>
       {" "}
-      <ActiveFilterChips filters={filters} onRemove={onRemoveFilter} />{" "}
+      {/* Brand selections are already shown with their checked option in the
+          sidebar. Keeping a second chip here made the same brand appear twice. */}
+      <ActiveFilterChips
+        filters={filters.filter((filter) => filter?.type !== "brand")}
+        onRemove={onRemoveFilter}
+      />{" "}
       <div className="flex items-start gap-8 w-full mb-8 ">
         {" "}
         {/* Hide desktop filter completely on empty state */}{" "}
@@ -156,7 +161,7 @@ export default function ProductResultsLayout({
                 {" "}
                 <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {" "}
-                  <h4 className="text-m md:text-[20px] m-0">
+                  <h4 className="min-w-0 flex-1 whitespace-nowrap text-m md:text-[20px] m-0">
                     {" "}
                     Showing {rangeStart}-{rangeEnd} of {totalCount} Results{" "}
                   </h4>{" "}

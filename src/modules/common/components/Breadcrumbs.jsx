@@ -61,7 +61,19 @@ export default function Breadcrumbs({
     if (!value) return;
 
     try {
-      await navigator.clipboard.writeText(value);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = value;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        if (!document.execCommand("copy")) throw new Error("copy failed");
+        document.body.removeChild(input);
+      }
       setCopied(true);
       notify.success("Order number copied to clipboard!");
       setTimeout(() => setCopied(false), 2000);

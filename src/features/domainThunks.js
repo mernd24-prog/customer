@@ -277,6 +277,9 @@ export const orderThunks = {
 };
 
 export const paymentThunks = {
+  reconcilePayment: makeThunk("payment/reconcilePayment", {
+    method: "post", url: endpoints.payments.reconcile, data: body,
+  }),
   fetchPayments: makeThunk("payment/fetchPayments", {
     url: endpoints.payments.me,
   }),

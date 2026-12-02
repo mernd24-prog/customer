@@ -17,6 +17,14 @@ export function serializeMultiValue(values) {
   return uniqueValues.length ? uniqueValues.join(",") : undefined;
 }
 
+export function normalizeCatalogSearchTerm(value = "") {
+  const term = String(value || "").trim();
+  const compact = term.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (compact === "tshirt") return "t-shirt";
+  if (compact === "tshirts") return "t-shirts";
+  return term;
+}
+
 export const unwrapProducts = (response = {}) => {
   const data = response?.data ?? response;
   if (Array.isArray(data)) return data;
