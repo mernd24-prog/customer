@@ -12,6 +12,10 @@ import {
   deleteMyReview,
   resetSubmitState,
 } from "../../../features/review/reviewSlice";
+import {
+  GoldOutlineButton,
+  PillButton,
+} from "../../../components/ui/button/buttonSpecialized";
 import { fetchMyOrders } from "../../orders/slices/orderSlice";
 import { getReviewProductId } from "../../orders/utils/orderItems";
 import ReviewImageUploader from "./ReviewImageUploader";
@@ -118,19 +122,19 @@ function ProductReviewCard({ review, currentUser, currentUserId, onHelpful }) {
 
       {/* Review Title */}
       {review.title && (
-        <div className="mt-1 min-w-0 w-full text-sm sm:text-base font-bold text-[#1F2430]">
+        <div className=" mt-1 min-w-0 w-full text-sm sm:text-base font-bold text-[#1F2430] capitalize">
           <ShowMoreText
             text={review.title}
             mode="lines"
             limit={1}
-            buttonClassName="inline whitespace-nowrap text-xs font-semibold text-[#CE9F2D] ml-1"
+            buttonClassName="inline whitespace-nowrap text-xs font-semibold text-[#CE9F2D] ml-1 "
           />
         </div>
       )}
 
       {/* Review Description - Single More/Less */}
       {text && (
-        <div className="mt-1.5 min-w-0 w-full text-xs sm:text-sm leading-relaxed text-[#4E4E4E]">
+        <div className="capitalize mt-1.5 min-w-0 w-full text-xs sm:text-sm leading-relaxed text-[#4E4E4E]">
           <ShowMoreText
             text={text}
             mode="lines"
@@ -193,21 +197,29 @@ function ProductReviewCard({ review, currentUser, currentUserId, onHelpful }) {
           </p>
         </div>
 
-        <DynamicButton
-          onClick={() => onHelpful?.(reviewId)}
-          disabled={!reviewId || isOwn}
-          className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
-            alreadyVoted
-              ? "border-[#CE9F2D] bg-[#CE9F2D]/15 text-[#1B1D60]"
-              : "border-[#E7D9B8] text-[#6F7480] hover:border-[#CE9F2D] hover:bg-[#FAF6EE] hover:text-[#1B1D60]"
-          }`}
-        >
-          <ThumbsUp
-            size={14}
-            className={alreadyVoted ? "fill-[#CE9F2D] text-[#CE9F2D]" : ""}
-          />
-          <span>{helpfulVotes}</span>
-        </DynamicButton>
+        {alreadyVoted ? (
+          <PillButton
+            size="xs"
+            shape="square"
+            onClick={() => onHelpful(reviewId)}
+            disabled={!reviewId || isOwn}
+            className="gap-1.5"
+          >
+            <ThumbsUp size={14} className="fill-current" />
+            <span>{helpfulVotes}</span>
+          </PillButton>
+        ) : (
+          <GoldOutlineButton
+            size="xs"
+            shape="square"
+            onClick={() => onHelpful(reviewId)}
+            disabled={!reviewId || isOwn}
+            className="gap-1.5"
+          >
+            <ThumbsUp size={14} />
+            <span>{helpfulVotes}</span>
+          </GoldOutlineButton>
+        )}
       </div>
 
       {/* Review Image Lightbox */}
@@ -267,8 +279,6 @@ function WriteReviewForm({ productId, deliveredOrders, onSuccess }) {
       }),
     );
   };
-
-  
 }
 
 // ── Main section ──────────────────────────────────────────────────────────────
@@ -598,8 +608,6 @@ export default function ProductReviewsSection({ productId, product }) {
                 </span>
               )}
             </div>
-
-           
           </div>
 
           {/* Form */}
