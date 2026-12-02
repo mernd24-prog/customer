@@ -54,7 +54,6 @@ import {
   getOrderItemId,
 } from "../../../utils/pages/orderUtils";
 
-
 import DynamicButton from "../../../components/ui/button/button.jsx";
 const getStatusIcon = (value) => {
   const iconClass = "shrink-0 text-[var(--customer-gold-dark)]";
@@ -386,6 +385,16 @@ export default function OrderListPage({ returnOnly = false }) {
             })
           }
           onSubmitted={(res) => {
+            const item = reviewModalState.item;
+            const order = reviewModalState.order;
+
+            const productId = res?.productId || getReviewProductId(item);
+
+            const orderId = getOrderId(order);
+
+            const orderItemId = res?.orderItemId || getReviewOrderItemId(item);
+
+            // Close review modal
             setReviewModalState({
               isOpen: false,
               item: null,
@@ -393,6 +402,25 @@ export default function OrderListPage({ returnOnly = false }) {
               initialRating: 0,
             });
 
+            // Update local reviewed state
+            if (productId && orderId && orderItemId) {
+              const scope = {
+                productId,
+                orderId,
+                orderItemId,
+              };
+
+              setLocallyReviewedProducts((previous) => {
+                const updated = new Set(previous);
+                updated.add(orderReviewKey(scope));
+                return updated;
+              });
+
+              // Fetch latest review details from API
+              dispatch(fetchMyProductReview(scope));
+            }
+
+            // Refresh latest order data from API
             dispatch(
               fetchMyOrders({
                 params: {
@@ -401,25 +429,6 @@ export default function OrderListPage({ returnOnly = false }) {
                 },
               }),
             );
-
-            const productId =
-              res?.productId || getReviewProductId(reviewModalState.item);
-
-            if (productId) {
-              setLocallyReviewedProducts(
-                (previous) =>
-                  new Set([
-                    ...previous,
-                    orderReviewKey({
-                      productId,
-                      orderId: getOrderId(reviewModalState.order),
-                      orderItemId:
-                        res?.orderItemId ||
-                        getReviewOrderItemId(reviewModalState.item),
-                    }),
-                  ]),
-              );
-            }
           }}
         />
       )}

@@ -12,9 +12,11 @@ import StarRating, {
 
 import { submitProductReview } from "../../../features/review/reviewSlice";
 import { notify } from "../../../utils/notify";
-import { DynamicInput } from "../../../components/ui/input";
+import FormField from "../../../components/ui/FormField";
 import { getReviewProductId, getReviewOrderItemId } from "../utils/orderItems";
 
+const MAX_REVIEW_TITLE_LENGTH = 220;
+const MAX_REVIEW_MESSAGE_LENGTH = 5000;
 
 import DynamicButton from "../../../components/ui/button/button.jsx";
 function StarInput({ value, onChange }) {
@@ -300,7 +302,7 @@ function ReviewModal({
       maxWidth="max-w-lg"
       confirmClassName="!bg-[#CE9F2D] hover:!bg-[#B88D26]"
     >
-      <form ref={formRef} className="grid gap-3" onSubmit={handleSubmit}>
+      <form ref={formRef} className="grid gap-2" onSubmit={handleSubmit}>
         <div className="grid gap-1">
           <span className="text-[13px] font-semibold leading-5 text-[#2E2E2E]">Rating</span>
 
@@ -312,27 +314,29 @@ function ReviewModal({
           />
         </div>
 
-        <label className="grid gap-1 text-[13px] font-semibold leading-5 text-[#2E2E2E]">
-          Title
-          <DynamicInput
-            type="text"
+        <div className="space-y-0">
+          <FormField
+            id="product-review-title"
+            label="Title"
             value={form.title}
             onChange={(event) =>
-              setForm((current) => ({
-                ...current,
-                title: event.target.value,
-              }))
+              setForm((current) => ({ ...current, title: event.target.value }))
             }
-            maxLength={200}
-            variant="cream"
-            size="sm"
+            maxLength={MAX_REVIEW_TITLE_LENGTH}
+            reserveErrorSpace={false}
+            className="!rounded-lg !border-[#CE9F2D66] !px-3 !py-2 text-[13px] font-medium focus:!border-[#CE9F2D]"
             placeholder="Summarise your experience"
           />
-        </label>
+          <div className="-mt-0.5 text-right text-[11px] leading-4 text-slate-500">
+            {form.title.length}/{MAX_REVIEW_TITLE_LENGTH}
+          </div>
+        </div>
 
-        <label className="grid gap-1 text-[13px] font-semibold leading-5 text-[#2E2E2E]">
-          Review
-          <textarea
+        <div className="space-y-0">
+          <FormField
+            as="textarea"
+            id="product-review-message"
+            label="Review"
             value={form.reviewText}
             onChange={(event) =>
               setForm((current) => ({
@@ -340,12 +344,17 @@ function ReviewModal({
                 reviewText: event.target.value,
               }))
             }
-            maxLength={2000}
+            maxLength={MAX_REVIEW_MESSAGE_LENGTH}
+            reserveErrorSpace={false}
             rows={3}
-            className="min-h-[84px] resize-none rounded-lg border border-[#CE9F2D66] px-3 py-2 text-[13px] font-medium outline-none focus:border-[#CE9F2D]"
+            className="!min-h-[84px] !resize-none !rounded-lg !border-[#CE9F2D66] !px-3 !py-2 text-[13px] font-medium focus:!border-[#CE9F2D]"
             placeholder="Share product quality, delivery condition, and fit."
           />
-        </label>
+          <div className="-mt-0.5 text-right text-[11px] leading-4 text-slate-500">
+            {form.reviewText.length.toLocaleString()}/
+            {MAX_REVIEW_MESSAGE_LENGTH.toLocaleString()}
+          </div>
+        </div>
 
         <ReviewImageUploader
           value={reviewImages}

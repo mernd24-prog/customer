@@ -152,7 +152,7 @@ export default function ReviewImageUploader({
     disabled || uploading || value.length >= MAX_REVIEW_IMAGES;
 
   return (
-    <div className="grid gap-2">
+    <div className="grid gap-1.5">
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold text-[#2E2E2E]">Product Images</span>
         <span className="text-xs font-semibold text-[#777890]">
