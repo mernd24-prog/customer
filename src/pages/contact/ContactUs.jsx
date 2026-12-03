@@ -26,7 +26,7 @@ import CustomDropdown from "../../components/ui/CustomDropdown";
 import BaseModal from "../../components/ui/overlay/BaseModal";
 import PageContainer from "../../components/ui/layout/PageContainer";
 import Loader from "../../components/ui/Loader";
-import { TextInput, TextareaInput } from "../../components/ui/input";
+import FormField from "../../components/ui/FormField";
 import { getCmsPayload, useCmsRecord } from "../../hooks/useCmsRecord";
 import { FALLBACK_CONTACT_PAGE } from "../../data/fallbackCmsData";
 import { contactSchema } from "../../validations/validationSchemas";
@@ -313,7 +313,7 @@ export default function ContactUs() {
 
                   <form onSubmit={handleSubmit(onSubmit)} noValidate>
                     <div className="grid gap-x-4 gap-y-3.5 sm:grid-cols-2">
-                      <TextInput
+                      <FormField
                         id="contact-name"
                         label="Full Name"
                         required
@@ -324,7 +324,7 @@ export default function ContactUs() {
                         error={errors.name}
                       />
 
-                      <TextInput
+                      <FormField
                         id="contact-email"
                         label="Email Address"
                         required
@@ -335,33 +335,22 @@ export default function ContactUs() {
                         error={errors.email}
                       />
 
-                      <TextInput
+                      <FormField
                         id="contact-phone"
                         label="Phone Number"
                         required
                         type="tel"
                         autoComplete="tel"
                         placeholder="Enter your 10-digit phone number"
-                        registration={{
-                          ...register("phone"),
-                          onChange: (event) => {
-                            const sanitizedValue = event.target.value
-                              .replace(/\D/g, "")
-                              .slice(0, 10);
-
-                            event.target.value = sanitizedValue;
-                            register("phone").onChange(event);
-                          },
-                        }}
+                        registration={register("phone")}
                         error={errors.phone}
                       />
 
                       <div>
-                        <label className="mb-1.5 block text-sm font-semibold text-[#171B3F]">
-                          Subject <span className="text-red-500">*</span>
-                        </label>
                         <CustomDropdown
                           options={dropdownOptions}
+                          label="Subject"
+                          required
                           value={currentSubject}
                           onChange={(val) => {
                             setValue("subject", val, {
@@ -370,21 +359,22 @@ export default function ContactUs() {
                             });
                           }}
                           placeholder="Select a subject"
-                          buttonClassName={`!h-10 !rounded-lg !border !border-[#D8DCE8] !bg-white !text-sm !text-[#171B3F] !shadow-none transition-colors hover:!border-[#B9A36B] focus:!border-[#D4A12F] focus:!ring-2 focus:!ring-[#D4A12F]/15 ${errors.subject ? "!border-red-400" : ""}`}
                           error={errors.subject}
                         />
                       </div>
 
-                      <TextareaInput
-                        id="contact-message"
-                        label="Message"
-                        required
-                        rows={4}
-                        placeholder="Describe your query in detail..."
-                        registration={register("message")}
-                        error={errors.message}
-                        className="sm:col-span-2"
-                      />
+                      <div className="sm:col-span-2">
+                        <FormField
+                          as="textarea"
+                          id="contact-message"
+                          label="Message"
+                          required
+                          rows={4}
+                          placeholder="Describe your query in detail..."
+                          registration={register("message")}
+                          error={errors.message}
+                        />
+                      </div>
                     </div>
 
                     <div className=" flex flex-col gap-3 border-t border-[#EEF0F5] pt-4 sm:flex-row sm:items-center sm:justify-between">

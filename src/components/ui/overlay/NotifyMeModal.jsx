@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { CheckCircle2, BellRing } from "lucide-react";
 import ConfirmModal from "./ConfirmModal";
+import FormField from "../FormField";
 import {
   getProductImage,
   getProductTitle,
@@ -10,7 +11,6 @@ import {
 } from "../../../utils/ecommerce";
 import { apiRequest } from "../../../api/client";
 import { endpoints } from "../../../api/endpoints";
-import { DynamicInput } from "../input";
 
 export default function NotifyMeModal({
   open,
@@ -214,35 +214,37 @@ export default function NotifyMeModal({
             </div>
           </div>
 
-          <div>
-            <DynamicInput
-              id="notify-full-name"
-              type="text"
-              label={<>Full Name <span className="text-black">*</span></>}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              onBlur={() => setTouched((prev) => ({ ...prev, fullName: true }))}
-              placeholder="Enter your full name"
-              variant="cream"
-              size="lg"
-              error={touched.fullName && !isFullNameValid ? { message: "Please enter your full name (at least 2 characters)." } : null}
-            />
-          </div>
+          <FormField
+            id="notify-full-name"
+            type="text"
+            label="Full Name"
+            required
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            onBlur={() => setTouched((prev) => ({ ...prev, fullName: true }))}
+            placeholder="Enter your full name"
+            error={
+              touched.fullName && !isFullNameValid
+                ? { message: "Please enter your full name (at least 2 characters)." }
+                : null
+            }
+          />
 
-          <div>
-            <DynamicInput
-              id="notify-email"
-              type="email"
-              label={<>Email Address <span className="text-black">*</span></>}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
-              placeholder="Enter your email address"
-              variant="cream"
-              size="lg"
-              error={touched.email && !isEmailValid ? { message: "Please enter a valid email address." } : null}
-            />
-          </div>
+          <FormField
+            id="notify-email"
+            type="email"
+            label="Email Address"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
+            placeholder="Enter your email address"
+            error={
+              touched.email && !isEmailValid
+                ? { message: "Please enter a valid email address." }
+                : null
+            }
+          />
         </div>
       )}
     </ConfirmModal>

@@ -53,6 +53,7 @@ export default function OrderDetailPage({ orderId }) {
     selectedItemReturnDeadline,
     visibleOrderItems,
     invoiceDownloadAvailable,
+    invoicesLoading,
     customerInvoices,
     downloadableDocuments,
     breadcrumbItems,
@@ -76,7 +77,6 @@ export default function OrderDetailPage({ orderId }) {
     getInvoiceUrl,
     isCodOrder,
     visibleReturns,
-    visiblePendingSellerDocuments,
   } = useOrderDetail({ orderId });
   return (
     <>
@@ -125,7 +125,6 @@ export default function OrderDetailPage({ orderId }) {
                   formatMoney={formatMoney}
                   isCodOrder={isCodOrder}
                   downloadableDocuments={downloadableDocuments}
-                  visiblePendingSellerDocuments={visiblePendingSellerDocuments}
                   invoiceDownloadAvailable={invoiceDownloadAvailable}
                   customerInvoices={customerInvoices}
                   getInvoiceUrl={getInvoiceUrl}
@@ -177,6 +176,8 @@ export default function OrderDetailPage({ orderId }) {
                       asNumber={asNumber}
                     />}
                     {(() => {
+                      if (invoicesLoading) return null;
+
                       const globalDocuments = (
                         downloadableDocuments || []
                       ).filter((doc) => {

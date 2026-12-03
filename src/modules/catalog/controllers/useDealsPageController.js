@@ -6,6 +6,7 @@ import {
   buildRatingCountMap,
   getAvailabilityCounts,
   sortProducts,
+  getProductBrandName,
 } from "../../../utils/ecommerce";
 import {
   parseMultiValue,
@@ -85,6 +86,7 @@ export default function useDealsPageController() {
   }, [dealFacets]);
 
   const globalCategories = useSelector((state) => state.catalog?.globalCategories);
+  const globalBrands = useSelector((state) => state.catalog?.globalBrands);
 
   const catalogCategoryList = useMemo(
     () => (Array.isArray(globalCategories) ? globalCategories : []),
@@ -152,8 +154,41 @@ export default function useDealsPageController() {
         const response = await getPublicDealProducts(params);
         if (sequence !== requestSequenceRef.current) return;
         const rawList = unwrapProducts(response);
+        const responseFacets = getResponseFacets(response);
+        const brandNameByReference = new Map();
+        [...(Array.isArray(globalBrands) ? globalBrands : []), ...getFacetList(responseFacets, ["brands", "brand"])].forEach((brand) => {
+          const name = brand?.name || brand?.brandName || brand?.title || brand?.label;
+          if (!name || /^[a-f\d]{24}$/i.test(String(name).trim())) return;
+          [brand?._id, brand?.id, brand?.value, brand?.brandId, brand?.brand_id, brand?.slug]
+            .filter((reference) => reference != null && reference !== "")
+            .forEach((reference) => brandNameByReference.set(String(reference), String(name).trim()));
+        });
+        const listWithBrands = rawList.map((product) => {
+          if (getProductBrandName(product)) return product;
+          const references = [
+            product?.brandId,
+            product?.brand_id,
+            product?.brandRef,
+            product?.brand,
+            product?.metadata?.brandId,
+            product?.metadata?.brand_id,
+          ];
+          const brandName = references
+            .map((reference) => {
+              if (reference && typeof reference === "object") {
+                const directName = reference.name || reference.brandName || reference.title || reference.label;
+                if (directName && !/^[a-f\d]{24}$/i.test(String(directName).trim())) {
+                  return String(directName).trim();
+                }
+                reference = reference._id || reference.id || reference.value || reference.slug;
+              }
+              return reference == null ? "" : brandNameByReference.get(String(reference)) || "";
+            })
+            .find(Boolean);
+          return brandName ? { ...product, brandName } : product;
+        });
         const sortKey = params.sort || searchParams.get("sort") || "";
-        const list = sortProducts(rawList, sortKey);
+        const list = sortProducts(listWithBrands, sortKey);
         const pagination = getPagination(response, {
           page,
           limit: pageSize,
@@ -164,7 +199,7 @@ export default function useDealsPageController() {
         setProducts((current) =>
           append ? sortProducts([...current, ...list], sortKey) : list,
         );
-        setDealFacets(getResponseFacets(response));
+        setDealFacets(responseFacets);
         setPageInfo({
           page: Number(pagination.page || page),
           totalPages: Number(pagination.totalPages || pagination.pages || 1),
@@ -186,7 +221,7 @@ export default function useDealsPageController() {
         }
       }
     },
-    [getParams, pageSize, searchParams],
+    [getParams, globalBrands, pageSize, searchParams],
   );
 
   useEffect(() => {
@@ -233,6 +268,7 @@ export default function useDealsPageController() {
       max: dealFacets.priceStats?.max ?? dealFacets.price?.max ?? 150000,
     },
     clearExceptions: [],
+    scrollTargetId: "deals-results",
   });
 
   const filterSections = useMemo(() => {

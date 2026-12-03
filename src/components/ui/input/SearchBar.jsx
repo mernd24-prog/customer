@@ -9,7 +9,7 @@ import DynamicInput from "./input";
 
 const SIZE_CLASSES = {
   sm: "h-9",
-  md: "h-11",
+  md: "h-[46px]",
   lg: "h-14",
 };
 
@@ -87,7 +87,7 @@ export default function SearchBar({
     <div className={cn("group w-full", className)}>
       <div
         className={cn(
-          "flex w-full items-center overflow-hidden rounded-lg border border-[#e4ca8e] bg-white focus-within:shadow-[0_4px_14px_rgba(31,36,48,0.08)]",
+          "flex w-full items-center overflow-hidden rounded-[var(--customer-radius-sm)] border border-[#e4ca8e] bg-white focus-within:shadow-[0_4px_14px_rgba(31,36,48,0.08)]",
           SIZE_CLASSES[size] || SIZE_CLASSES.md,
         )}
       >

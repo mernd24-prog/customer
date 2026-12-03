@@ -142,8 +142,6 @@ export function useProductsPageController() {
     if (searchParams.has("category"))
       p.set("category", searchParams.get("category"));
     if (searchParams.has("q")) p.set("q", searchParams.get("q"));
-    if (searchParams.has("collectionIds"))
-      p.set("collectionIds", searchParams.get("collectionIds"));
     return p.toString();
   }, [searchParams]);
 
@@ -271,7 +269,9 @@ export function useProductsPageController() {
 
           if (newContextKey !== facetsContextKey) {
             const facetRequestSequence = ++facetRequestSequenceRef.current;
-            dispatch(fetchProducts({ ...getParams(), page: 1, limit: 1, view: "facets" }))
+            const facetParams = getParams();
+            delete facetParams.collectionIds;
+            dispatch(fetchProducts({ ...facetParams, page: 1, limit: 1, view: "facets" }))
               .unwrap()
               .then((facetPayload) => {
                 if (facetRequestSequence !== facetRequestSequenceRef.current)

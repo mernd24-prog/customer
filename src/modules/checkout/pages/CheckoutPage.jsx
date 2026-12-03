@@ -139,11 +139,14 @@ export default function CheckoutPage() {
       <Seo title="Checkout | Sam Global" />
 
       <ApiState
-        loading={cartState.loading && !cartState.current}
+        loading={
+          cartState.loading ||
+          (!cartState.lastFetchedAt && !cartState.error)
+        }
         error={cartState.error}
         empty={items.length === 0}
         skeletonLayout={CHECKOUT_PAGE_SKELETON}
-        skeletonContainerClass="bg-transparent"
+        skeletonContainerClass="bg-transparent pt-6 pb-8 sm:pt-8 sm:pb-12"
         emptyTitle="Your Cart is Empty"
         emptyText="Add products to your cart before checking out."
       >

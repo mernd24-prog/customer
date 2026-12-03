@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Info,
+  RefreshCw,
+} from "lucide-react";
 import Seo from "../../../components/ui/Seo";
 import ApiState from "../../../components/ui/ApiState";
 import Breadcrumbs from "../../common/components/Breadcrumbs";
@@ -197,18 +203,31 @@ export function PaymentResultPage() {
         Your order has been received and is being prepared for shipment.
       </>
     ) : status === "failed" ? (
-      "Razorpay could not complete this payment. Your order is saved; retry safely from its order page."
+      "Payment was not confirmed. Your order is saved. Check its status before retrying, and please do not pay twice."
     ) : reason === "dismissed" ? (
-      "You closed Razorpay before payment completed. Your order is saved and will not be shipped until payment is confirmed."
+      "You closed Razorpay before payment completed. Your order is saved; check its status before retrying, and please do not pay twice."
     ) : (
-      "We have not received final payment confirmation yet. This page checks automatically; please do not pay twice."
+      "Payment confirmation is still pending. You can check the status here. Please do not pay twice."
     );
 
+  const paymentActionClassName =
+    "justify-center !text-[#17145f] hover:!text-[#17145f]";
+  const paymentMessageIsConfirmed = /confirmed/i.test(paymentCheckMessage);
+  const paymentMessageNeedsReview = /review/i.test(paymentCheckMessage);
+  const PaymentMessageIcon = paymentMessageIsConfirmed
+    ? CheckCircle2
+    : paymentMessageNeedsReview
+      ? Info
+      : AlertCircle;
+  const paymentMessageStyle = paymentMessageIsConfirmed
+    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+    : "border-amber-200 bg-amber-50 text-amber-900";
   const actionButton = (
     <GoldOutlineButton
       shape="circle"
       size="sm"
       rightIcon={<ArrowRight />}
+      className={paymentActionClassName}
       onClick={() => {
         if (orderId) {
           if (status === "failed" || reason === "dismissed") {
@@ -222,7 +241,6 @@ export function PaymentResultPage() {
           navigate("/orders");
         }
       }}
-      className=" !text-[#17145f] hover:!text-[#17145f]"
     >
       {status === "success"
         ? "View order details"
@@ -230,6 +248,69 @@ export function PaymentResultPage() {
           ? "All pending orders"
           : "View order status"}
     </GoldOutlineButton>
+  );
+
+  const paymentActions = (
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+        {status !== "success" && !isCod && (
+          <GoldOutlineButton
+            shape="circle"
+            size="sm"
+            disabled={checkingPayment}
+            className={paymentActionClassName}
+            rightIcon={
+              <RefreshCw
+                className={checkingPayment ? "animate-spin" : ""}
+                size={16}
+              />
+            }
+            onClick={async () => {
+              if (checkingPayment) return;
+              setCheckingPayment(true);
+              setPaymentCheckMessage("");
+              try {
+                const result = paymentPayload(
+                  await dispatch(reconcilePayment({ orderId })).unwrap(),
+                );
+                setPaymentCheckMessage(
+                  result.reviewRequired
+                    ? "Payment is under finance review. Please wait before trying again."
+                    : result.status === "captured"
+                      ? "Payment is confirmed. Your order status is being refreshed."
+                      : "Payment is still pending. Please do not pay twice.",
+                );
+                await dispatch(fetchOrderById({ orderId })).unwrap();
+              } catch (error) {
+                setPaymentCheckMessage(
+                  error.message ||
+                    "Unable to check payment status. Please try again shortly.",
+                );
+              } finally {
+                setCheckingPayment(false);
+              }
+            }}
+          >
+            {checkingPayment ? "Checking..." : "Check payment status"}
+          </GoldOutlineButton>
+        )}
+        {actionButton}
+      </div>
+      {paymentCheckMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`flex w-fit max-w-full items-start gap-2 rounded-lg border px-4 py-3 text-left text-xs leading-relaxed sm:text-sm ${paymentMessageStyle}`}
+        >
+          <PaymentMessageIcon
+            aria-hidden="true"
+            size={17}
+            className="mt-0.5 shrink-0"
+          />
+          <span className="min-w-0">{paymentCheckMessage}</span>
+        </div>
+      )}
+    </div>
   );
 
   return (
@@ -264,16 +345,7 @@ export function PaymentResultPage() {
                   status={status}
                   title={title}
                   description={description}
-                  action={<>{status !== "success" && !isCod && <GoldOutlineButton size="sm" disabled={checkingPayment} onClick={async () => {
-                    if (checkingPayment) return;
-                    setCheckingPayment(true); setPaymentCheckMessage("");
-                    try {
-                      const result = paymentPayload(await dispatch(reconcilePayment({ orderId })).unwrap());
-                      setPaymentCheckMessage(result.reviewRequired ? "Your payment needs finance review. Contact support before paying again." : result.status === "captured" ? "Payment confirmed." : "Final confirmation has not arrived. Please do not pay twice.");
-                      await dispatch(fetchOrderById({ orderId })).unwrap();
-                    } catch (error) { setPaymentCheckMessage(error.message || "Unable to check payment status. Please try again shortly."); }
-                    finally { setCheckingPayment(false); }
-                  }}>{checkingPayment ? "Checking..." : "Check payment status"}</GoldOutlineButton>}{actionButton}{paymentCheckMessage && <span role="status" className="text-sm">{paymentCheckMessage}</span>}</>}
+                  action={paymentActions}
                   orderRef={displayOrderRef}
                   deliveryLabel={
                     status === "success" ||

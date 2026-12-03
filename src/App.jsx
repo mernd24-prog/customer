@@ -101,7 +101,7 @@ export default function  App() {
     <>
       <ScrollToTop />
       <AppRoutes />
-      <AiSupportChatWidget />
+      {/* <AiSupportChatWidget /> */}
       <RaiseTicketModal />
       <TicketSuccessModal />
       <ServiceUnavailableDialog />

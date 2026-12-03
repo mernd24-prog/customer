@@ -8,7 +8,7 @@ import SearchBar from "../../../components/ui/input/SearchBar";
 import Breadcrumbs from "../../common/components/Breadcrumbs";
 import { EmptyState } from "../../../components/ui/feedback";
 import { PageContainer } from "../../../components/ui/layout";
-import FilterDropdown from "../../../components/ui/FilterDropdown";
+import CustomDropdown from "../../../components/ui/CustomDropdown";
 import { Pagination } from "../../../modules/products/components";
 
 import CUSTOMER_ROUTES from "../../../constants/routes";
@@ -320,7 +320,7 @@ return (
                 showButton={false}
               />
 
-              <FilterDropdown
+              <CustomDropdown
                 options={PAGE_SIZE_OPTIONS.map((size) => ({
                   value: size,
                   label: `${size} per page`,

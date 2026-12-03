@@ -1,4 +1,5 @@
-import { ChevronDown, ChevronUp, MapPin, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { ChevronUp, MapPin, Plus, Trash2 } from "lucide-react";
 
 import AddressFormFields from "../../common/components/address/AddressFormFields";
 import AddressEditModal from "../../common/components/address/AddressEditModal";
@@ -7,9 +8,10 @@ import ConfirmModal from "../../../components/ui/overlay/ConfirmModal";
 import { useAddressBook } from "../controllers/useAddressBook";
 import { AccountTabHeader, AccountEmptyState } from "../components";
 
-import { DynamicButton } from "../../../components/ui/button";
-import { PillButton, GoldOutlineButton } from "../../../components/ui/button/buttonSpecialized";
+import { LoadMoreButton } from "../../../components/ui/button";
+import { PillButton } from "../../../components/ui/button/buttonSpecialized";
 export default function AddressTab({ user }) {
+  const [loadingMoreAddresses, setLoadingMoreAddresses] = useState(false);
   const {
     loading,
     editingId,
@@ -52,6 +54,19 @@ export default function AddressTab({ user }) {
   } = useAddressBook(user);
 
   const visibleAddresses = showAllAddresses ? addresses : addresses.slice(0, 2);
+
+  const handleToggleAddresses = () => {
+    if (showAllAddresses) {
+      handleShowAllAddresses();
+      return;
+    }
+
+    setLoadingMoreAddresses(true);
+    window.setTimeout(() => {
+      handleShowAllAddresses();
+      setLoadingMoreAddresses(false);
+    }, 250);
+  };
 
   if ((loading || !user) && !showAddForm) {
     return (
@@ -164,21 +179,15 @@ export default function AddressTab({ user }) {
             </div>
             {addresses.length > 2 && (
               <div className="flex justify-center border-t border-[#E7D9B8] px-4 py-4">
-                <GoldOutlineButton
-                  onClick={handleShowAllAddresses}
+                <LoadMoreButton
+                  onClick={handleToggleAddresses}
+                  loading={loading || loadingMoreAddresses}
+                  showLess={showAllAddresses}
+                  variant="goldOutline"
+                  label="Show More Addresses"
                 >
-                  {showAllAddresses ? (
-                    <>
-                      Show Less
-                      <ChevronUp size={16} />
-                    </>
-                  ) : (
-                    <>
-                      Show More Addresses
-                      <ChevronDown size={16} />
-                    </>
-                  )}
-                </GoldOutlineButton>
+                  {showAllAddresses ? "Show Less" : "Show More Addresses"}
+                </LoadMoreButton>
               </div>
             )}
           </div>

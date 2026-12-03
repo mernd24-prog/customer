@@ -5,6 +5,7 @@ export default function ProductListingLayout({
   pageTitle,
   seoDescription,
   topContent,
+  resultsId,
   totalResults,
   pageSize,
   sortValue,
@@ -44,7 +45,7 @@ export default function ProductListingLayout({
 
       {topContent}
 
-      <div className="my-3 md:my-6 ">
+      <div id={resultsId} className="my-3 md:my-6 ">
         <ProductResultsLayout
           totalResults={totalResults}
           pageSize={pageSize}

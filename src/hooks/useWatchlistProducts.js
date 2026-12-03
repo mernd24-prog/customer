@@ -3,12 +3,15 @@ import { useSelector } from "react-redux";
 
 import { apiRequest } from "../api/client";
 import { endpoints } from "../api/endpoints";
+import { tokenStorage } from "../api/tokenStorage";
 import { getProductId, normalizeWishlistItem, wishlistItemKey } from "../utils/ecommerce";
 
 export function useWatchlistProducts({ fallback = [] } = {}) {
   const [hiddenFallbackIds, setHiddenFallbackIds] = useState([]);
   const [fetchedProducts, setFetchedProducts] = useState({});
-  const wishlist = useSelector((state) => state.cart.current?.wishlist);
+  const cartState = useSelector((state) => state.cart);
+  const authState = useSelector((state) => state.auth);
+  const wishlist = cartState.current?.wishlist;
   const wishlistEntries = useMemo(
     () => {
       const uniqueEntries = new Map();
@@ -52,7 +55,14 @@ export function useWatchlistProducts({ fallback = [] } = {}) {
     );
   }, [wishlistIds, knownProductById, fetchedProducts]);
 
-  const isLoading = missingIds.length > 0;
+  const hasStoredSession = Boolean(
+    tokenStorage.getAccessToken() || tokenStorage.getRefreshToken(),
+  );
+  const isInitialCartLoad =
+    !cartState.lastFetchedAt &&
+    !cartState.error &&
+    (hasStoredSession || Boolean(authState.current) || !cartState.current);
+  const isLoading = missingIds.length > 0 || cartState.loading || isInitialCartLoad;
 
   useEffect(() => {
     if (!missingIds.length) return undefined;

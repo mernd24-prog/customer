@@ -84,7 +84,7 @@ export default function PaymentStatusCard({
             )}
 
             {action && (
-              <div className="mt-3 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+              <div className="mt-3 flex w-full flex-col items-center justify-center gap-3">
                 {action}
               </div>
             )}

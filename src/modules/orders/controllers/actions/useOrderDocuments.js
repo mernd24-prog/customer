@@ -11,7 +11,6 @@ import { notify } from "../../../../utils/notify";
 import {
   hasDeliveredSellerPackage,
   getOrderItemId,
-  getCustomerPlatformFeeAmount,
   isDeliveredOrderItem,
 } from "../../../../utils/pages/orderUtils";
 
@@ -24,20 +23,31 @@ export function useOrderDocuments({
 }) {
   const dispatch = useDispatch();
   const [invoices, setInvoices] = useState(null);
-  const [invoicesLoading, setInvoicesLoading] = useState(false);
+  const [invoicesLoading, setInvoicesLoading] = useState(Boolean(orderId));
   const [downloadingId, setDownloadingId] = useState(null);
 
   useEffect(() => {
     if (!orderId) {
       setInvoices(null);
+      setInvoicesLoading(false);
       return;
     }
+    let active = true;
+    setInvoices(null);
     setInvoicesLoading(true);
     dispatch(fetchMarketplaceInvoices({ orderId }))
       .unwrap()
-      .then((result) => setInvoices(result?.data || result))
+      .then((result) => {
+        if (active) setInvoices(result?.data || result);
+      })
       .catch(() => {})
-      .finally(() => setInvoicesLoading(false));
+      .finally(() => {
+        if (active) setInvoicesLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [dispatch, orderId]);
 
   const handleDownload = async (apiPath, filename) => {
@@ -91,8 +101,6 @@ export function useOrderDocuments({
         getInvoiceType(invoice) === "platform_fee",
     ) ||
     null;
-
-  const pendingSellerDocuments = invoices?.pendingSellerDocuments || [];
 
   const invoiceSellerName = (invoice, index) => {
     const metadata = invoice?.metadata || {};
@@ -194,12 +202,6 @@ export function useOrderDocuments({
       : customerInvoices
     : [];
 
-  const visiblePendingSellerDocuments = invoiceDownloadAvailable
-    ? selectedOrderItem
-      ? pendingSellerDocuments.filter(documentCoversSelectedItem)
-      : pendingSellerDocuments
-    : [];
-
   const returnReverseInvoices = visibleReturns
     .map((returnRequest) => {
       const creditNoteId =
@@ -250,8 +252,6 @@ export function useOrderDocuments({
     })
     .filter(Boolean);
 
-  const customerPlatformFee = getCustomerPlatformFeeAmount(order);
-
   const downloadableDocuments = [
     ...visibleCustomerInvoices.map((invoice, index) => {
       const invoiceId = getDocumentId(invoice);
@@ -266,14 +266,6 @@ export function useOrderDocuments({
         type: "tax_invoice",
       };
     }),
-    ...visiblePendingSellerDocuments.map((doc, index) => ({
-      id: `pending-${index}`,
-      title: "Tax invoice",
-      subtitle: "Generating invoice...",
-      pending: true,
-      type: "tax_invoice",
-      invoice: doc,
-    })),
     invoiceDownloadAvailable && (orderReceipt || orderId)
       ? {
           id: getDocumentId(orderReceipt) || `receipt-${orderId}`,
@@ -297,15 +289,6 @@ export function useOrderDocuments({
           type: "platform_fee",
         }
       : null,
-    !customerFeeInvoice && customerPlatformFee > 0
-      ? {
-          id: `pending-platform-fee-${orderId}`,
-          title: "Platform fee invoice",
-          subtitle: "Will be available after payment document is generated.",
-          pending: true,
-          type: "platform_fee",
-        }
-      : null,
     ...cancellationReverseInvoices,
     ...returnReverseInvoices,
   ].filter(Boolean);
@@ -320,9 +303,7 @@ export function useOrderDocuments({
     customerInvoices,
     orderReceipt,
     customerFeeInvoice,
-    pendingSellerDocuments,
     visibleCustomerInvoices,
-    visiblePendingSellerDocuments,
     downloadableDocuments,
     invoicesLoading,
   };

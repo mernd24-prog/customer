@@ -213,7 +213,7 @@ export default function CancelOrderModal({
               if (cancelReasonError) setCancelReasonError(false);
             }}
             placeholder="Select reason"
-            buttonClassName="h-11 rounded-lg border-[#DCDDE5] text-sm font-medium text-[#1B1D60]"
+            buttonClassName="h-11 rounded-lg border-[#e4ca8e] text-sm font-medium text-[#1B1D60]"
           />
         </div>
 

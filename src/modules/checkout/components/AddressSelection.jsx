@@ -3,8 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  ChevronDown,
-  ChevronUp,
   MapPin,
   Phone,
   SquarePen
@@ -31,7 +29,7 @@ import { fetchFullList } from "../../../utils/pages/checkoutUtils";
 
 
 import DynamicButton from "../../../components/ui/button/button.jsx";
-import { GoldOutlineButton } from "../../../components/ui/button/buttonSpecialized";
+import LoadMoreButton from "../../../components/ui/button/LoadMoreButton";
 import { DynamicInput } from "../../../components/ui/input";
 
 const getAddressId = (addr) => addr?._id || addr?.id || "";
@@ -91,6 +89,7 @@ export default function AddressSelection({
   });
   const [editingId, setEditingId] = useState(null);
   const [showAllAddresses, setShowAllAddresses] = useState(false);
+  const [loadingMoreAddresses, setLoadingMoreAddresses] = useState(false);
   const [states, setStates] = useState([]);
   const [cities, setCities] = useState([]);
   const [postalCodes, setPostalCodes] = useState([]);
@@ -117,6 +116,19 @@ export default function AddressSelection({
   const editState = editForm.watch("state");
   const editCity = editForm.watch("city");
   const editPostalCode = editForm.watch("postalCode");
+
+  const handleToggleAddresses = () => {
+    if (showAllAddresses) {
+      setShowAllAddresses(false);
+      return;
+    }
+
+    setLoadingMoreAddresses(true);
+    window.setTimeout(() => {
+      setShowAllAddresses(true);
+      setLoadingMoreAddresses(false);
+    }, 250);
+  };
 
   const editCountryObj = findLocationOption(countries, editCountry);
   const editDialCodes = editCountryObj?.dialCode
@@ -454,21 +466,16 @@ export default function AddressSelection({
 
         {displayAddresses.length > 2 && (
           <div className="flex justify-center w-full mt-2 mb-4">
-            <GoldOutlineButton
-              onClick={() => setShowAllAddresses(!showAllAddresses)}
+            <LoadMoreButton
+              onClick={handleToggleAddresses}
+              loading={loading || loadingMoreAddresses}
+              showLess={showAllAddresses}
+              variant="goldOutline"
+              label="Show More Addresses"
               shape="square"
-             
             >
-              {showAllAddresses ? (
-                <>
-                  Show Less <ChevronUp size={16} />
-                </>
-              ) : (
-                <>
-                  Show More Addresses <ChevronDown size={16} />
-                </>
-              )}
-            </GoldOutlineButton>
+              {showAllAddresses ? "Show Less" : "Show More Addresses"}
+            </LoadMoreButton>
           </div>
         )}
       </div>

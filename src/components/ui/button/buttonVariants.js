@@ -47,7 +47,7 @@ export const buttonVariants = {
     "border border-[var(--customer-gold)] bg-[var(--customer-gold)] text-white shadow-sm hover:bg-[var(--customer-gold-dark)] hover:border-[var(--customer-gold-dark)] active:bg-[#A97810]",
 
   headerIconOutlined:
-    "border border-[#1B1D60]/20 bg-[#1B1D60]/5 text-[#1B1D60] hover:bg-[#CE9F2D]/15 hover:text-[#CE9F2D]",
+    "border border-[#1B1D60]/20 bg-[#1B1D60]/5 text-[#1B1D60] transition-colors duration-200 hover:border-[#D1D5DB] hover:bg-[#F3F4F6] hover:text-[#1B1D60]",
 
   solidSmall:
     "border border-[var(--customer-navy)] bg-[var(--customer-navy)] text-white hover:border-[var(--customer-navy-dark)] hover:bg-[var(--customer-navy-dark)] shadow-sm",

@@ -483,6 +483,7 @@ export default function useCategory() {
     absolutePriceLimits: priceLimits,
     brandOptions,
     clearExceptions: [],
+    scrollTargetId: "category-results",
   });
 
   const categoryTitle =

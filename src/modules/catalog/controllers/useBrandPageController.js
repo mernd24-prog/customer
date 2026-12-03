@@ -325,6 +325,7 @@ export default function useBrandPageController() {
     attributeFacets,
     absolutePriceLimits,
     clearExceptions: ["brand"],
+    scrollTargetId: "brand-results",
   });
 
   const filterSections = useMemo(() => {

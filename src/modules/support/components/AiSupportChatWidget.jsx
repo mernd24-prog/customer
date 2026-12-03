@@ -300,7 +300,7 @@ export default function AiSupportChatWidget() {
               onClick={() => setIsOpen(false)}
               title="Close Support Chat"
               aria-label="Close Support Chat"
-              className="text-white hover:bg-white/20 active:bg-white/30"
+              
             >
               <X size={18} />
             </DynamicButton>
@@ -448,15 +448,17 @@ export default function AiSupportChatWidget() {
               />
 
               <DynamicButton
+              variant="primary"
+                 shape="circle"
+                 size="iconSm"
                 onClick={() => handleSendMessage()}
                 disabled={isTyping || !inputText.trim()}
                 aria-label="Send message"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1B1D60] text-white transition-colors hover:bg-[#252877] active:scale-95 disabled:opacity-40"
               >
                 {isTyping ? (
                   <Loader2 size={14} className="animate-spin" />
                 ) : (
-                  <Send size={13} className="ml-0.5" />
+                  <Send size={13} />
                 )}
               </DynamicButton>
             </div>

@@ -437,9 +437,7 @@ export function useOrderDetail({ orderId, track }) {
     customerInvoices,
     orderReceipt,
     customerFeeInvoice,
-    pendingSellerDocuments,
     visibleCustomerInvoices,
-    visiblePendingSellerDocuments,
     downloadableDocuments,
     invoicesLoading,
   } = useOrderDocuments({
@@ -517,7 +515,6 @@ export function useOrderDetail({ orderId, track }) {
     customerInvoices,
     orderReceipt,
     customerFeeInvoice,
-    pendingSellerDocuments,
     downloadableDocuments,
     invoicesLoading,
     breadcrumbItems,
@@ -546,6 +543,5 @@ export function useOrderDetail({ orderId, track }) {
     getReturnNumber,
     isCodOrder,
     visibleReturns,
-    visiblePendingSellerDocuments,
   };
 }
