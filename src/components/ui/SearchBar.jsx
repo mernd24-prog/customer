@@ -5,6 +5,7 @@ import DynamicButton from "./button/button";
 import DynamicInput from "./input/input";
 import { useDispatch, useSelector } from "react-redux";
 import { sanitizeSearchQuery } from "../../validations";
+import { normalizeCatalogSearchTerm } from "../../utils/filterUtils";
 import { getImageUrlFromValue } from "../../utils/ecommerce/product";
 import {
   clearSuggestions,
@@ -272,7 +273,7 @@ const SearchBar = ({
   useEffect(() => {
     if (!enableAutocomplete) return;
 
-    const query = sanitizeSearchQuery(debouncedSearchQuery);
+    const query = normalizeCatalogSearchTerm(sanitizeSearchQuery(debouncedSearchQuery));
     if (query.length < autocompleteMinLength) {
       dispatch(clearSuggestions());
       return;

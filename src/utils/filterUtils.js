@@ -18,11 +18,10 @@ export function serializeMultiValue(values) {
 }
 
 export function normalizeCatalogSearchTerm(value = "") {
-  const term = String(value || "").trim();
-  const compact = term.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (compact === "tshirt") return "t-shirt";
-  if (compact === "tshirts") return "t-shirts";
-  return term;
+  return String(value || "").trim().replace(
+    /\bt[\s_\u2010-\u2015-]*shirt(s?)\b/gi,
+    (_, plural) => `t-shirt${plural.toLowerCase()}`,
+  );
 }
 
 export const unwrapProducts = (response = {}) => {

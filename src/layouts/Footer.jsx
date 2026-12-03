@@ -350,12 +350,12 @@ function Footer({ data }) {
      <section className="bg-black py-2">
   <div className="customer-container flex flex-col justify-center gap-2 text-[0.85rem] text-white md:text-[0.95rem] lg:flex-row lg:gap-10">
     <p className="text-center">
-      © 2026{" "}
+      ©
       <Link
         to="#"
         className="transition-colors hover:text-[#CE9F2D]"
       >
-        Samglobal Marketplace Pvt. Ltd.
+        SAM GLOBAL PRIVATE LIMITED
       </Link>{" "}
       All Rights Reserved.
     </p>

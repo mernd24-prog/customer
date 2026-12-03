@@ -8,6 +8,7 @@ import {
   searchCatalog,
 } from "../../../features/search/searchSlice";
 import { sanitizeSearchQuery } from "../../../validations";
+import { normalizeCatalogSearchTerm } from "../../../utils/filterUtils";
 import { parseMultiValue, serializeMultiValue, flattenCategoryList, getClearFiltersAction, getFacetList, normalizeFacetOption, getNormalizedAttributeFacets, formatCategoryOptionsForTree } from "../../../utils/filterUtils";
 import { buildRatingCountMap, getAvailabilityCounts, sortProducts } from "../../../utils/ecommerce";
 import { scrollToTop } from "../../../utils/common";
@@ -142,7 +143,7 @@ export default function useSearchPageController() {
 
   const params = useMemo(() => {
     const next = {
-      q,
+      q: normalizeCatalogSearchTerm(q),
       categoryId: categoryValue || undefined,
       brand: searchParams.get("brand") || undefined,
       tags: searchParams.get("tags") || undefined,
