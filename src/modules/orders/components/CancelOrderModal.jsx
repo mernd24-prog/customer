@@ -199,6 +199,7 @@ export default function CancelOrderModal({
           </label>
 
           <CustomDropdown
+            portal
             options={[
               { value: "changed_mind", label: "Changed my mind" },
               { value: "ordered_by_mistake", label: "Ordered by mistake" },

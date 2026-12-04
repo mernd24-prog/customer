@@ -131,9 +131,19 @@ export function OrderItemCard({
     !existingReview.alreadyReviewed,
   );
 
+  const reviewCancellationStatus = String(
+    item?.cancellation_status || item?.cancellationStatus || effectiveStatus,
+  ).toLowerCase();
+  const isCancelledForReview = [
+    "cancelled",
+    "partially_cancelled",
+    "cancellation_approved",
+    "cancellation_processing",
+  ].includes(reviewCancellationStatus);
+
   const canReview =
     Boolean(delivered) &&
-    returnedQuantity === 0 &&
+    !isCancelledForReview &&
     Boolean(getReviewProductId(item));
 
   const renderReviewAction = () =>

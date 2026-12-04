@@ -312,7 +312,7 @@ export default function ContactUs() {
                   )}
 
                   <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                    <div className="grid gap-x-4 gap-y-3.5 sm:grid-cols-2">
+                    <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
                       <FormField
                         id="contact-name"
                         label="Full Name"
@@ -322,6 +322,7 @@ export default function ContactUs() {
                         placeholder="Enter your full name"
                         registration={register("name")}
                         error={errors.name}
+                        reserveErrorSpace={false}
                       />
 
                       <FormField
@@ -333,6 +334,7 @@ export default function ContactUs() {
                         placeholder="Enter your email address"
                         registration={register("email")}
                         error={errors.email}
+                        reserveErrorSpace={false}
                       />
 
                       <FormField
@@ -344,6 +346,7 @@ export default function ContactUs() {
                         placeholder="Enter your 10-digit phone number"
                         registration={register("phone")}
                         error={errors.phone}
+                        reserveErrorSpace={false}
                       />
 
                       <div>
@@ -373,6 +376,7 @@ export default function ContactUs() {
                           placeholder="Describe your query in detail..."
                           registration={register("message")}
                           error={errors.message}
+                          reserveErrorSpace={false}
                         />
                       </div>
                     </div>

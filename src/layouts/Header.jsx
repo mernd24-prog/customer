@@ -214,6 +214,7 @@ export const Navbar = ({ icons: propIcons }) => {
   );
 
   const [searchQuery, setSearchQuery] = useState("");
+  const searchOriginRef = useRef("");
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const accountLabel = profileUser?.profile?.firstName
@@ -302,10 +303,13 @@ export const Navbar = ({ icons: propIcons }) => {
 
     if (location.pathname === "/search") {
       setSearchQuery(q);
+      if (location.state?.searchOrigin) {
+        searchOriginRef.current = location.state.searchOrigin;
+      }
     } else {
       setSearchQuery("");
     }
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.state]);
 
   const handleWishlistClick = (event) => {
     if (currentUser) return;
@@ -317,6 +321,10 @@ export const Navbar = ({ icons: propIcons }) => {
 
   const handleSearch = (nextQuery = searchQuery, category = null) => {
     const trimmedQuery = nextQuery.trim();
+    const searchOrigin =
+      location.pathname === "/search"
+        ? location.state?.searchOrigin || searchOriginRef.current || "/"
+        : `${location.pathname}${location.search}${location.hash}`;
 
     const categoryKey = category
       ? category.categoryKey ||
@@ -353,8 +361,19 @@ export const Navbar = ({ icons: propIcons }) => {
     }
 
     if (trimmedQuery || category) {
-      navigate(url);
+      searchOriginRef.current = searchOrigin;
+      navigate(url, { state: { searchOrigin } });
     }
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery("");
+    if (location.pathname !== "/search") return;
+
+    const searchOrigin =
+      location.state?.searchOrigin || searchOriginRef.current || "/";
+    searchOriginRef.current = "";
+    navigate(searchOrigin, { replace: true });
   };
 
   return (
@@ -399,6 +418,7 @@ export const Navbar = ({ icons: propIcons }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onSearch={handleSearch}
+            onClear={handleClearSearch}
             enableCategoryDropdown
             enableAutocomplete
             autocompleteLimit={8}

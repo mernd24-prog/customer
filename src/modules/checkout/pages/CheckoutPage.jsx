@@ -228,13 +228,11 @@ export default function CheckoutPage() {
                         <MapPin size={22} />
                       </div>
 
-                      <h3 className="text-base font-bold leading-6 text-[#1B1D60] sm:text-[1.05rem]">
-                        No addresses saved yet
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-5 text-[#64708A]">
-                        Please add address to continue.
-                      </p>
+                      <StockErrorAlert
+                        className="mx-auto mt-3 max-w-2xl text-left"
+                        title="No addresses saved yet"
+                        reasonSummary="Add a delivery address to calculate shipping and continue checkout."
+                      />
 
                       <GoldButton
                         onClick={() =>
@@ -296,7 +294,11 @@ export default function CheckoutPage() {
                   items={items}
                   subtotal={subtotal}
                   shipping={shipping}
-                  shippingUnavailable={deliverabilityBlockers.length > 0}
+                  shippingUnavailable={
+                    !quoteShippingAddress ||
+                    deliverabilityBlockers.length > 0 ||
+                    Boolean(errors.couponCode)
+                  }
                   total={total}
                   quote={quoteData}
                   quoteLoading={quoteLoading}

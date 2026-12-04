@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../../utils/common";
 import { createPortal } from "react-dom";
@@ -59,7 +59,7 @@ export default function CustomDropdown({
   const panelRef = useRef(null);
   const typedRef = useRef({ text: "", time: 0 });
   const [panelStyle, setPanelStyle] = useState({});
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen || !portal) return;
     const rect = dropdownRef.current
       ?.querySelector("button")
