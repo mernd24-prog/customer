@@ -10,11 +10,6 @@ export default function StockErrorAlert({
   onItemClick,
   className = "",
 }) {
-  const itemNameClass =
-    items.length === 1
-      ? "inline-block max-w-full truncate align-bottom"
-      : "inline-block max-w-[50%] truncate align-bottom";
-
   return (
     <section
       role="alert"
@@ -22,12 +17,12 @@ export default function StockErrorAlert({
       className={`rounded-lg border border-red-200 bg-gradient-to-r from-red-50 to-white px-4 py-2 sm:px-5 sm:py-2.5 ${className}`}
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
-        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
+        <div className="flex min-w-0 flex-1 items-start gap-1 sm:items-center sm:gap-4">
+          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center sm:mt-0 sm:h-10 sm:w-10">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="h-7 w-7 sm:h-8 sm:w-8"
+              className="h-4 w-4 sm:h-8 sm:w-8"
             >
               <path
                 d="M10.27 3.86a2 2 0 0 1 3.46 0l8.1 14.02A2 2 0 0 1 20.1 21H3.9a2 2 0 0 1-1.73-3.12l8.1-14.02Z"
@@ -43,7 +38,7 @@ export default function StockErrorAlert({
             </svg>
           </div>
 
-          <div className="min-w-0 flex-1 border-l border-red-200 pl-3 sm:pl-4">
+          <div className="min-w-0 flex-1 border-l-0 pl-0 sm:border-l sm:border-red-200 sm:pl-4">
             <h3 className="text-sm font-bold leading-5 text-red-700 sm:text-base">
               {title}
               {reasonSummary && (
@@ -51,32 +46,37 @@ export default function StockErrorAlert({
               )}
             </h3>
             {items.length > 0 && (
-              <div className="mt-0 min-w-0 truncate whitespace-nowrap text-xs leading-4 text-slate-700 sm:text-sm">
-                {items.map((item, index) => (
-                  <span key={item.lineKey || item.productId || index}>
-                    {index > 0 && (
-                      <span
-                        aria-hidden="true"
-                        className="mx-2 inline-block h-4 w-px align-middle bg-red-200"
-                      />
-                    )}
-                    {onItemClick ? (
-                      <button
-                        type="button"
-                        onClick={() => onItemClick(item)}
-                        className={`text-left font-semibold text-[#1B1D60] hover:text-red-700 hover:underline focus-visible:outline-none focus-visible:underline ${itemNameClass}`}
-                      >
-                        {item.title || item.name || "Product"}
-                      </button>
-                    ) : (
-                      <span
-                        className={`font-semibold text-[#1B1D60] ${itemNameClass}`}
-                      >
-                        {item.title || item.name || "Product"}
-                      </span>
-                    )}
-                  </span>
-                ))}
+              <div className="mt-0.5 min-w-0 space-y-0.5 text-xs leading-4 text-slate-700 sm:text-sm">
+                {items.map((item, index) => {
+                  const itemName = item.title || item.name || "Product";
+
+                  return (
+                    <div
+                      key={item.lineKey || item.productId || index}
+                      className={`min-w-0 ${items.length > 1 ? "flex items-start gap-1" : "truncate"}`}
+                      title={itemName}
+                    >
+                      {items.length > 1 && (
+                        <span aria-hidden="true" className="shrink-0 text-red-500">
+                          •
+                        </span>
+                      )}
+                      {onItemClick ? (
+                        <button
+                          type="button"
+                          onClick={() => onItemClick(item)}
+                          className="block min-w-0 max-w-full flex-1 truncate text-left font-semibold text-[#1B1D60] hover:text-red-700 hover:underline focus-visible:outline-none focus-visible:underline"
+                        >
+                          {itemName}
+                        </button>
+                      ) : (
+                        <span className="block min-w-0 max-w-full flex-1 truncate font-semibold text-[#1B1D60]">
+                          {itemName}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>

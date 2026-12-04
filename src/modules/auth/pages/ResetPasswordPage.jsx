@@ -5,7 +5,7 @@ import Seo from "../../../components/ui/Seo";
 import { AUTH_ROUTES } from "../routes/apiRoutes";
 import AppErrorBoundary from "../../../components/ui/AppErrorBoundary";
 import useResetPassword from "../controllers/useResetPassword";
-import { ArrowLeft, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { DynamicButton } from "../../../components/ui/button";
 import { PillButton } from "../../../components/ui/button/buttonSpecialized";
 
@@ -32,7 +32,9 @@ export default function ResetPasswordPage() {
       <Seo title="Reset Password | Sam Global" />
       <AuthCard
         title={otpVerified ? "Reset Password" : "Verify OTP"}
-        subtitle={otpVerified ? "Enter and confirm your new password." : "Enter the OTP sent to your email to continue."}
+        subtitle={otpVerified
+          ? `Create and confirm your new password.`
+          : "Enter the OTP sent to your email to continue."}
         icon="/image/png/done.png"
         image="/image/png/authImage.png"
         maxWidth="max-w-[56rem]"
@@ -61,7 +63,6 @@ export default function ResetPasswordPage() {
           </>}
 
           {otpVerified && <>
-          <p className="text-sm text-muted">Resetting password for {watch("email")}</p>
           <FormField
             id="newPassword"
             label="New Password"
@@ -121,18 +122,25 @@ export default function ResetPasswordPage() {
             </DynamicButton>
           </p>}
 
-          {otpVerified && <DynamicButton type="button" variant="link" disabled={loading} onClick={backToOtp}>Change email or OTP</DynamicButton>}
+          {otpVerified && (
+            <p className="text-center text-[0.8rem] text-muted">
+              Need to update your email or code?{" "}
+              <DynamicButton type="button" variant="link" disabled={loading} onClick={backToOtp}>
+                Change email or OTP
+              </DynamicButton>
+            </p>
+          )}
 
-          <p className="text-center text-[0.8rem] text-muted">
+          {/* <p className="text-center text-[0.8rem] text-muted">
+            Remember your password?{" "}
             <DynamicButton
               type="button"
               variant="link"
               to={AUTH_ROUTES.login}
             >
-              <ArrowLeft size={14} />
               Back to Login
             </DynamicButton>
-          </p>
+          </p> */}
         </form>
       </AuthCard>
     </AppErrorBoundary>
