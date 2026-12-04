@@ -9,7 +9,7 @@ import Breadcrumbs from "../../common/components/Breadcrumbs";
 import CatalogTile from "../../../components/ui/CatalogTile";
 import { EmptyState } from "../../../components/ui";
 import { Pagination } from "../../../modules/products/components";
-import FilterDropdown from "../../../components/ui/FilterDropdown";
+import CustomDropdown from "../../../components/ui/CustomDropdown";
 import CUSTOMER_ROUTES from "../../../constants/routes";
 import { fetchBrands } from "../../../features/catalog/catalogSlice";
 import { PageContainer } from "../../../components/ui/layout";
@@ -201,7 +201,7 @@ export default function BrandOutletPage() {
                   showButton={false}
                 />
 
-                <FilterDropdown
+                <CustomDropdown
                   options={PAGE_SIZE_OPTIONS.map((size) => ({
                     value: size,
                     label: `${size} per page`,

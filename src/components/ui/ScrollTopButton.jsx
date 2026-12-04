@@ -44,7 +44,7 @@ export default function ScrollTopButton() {
       aria-label="Scroll to Top"
       title="Scroll to Top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-[66px] sm:bottom-[76px] md:bottom-[84px] right-4 sm:right-6 z-40 flex h-11 w-11 min-h-[44px] min-w-[44px] sm:h-12 sm:w-12 sm:min-h-[48px] sm:min-w-[48px] items-center justify-center p-0 shadow-[0_4px_14px_0_rgba(0,0,0,0.12)] transition-transform duration-200 active:scale-95"
+      className="fixed bottom-4 sm:bottom-5 md:bottom-6 right-4 sm:right-6 z-40 flex h-11 w-11 min-h-[44px] min-w-[44px] sm:h-12 sm:w-12 sm:min-h-[48px] sm:min-w-[48px] items-center justify-center p-0 shadow-[0_4px_14px_0_rgba(0,0,0,0.12)] transition-transform duration-200 active:scale-95"
     >
       <ArrowUp className="h-5 w-5 sm:h-5.5 sm:w-5.5 shrink-0" />
     </DynamicButton>

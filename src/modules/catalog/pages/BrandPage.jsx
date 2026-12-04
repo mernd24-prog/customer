@@ -6,7 +6,6 @@ import {
   useWishlistActions,
 } from "../../../modules/products/controllers/actions";
 import { getBrandLogo } from "../../../utils/pages/brandUtils";
-import { scrollToTop } from "../../../utils/common";
 import LoadingSkeleton from "../components/BrandLoadingSkeleton";
 import { PAGE_SIZES, SORT_OPTIONS } from "../../../constants/data.constant";
 import useBrandPageController from "../controllers/useBrandPageController";
@@ -74,6 +73,7 @@ export default function BrandPage() {
 
   return (
     <ProductListingLayout
+      resultsId="brand-results"
       pageTitle={`${brandName} Products`}
       topContent={
         <div className=" relative full-banner mt-4 overflow-hidden bg-[#1B1D60]">

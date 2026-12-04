@@ -12,7 +12,7 @@ import { useDispatch } from "react-redux";
 import Seo from "../../../components/ui/Seo";
 import ApiState from "../../../components/ui/ApiState";
 import SearchBar from "../../../components/ui/input/SearchBar";
-import FilterDropdown from "../../../components/ui/FilterDropdown";
+import CustomDropdown from "../../../components/ui/CustomDropdown";
 import { AllOrdersIcon } from "../../../components/ui/icons";
 import { PageContainer } from "../../../components/ui/layout";
 
@@ -239,7 +239,7 @@ export default function OrderListPage({ returnOnly = false }) {
 
                   <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
                     {" "}
-                    <FilterDropdown
+                    <CustomDropdown
                       options={[
                         {
                           value: 10,
@@ -266,7 +266,7 @@ export default function OrderListPage({ returnOnly = false }) {
                       placeholder="Per page"
                       className="w-full min-w-0 sm:w-[150px]"
                     />
-                    <FilterDropdown
+                    <CustomDropdown
                       options={[
                         {
                           value: "all",
@@ -293,6 +293,7 @@ export default function OrderListPage({ returnOnly = false }) {
                         setCurrentPage(1);
                       }}
                       placeholder={isReturnOnly ? "Return Status" : "Status"}
+                      className="w-full shrink-0 sm:w-[210px]"
                     />
                   </div>
                 </div>

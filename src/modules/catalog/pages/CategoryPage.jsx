@@ -102,54 +102,56 @@ export default function CategoryPage() {
           />
         )}
 
-        <ProductResultsLayout
-          filterSections={filterSections}
-          sidebarTopContent={
-            showCategorySidebar ? (
-              <CategorySidebarNav
-                categoryTitle={sidebarCategoryTitle}
-                categoryKey={sidebarCategoryKey}
-                categories={visibleSubCategories}
-                activeKey={categoryKey}
+        <div id="category-results">
+          <ProductResultsLayout
+            filterSections={filterSections}
+            sidebarTopContent={
+              showCategorySidebar ? (
+                <CategorySidebarNav
+                  categoryTitle={sidebarCategoryTitle}
+                  categoryKey={sidebarCategoryKey}
+                  categories={visibleSubCategories}
+                  activeKey={categoryKey}
+                />
+              ) : null
+            }
+            filters={activeFilters}
+            onRemoveFilter={handleRemoveFilter}
+            onClearFilters={clearFiltersAction}
+            sidebarOpen={sidebarOpen}
+            onCloseSidebar={handleCloseSidebar}
+            loading={
+              (productState.loading && !products.length) ||
+              (!firstLoadDone && !products.length)
+            }
+            refreshing={
+              productState.loading && products.length > 0 && !isLoadingMore
+            }
+            error={products.length === 0 ? productState.error : null}
+            empty={!products.length && !productState.loading && firstLoadDone}
+            emptyTitle="No Products Found"
+            emptyText="Try adjusting your filters or browse other categories."
+            products={products}
+            viewMode={viewMode}
+            onAddToCart={addToCart}
+            onWishlist={toggleWishlist}
+            isWishlisted={isWishlisted}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            showPagination={false}
+            loadingMore={isLoadingMore}
+            onLoadMore={onLoadMore}
+            sentinelRef={sentinelRef}
+            toolbar={
+              <CollectionToolbar
+                sortValue={toolbarProps.sortValue}
+                sortOptions={toolbarProps.sortOptions}
+                onSortChange={handleSortChange}
+                onOpenFilters={handleOpenFilters}
               />
-            ) : null
-          }
-          filters={activeFilters}
-          onRemoveFilter={handleRemoveFilter}
-          onClearFilters={clearFiltersAction}
-          sidebarOpen={sidebarOpen}
-          onCloseSidebar={handleCloseSidebar}
-          loading={
-            (productState.loading && !products.length) ||
-            (!firstLoadDone && !products.length)
-          }
-          refreshing={
-            productState.loading && products.length > 0 && !isLoadingMore
-          }
-          error={products.length === 0 ? productState.error : null}
-          empty={!products.length && !productState.loading && firstLoadDone}
-          emptyTitle="No Products Found"
-          emptyText="Try adjusting your filters or browse other categories."
-          products={products}
-          viewMode={viewMode}
-          onAddToCart={addToCart}
-          onWishlist={toggleWishlist}
-          isWishlisted={isWishlisted}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          showPagination={false}
-          loadingMore={isLoadingMore}
-          onLoadMore={onLoadMore}
-          sentinelRef={sentinelRef}
-          toolbar={
-            <CollectionToolbar
-              sortValue={toolbarProps.sortValue}
-              sortOptions={toolbarProps.sortOptions}
-              onSortChange={handleSortChange}
-              onOpenFilters={handleOpenFilters}
-            />
-          }
-        />
+            }
+          />
+        </div>
       </div>
     </AppErrorBoundary>
   );

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { tokenStorage } from "../../../api/tokenStorage";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -111,14 +112,27 @@ export default function useCheckout() {
   const navigate = useNavigate();
   const run = useToastThunk();
 
-  const currentUser = useSelector((s) => s.auth?.current);
-  const [showGuestOtpModal, setShowGuestOtpModal] = useState(!currentUser);
+  const authState = useSelector((s) => s.auth);
+  const currentUser = authState?.current;
+  const authLoading = authState?.loading;
+  const [showGuestOtpModal, setShowGuestOtpModal] = useState(false);
 
   useEffect(() => {
-    if (!currentUser) {
+    if (currentUser) {
+      setShowGuestOtpModal(false);
+      return;
+    }
+
+    const hasStoredSession = Boolean(
+      tokenStorage.getAccessToken() || tokenStorage.getRefreshToken(),
+    );
+
+    // On refresh, wait for App's checkAuthStatus request to restore the user.
+    // Only prompt guests after auth restoration has finished and no session remains.
+    if (!authLoading && !hasStoredSession) {
       setShowGuestOtpModal(true);
     }
-  }, [currentUser]);
+  }, [authLoading, authState, currentUser]);
 
   const cartState = useSelector((s) => s.cart);
   const walletState = useSelector((s) => s.wallet);

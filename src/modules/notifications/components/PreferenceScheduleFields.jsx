@@ -26,7 +26,7 @@ export function PreferenceScheduleFields({
           value={frequency}
           onChange={onFrequencyChange}
           className="w-full"
-          buttonClassName="h-11 rounded-lg border-[#CE9F2D] bg-white text-xs sm:text-sm font-semibold text-[#1B1D60]"
+          buttonClassName="h-11 rounded-lg border-[#e4ca8e] bg-white text-xs sm:text-sm font-semibold text-[#1B1D60]"
         />
       </div>
 
@@ -44,7 +44,7 @@ export function PreferenceScheduleFields({
           value={timezone}
           onChange={onTimezoneChange}
           className="w-full"
-          buttonClassName="h-11 rounded-lg border-[#CE9F2D] bg-white text-xs sm:text-sm font-semibold text-[#1B1D60]"
+          buttonClassName="h-11 rounded-lg border-[#e4ca8e] bg-white text-xs sm:text-sm font-semibold text-[#1B1D60]"
         />
       </div>
     </div>

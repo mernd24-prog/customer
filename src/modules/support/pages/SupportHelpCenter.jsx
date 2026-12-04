@@ -375,7 +375,6 @@ export default function SupportHelpCenter() {
 
                   <CustomDropdown
                     className="w-[155px]"
-                    buttonClassName="h-10 rounded-lg border-[#CE9F2D] font-semibold text-[#1B1D60] hover:bg-[#FFF9EA]"
                     options={[
                       { value: "", label: "All" },
                       ...CUSTOMER_SUPPORT_CATEGORIES,

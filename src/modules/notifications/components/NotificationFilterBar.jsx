@@ -1,6 +1,6 @@
 
 import React from "react";
-import FilterDropdown from "../../../components/ui/FilterDropdown";
+import CustomDropdown from "../../../components/ui/CustomDropdown";
 import SearchBar from "../../../components/ui/input/SearchBar";
 
 export function NotificationFilterBar({
@@ -27,7 +27,7 @@ export function NotificationFilterBar({
         {/* Filters */}
         <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:gap-3">
 
-          <FilterDropdown
+          <CustomDropdown
             options={[
               { value: 4, label: "4 per page" },
               { value: 6, label: "6 per page" },
@@ -41,7 +41,7 @@ export function NotificationFilterBar({
             className="w-full min-w-0 sm:w-[150px]"
           />
 
-          <FilterDropdown
+          <CustomDropdown
             options={filterOptions}
             value={activeFilter}
             onChange={setActiveFilter}

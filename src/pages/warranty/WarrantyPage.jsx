@@ -5,9 +5,9 @@ import { useForm } from "react-hook-form";
 import { ShieldCheck } from "lucide-react";
 
 import Seo from "../../components/ui/Seo";
+import FormField from "../../components/ui/FormField";
 import ApiState from "../../components/ui/ApiState";
 import { PillButton } from "../../components/ui/button/buttonSpecialized";
-import { TextInput } from "../../components/ui/input";
 import { useToastThunk } from "../../hooks/useToastThunk";
 import {
   fetchWarrantyById,
@@ -66,11 +66,15 @@ export function WarrantyPage({ detail = false }) {
               Look Up by Order Id
             </h2>
             <div className="flex gap-3">
-              <TextInput
-                placeholder="Enter Order ID"
-                registration={lookupForm.register("orderId", { required: true })}
-                className="flex-1"
-              />
+              <div className="min-w-0 flex-1">
+                <FormField
+                  id="warranty-lookup-order-id"
+                  label="Order ID"
+                  placeholder="Enter Order ID"
+                  registration={lookupForm.register("orderId", { required: true })}
+                  error={lookupForm.formState.errors.orderId}
+                />
+              </div>
               <PillButton
                 type="submit"
                 className="px-6"
@@ -205,15 +209,23 @@ export function WarrantyPage({ detail = false }) {
               Register a Warranty
             </h2>
             <div className="grid gap-3 sm:grid-cols-3">
-              <TextInput
+              <FormField
+                id="warranty-register-order-id"
+                label="Order ID"
                 placeholder="Order ID"
                 registration={registerForm.register("orderId", { required: true })}
+                error={registerForm.formState.errors.orderId}
               />
-              <TextInput
+              <FormField
+                id="warranty-register-product-id"
+                label="Product ID"
                 placeholder="Product ID"
                 registration={registerForm.register("productId", { required: true })}
+                error={registerForm.formState.errors.productId}
               />
-              <TextInput
+              <FormField
+                id="warranty-register-variant-id"
+                label="Variant ID (Optional)"
                 placeholder="Variant Id (Optional)"
                 registration={registerForm.register("variantId")}
               />

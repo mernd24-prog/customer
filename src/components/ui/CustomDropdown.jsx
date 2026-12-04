@@ -15,7 +15,7 @@ export default function CustomDropdown({
   placeholder = "Select Option",
   label,
   labelClassName = "",
-  labelGapClassName = "mb-2",
+  labelGapClassName = "mb-1.5",
   required = false,
   disabled = false,
   error,
@@ -229,14 +229,15 @@ export default function CustomDropdown({
       {label && (
         <span
           className={cn(
-            "block text-sm font-semibold text-[#2E2E2E]",
+            "block text-sm font-medium text-[var(--customer-ink)] lg:text-base",
+
             labelGapClassName,
             labelClassName,
           )}
         >
           {label}
 
-          {required && <span className="text-red-500"> *</span>}
+          {required && <span className="ml-0.5 text-red-500">*</span>}
         </span>
       )}
 
@@ -277,17 +278,10 @@ export default function CustomDropdown({
         className={cn(
           "custom-dropdown-trigger",
           "customer-dropdown-button",
-          "flex h-11 w-full items-center justify-between",
-          "rounded-lg border border-[#CE9F2D]",
-          "bg-white px-3.5 sm:px-4 text-left",
-          "text-sm font-semibold text-[#1B1D60]",
-          "shadow-2xs transition-all duration-200",
-          "hover:border-[#CE9F2D] hover:bg-[#F8F1E2] hover:text-[#1B1D60] hover:shadow-xs",
-          "outline-none focus:outline-none focus:ring-0 focus:border-[#CE9F2D]",
-          "focus-visible:outline-none focus-visible:ring-0 focus-visible:border-[#CE9F2D]",
-          "active:outline-none active:ring-0 active:border-[#CE9F2D]",
-          "disabled:cursor-not-allowed",
-          "disabled:bg-gray-100 disabled:opacity-50",
+          "customer-input",
+          "flex items-center justify-between text-left !border-[#e4ca8e]",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+
           buttonClassName,
         )}
         aria-expanded={isOpen}
@@ -382,17 +376,17 @@ export default function CustomDropdown({
                       onClick={() => handleSelect(optionValue)}
                       variant="unstyled"
                       className={cn(
-  "block w-full",
-  "px-3.5 pr-4 py-[11px]",
-  "text-left text-sm font-semibold",
-  "transition-all duration-200",
-  "border border-transparent rounded-none",
-  "hover:border-[#E5DAB5] hover:bg-[#F8F1E2]",
-  isSelected
-    ? "bg-[#F8F1E2] text-[#1B1D60]"
-    : "text-[#2E2E2E] hover:text-[#1B1D60]",
-  optionClassName,
-)}
+                        "block w-full",
+                        "px-3.5 pr-4 py-[11px]",
+                        "text-left text-sm font-semibold",
+                        "transition-all duration-200",
+                        "border border-transparent rounded-none",
+                        "hover:border-[#E5DAB5] hover:bg-[#F8F1E2]",
+                        isSelected
+                          ? "bg-[#F8F1E2] text-[#1B1D60]"
+                          : "text-[#2E2E2E] hover:text-[#1B1D60]",
+                        optionClassName,
+                      )}
                     >
                       {renderOption ? (
                         renderOption(option, {

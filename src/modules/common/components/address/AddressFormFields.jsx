@@ -140,13 +140,10 @@ export default function AddressFormFields({
         />
         <CustomDropdown
           label="Country"
-          labelClassName="text-sm lg:text-base font-medium leading-5 text-[var(--customer-ink)]"
-          labelGapClassName="mb-1.5"
           options={[{ value: "India", label: "India" }]}
           value="India"
           disabled
           required
-          buttonClassName="!border-[var(--customer-border)] !bg-[#FAFBFD] !opacity-100"
         />
       </div>
       <div className="grid items-start gap-4 sm:grid-cols-3">
@@ -154,9 +151,6 @@ export default function AddressFormFields({
         <input type="hidden" {...register("state")} />
         <CustomDropdown
           label="State"
-          labelClassName="text-sm lg:text-base font-medium leading-5 text-[var(--customer-ink)]"
-          labelGapClassName="mb-1.5"
-          buttonClassName="!border-[var(--customer-border)]"
           options={states.map((state) => {
             const name =
               state && typeof state === "object"

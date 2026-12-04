@@ -44,13 +44,15 @@ export function useNotifications({ defaultPageSize = 6 } = {}) {
       invoices = 0,
       offers = 0,
       account = 0,
+      support = 0,
       unread = 0;
 
     notifications.forEach((n) => {
       const cfg = getTypeConfig(n);
       if (!n.read && !n.isRead) unread++;
 
-      if (cfg.type === "shipments") shipments++;
+      if (cfg.type === "support") support++;
+      else if (cfg.type === "shipments") shipments++;
       else if (cfg.type === "invoices") invoices++;
       else if (cfg.type === "offers") offers++;
       else if (cfg.type === "account") account++;
@@ -64,6 +66,7 @@ export function useNotifications({ defaultPageSize = 6 } = {}) {
       invoices,
       offers,
       account,
+      support,
       unread,
     };
   }, [notifications]);
@@ -84,6 +87,11 @@ export function useNotifications({ defaultPageSize = 6 } = {}) {
         label: `Orders (${counts.orders})`,
         value: "orders",
         icon: getNotificationFilterIcon("orders"),
+      },
+      {
+        label: `Tickets (${counts.support})`,
+        value: "support",
+        icon: getNotificationFilterIcon("support"),
       },
       {
         label: `Shipments (${counts.shipments})`,
@@ -150,6 +158,34 @@ export function useNotifications({ defaultPageSize = 6 } = {}) {
 
   const handleNotificationClick = useCallback(async (notif) => {
     dispatch(persistNotificationRead(notif.id || notif._id));
+
+    const payload = notif.payload || {};
+    const supportUrl = String(
+      notif.actionUrl || payload.url || payload.viewUrl || "",
+    );
+    const supportUrlMatch = supportUrl.match(
+      /\/support\/(?:queries|tickets)\/([^/?#]+)/i,
+    );
+    const isSupportNotification =
+      String(payload.targetType || "").toLowerCase() === "support" ||
+      String(payload.templateKey || "").toLowerCase().includes("support_ticket") ||
+      Boolean(supportUrlMatch);
+
+    if (isSupportNotification) {
+      const ticketId =
+        payload.ticketId ||
+        payload.supportTicketId ||
+        payload.queryId ||
+        payload.queryNumber ||
+        supportUrlMatch?.[1];
+
+      navigate(
+        ticketId
+          ? `/support/tickets/${encodeURIComponent(ticketId)}`
+          : "/support",
+      );
+      return;
+    }
 
     if (notif.actionUrl) {
       navigate(notif.actionUrl);

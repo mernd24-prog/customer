@@ -25,6 +25,7 @@ import {
   buildSavedProductView,
 } from "../../../utils/ecommerce/cart";
 import { getProductId } from "../../../utils/ecommerce";
+import { tokenStorage } from "../../../api/tokenStorage";
 import {
   BUY_NOW_STORAGE_KEY,
   SELECTED_CHECKOUT_STORAGE_KEY,
@@ -81,6 +82,9 @@ export default function CartPage() {
     toggleWishlist,
     currentUser,
   } = useCart();
+  const hasStoredSession = Boolean(
+    tokenStorage.getAccessToken() || tokenStorage.getRefreshToken(),
+  );
 
   const stockBlockedItems = selectedItems.filter((item) => {
     if (item?.stock === null || item?.stock === undefined) return false;
@@ -199,7 +203,12 @@ export default function CartPage() {
         )}
 
         <ApiState
-          loading={cartState.loading && !cart.items}
+          loading={
+            cartState.loading ||
+            (!cartState.lastFetchedAt &&
+              !cartState.error &&
+              (hasStoredSession || !cartState.current))
+          }
           error={cartState.error}
           empty={false}
           skeletonLayout={CART_PAGE_SKELETON}

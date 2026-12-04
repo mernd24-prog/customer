@@ -44,6 +44,20 @@ export const getTypeConfig = (notif = {}) => {
   ).toLowerCase();
 
   if (
+    String(notif.payload?.targetType || "").toLowerCase() === "support" ||
+    String(notif.payload?.templateKey || "").toLowerCase().includes("support_ticket") ||
+    eventName.includes("support_ticket") ||
+    title.includes("support ticket") ||
+    body.includes("support request")
+  ) {
+    return {
+      type: "support",
+      icon: MessageSquareText,
+      iconColor: "text-[#3E4093]",
+      iconBg: "bg-[#3E4093]/10",
+    };
+  }
+  if (
     eventName.startsWith("shipment") ||
     title.includes("shipment") ||
     title.includes("deliver") ||
@@ -123,6 +137,8 @@ export const getNotificationFilterIcon = (value) => {
       return <BellRing size={16} className={iconClass} />;
     case "orders":
       return <Package size={16} className={iconClass} />;
+    case "support":
+      return <MessageSquareText size={16} className={iconClass} />;
     case "shipments":
       return <Truck size={16} className={iconClass} />;
     case "invoices":

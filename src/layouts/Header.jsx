@@ -518,13 +518,13 @@ export const Navbar = ({ icons: propIcons }) => {
                           event.currentTarget.src = "/image/png/person.png";
                         }}
                       />
-                      {hasUnreadNotifications && (
+                      {/* {hasUnreadNotifications && (
                         <span
                           aria-label="Unread notifications"
                           title="You have unread notifications"
                           className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#CE9F2D]"
                         />
-                      )}
+                      )} */}
                     </span>
 
                     <span className="hidden min-w-0 flex-col text-left leading-tight lg:flex">
@@ -532,7 +532,7 @@ export const Navbar = ({ icons: propIcons }) => {
                         {accountLabel}
                       </span>
 
-                      <span className="capitalize max-w-[160px] truncate text-[15px] font-medium text-[#2E2E2E]">
+                      <span className=" max-w-[160px] truncate text-[15px] font-medium text-[#2E2E2E]">
                         {profileUser?.email || ""}
                       </span>
                     </span>

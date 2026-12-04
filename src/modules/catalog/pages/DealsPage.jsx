@@ -27,9 +27,7 @@ export default function DealsPage() {
   const { isWishlisted, toggleWishlist } = useWishlistActions();
 
   // CMS data
-  const {
-    page: cmsPage,
-  } = useCmsRecord("deal-products");
+  const { page: cmsPage } = useCmsRecord("deal-products");
 
   const {
     products,
@@ -53,16 +51,10 @@ export default function DealsPage() {
     onLoadMore,
   } = useDealsPageController();
 
-  const breadcrumbItems = [
-    { label: "Home", href: "/" },
-    { label: "Deals" },
-  ];
+  const breadcrumbItems = [{ label: "Home", href: "/" }, { label: "Deals" }];
 
-  
   const dealTitle =
-    cmsPage?.title ||
-    cmsPage?.metadata?.data?.title ||
-    FALLBACK_DEAL_TITLE;
+    cmsPage?.title || cmsPage?.metadata?.data?.title || FALLBACK_DEAL_TITLE;
 
   const dealDescription =
     cmsPage?.description ||
@@ -70,9 +62,9 @@ export default function DealsPage() {
     cmsPage?.excerpt ||
     FALLBACK_DEAL_DESCRIPTION;
 
-
   return (
     <ProductListingLayout
+      resultsId="deals-results"
       pageTitle={dealTitle}
       seoDescription={dealDescription}
       topContent={
@@ -113,8 +105,7 @@ export default function DealsPage() {
       onRemoveFilter={removeFilter}
       onClearFilters={clearFiltersAction}
       loading={
-        (loading && !products.length) ||
-        (!firstLoadDone && !products.length)
+        (loading && !products.length) || (!firstLoadDone && !products.length)
       }
       error={error}
       empty={!products.length && !loading && firstLoadDone}
