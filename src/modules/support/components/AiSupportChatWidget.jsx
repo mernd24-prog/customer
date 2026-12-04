@@ -317,7 +317,7 @@ export default function AiSupportChatWidget() {
               >
                 {/* Avatar */}
                 {msg.role === "user" ? (
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-600">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[8px] font-bold leading-none tracking-tight text-slate-600">
                     YOU
                   </div>
                 ) : (
@@ -325,13 +325,13 @@ export default function AiSupportChatWidget() {
                 )}
 
                 <div
-                  className={`flex max-w-[82%] flex-col ${
+                  className={`flex min-w-0 max-w-[calc(100%-2.375rem)] flex-col ${
                     msg.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
                   {/* Message Bubble */}
                   <div
-                    className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                    className={`w-fit max-w-full rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                       msg.role === "user"
                         ? "rounded-tr-none bg-[#1B1D60] font-medium text-white"
                         : "rounded-tl-none border border-slate-200/80 bg-white text-slate-800"

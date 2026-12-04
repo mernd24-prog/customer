@@ -268,12 +268,13 @@ export default function BecomeASeller() {
             theme="navy"
             cta={
               <PillButton
+                as="a"
                 size="md"
                 shape="square"
+                href={SELLER_LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 rightIcon={<ArrowRight size={18} />}
-                onClick={() =>
-                  window.open(SELLER_LOGIN_URL, "_blank", "noopener,noreferrer")
-                }
                 className="!text-[#17145f] hover:!text-[#17145f]"
               >
                 Seller Login
@@ -521,6 +522,7 @@ export default function BecomeASeller() {
 
                 <div className="mt-6 text-center sm:mt-12">
                   <PillButton
+                    as="a"
                     size="md"
                     href={SELLER_LOGIN_URL}
                     target="_blank"

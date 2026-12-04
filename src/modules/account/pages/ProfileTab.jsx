@@ -20,11 +20,11 @@ import {
   invalidateProfileImageCache,
 } from "../../../hooks/useProfileImage";
 import ConfirmModal from "../../../components/ui/overlay/ConfirmModal";
+import FormField from "../../../components/ui/FormField";
 import { AccountFormActions } from "../components";
 
 import { DynamicButton } from "../../../components/ui/button";
 import { GoldButton } from "../../../components/ui/button/buttonSpecialized";
-import { DynamicInput } from "../../../components/ui/input";
 const FALLBACK_AVATAR = "/image/png/person.png";
 const isSyntheticMobileEmail = (value = "") =>
   String(value).toLowerCase().endsWith("@mobile.samglobal.local");
@@ -116,17 +116,21 @@ export default function ProfileTab({ user }) {
   });
 
   useEffect(() => {
-    reset({
-      firstName: user?.profile?.firstName || "",
-      lastName: user?.profile?.lastName || "",
-    });
+    // Refreshing the user after email verification must not discard names
+    // the user has entered but not saved yet.
+    if (!isEditing) {
+      reset({
+        firstName: user?.profile?.firstName || "",
+        lastName: user?.profile?.lastName || "",
+      });
+    }
 
     setAvatarError("");
     setEmail(getContactEmail(user?.email));
     setEmailOtp("");
     setEmailOtpSent(false);
     setEmailError("");
-  }, [user, reset]);
+  }, [user, isEditing, reset]);
 
   const getRequestError = (error, fallback) => {
     const rawMessage =
@@ -193,6 +197,9 @@ export default function ProfileTab({ user }) {
     setEmailError("");
     try {
       await dispatch(verifyProfileEmailOtp({ email, otp: emailOtp })).unwrap();
+      // Email verification saves only the email. Keep the profile form open
+      // so the user can save any unsaved first and last name afterward.
+      setIsEditing(true);
       await dispatch(fetchMe()).unwrap();
       setEmailOtpSent(false);
       notify.success("Email verified. It is now secured and cannot be edited.");
@@ -364,7 +371,8 @@ export default function ProfileTab({ user }) {
     user?.name ||
     "Your account";
 
-  const fieldLabelClass = "text-xs sm:text-sm font-semibold text-[#171A3A]";
+  const fieldLabelClass =
+    "text-sm lg:text-base font-medium text-[var(--customer-ink)]";
   const readonlyBoxClass =
     "flex h-11 min-h-[44px] min-w-0 items-center gap-2.5 rounded-md border border-[#E7D9B8]/70 bg-[#FAFAFC] px-3.5 text-sm sm:text-base font-normal text-[#171A3A]";
   const inputClass =
@@ -382,7 +390,7 @@ export default function ProfileTab({ user }) {
         }
       }}
       noValidate
-      className="grid w-full min-w-0 gap-5"
+      className="grid w-full min-w-0 gap-2"
     >
       {/* Avatar + User Header Card */}
       <section className="flex min-w-0 w-full flex-col gap-3 rounded-md border border-[#E7D9B8]/70 bg-[#FFFDF8] p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
@@ -422,14 +430,16 @@ export default function ProfileTab({ user }) {
                 >
                   <Camera />
                 </DynamicButton>
-                <DynamicInput
-                  unwrapped
-                  variant="uiHidden"
-                  ref={fileInputRef}
+                <FormField
+                  id="profile-avatar"
+                  label=""
+                  inputRef={fileInputRef}
                   type="file"
                   accept="image/*"
                   onChange={handleAvatarChange}
                   disabled={isAvatarUploading || loading}
+                  reserveErrorSpace={false}
+                  className="hidden"
                 />
               </>
             )}
@@ -465,62 +475,62 @@ export default function ProfileTab({ user }) {
       </section>
 
       {/* Row 1: First Name & Last Name */}
-      <section className="grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-5">
+      <section className="grid min-w-0 grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-4">
         <div className="grid min-w-0 content-start gap-1.5">
-          <label htmlFor="firstName" className={fieldLabelClass}>
-            First Name
-          </label>
-
           {isEditing ? (
-            <DynamicInput
+            <FormField
               id="firstName"
+              label="First Name"
               type="text"
               autoComplete="given-name"
               placeholder="Enter first name"
               disabled={loading}
               registration={register("firstName")}
               error={errors.firstName}
-              size="lg"
+              reserveErrorSpace={false}
             />
           ) : (
-            <div className={readonlyBoxClass}>
-              <UserRound size={17} className="shrink-0 text-[#8D92A3]" />
-              <span className="min-w-0 truncate">
-                {user?.profile?.firstName || "—"}
-              </span>
-            </div>
+            <>
+              <label htmlFor="firstName" className={fieldLabelClass}>First Name</label>
+              <div className={readonlyBoxClass}>
+                <UserRound size={17} className="shrink-0 text-[#8D92A3]" />
+                <span className="min-w-0 truncate">
+                  {user?.profile?.firstName || "—"}
+                </span>
+              </div>
+            </>
           )}
         </div>
 
         <div className="grid min-w-0 content-start gap-1.5">
-          <label htmlFor="lastName" className={fieldLabelClass}>
-            Last Name
-          </label>
-
           {isEditing ? (
-            <DynamicInput
+            <FormField
               id="lastName"
+              label="Last Name"
               type="text"
               autoComplete="family-name"
               placeholder="Enter last name"
               disabled={loading}
               registration={register("lastName")}
               error={errors.lastName}
-              size="lg"
+              reserveErrorSpace={false}
             />
           ) : (
-            <div className={readonlyBoxClass}>
-              <UserRound size={17} className="shrink-0 text-[#8D92A3]" />
-              <span className="min-w-0 truncate">
-                {user?.profile?.lastName || "—"}
-              </span>
-            </div>
+            <>
+              <label htmlFor="lastName" className={fieldLabelClass}>Last Name</label>
+              <div className={readonlyBoxClass}>
+                <UserRound size={17} className="shrink-0 text-[#8D92A3]" />
+                <span className="min-w-0 truncate">
+                  {user?.profile?.lastName || "—"}
+                </span>
+              </div>
+            </>
           )}
         </div>
       </section>
 
       {/* Row 2: Email & Phone */}
-      <section className="grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-5">
+      <section className="grid min-w-0 grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-4">
         <div className="grid min-w-0 content-start gap-1.5">
           <label htmlFor="profile-email" className={fieldLabelClass}>
             Email{" "}
@@ -540,23 +550,30 @@ export default function ProfileTab({ user }) {
             </div>
           ) : (
             <div className="grid gap-2">
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
                 <div className="min-w-0 flex-1">
-                  <DynamicInput
-                    id="profile-email"
-                    type="email"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      setEmailOtpSent(false);
-                      setEmailOtp("");
-                      setEmailError("");
-                    }}
-                    disabled={emailBusy}
-                    placeholder="Add your email address"
-                    leftIcon={<Mail size={17} />}
-                    size="lg"
-                  />
+                  <div className="relative">
+                    <Mail
+                      size={17}
+                      className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#8D92A3]"
+                    />
+                    <FormField
+                      id="profile-email"
+                      label=""
+                      type="email"
+                      value={email}
+                      onChange={(event) => {
+                        setEmail(event.target.value);
+                        setEmailOtpSent(false);
+                        setEmailOtp("");
+                        setEmailError("");
+                      }}
+                      disabled={emailBusy}
+                      placeholder="Add your email address"
+                      className="!pl-10"
+                      reserveErrorSpace={false}
+                    />
+                  </div>
                 </div>
                 <DynamicButton
                   variant="primary"
@@ -564,22 +581,16 @@ export default function ProfileTab({ user }) {
                   shape="rounded"
                   onClick={handleSendEmailOtp}
                   disabled={emailBusy || !isEmailFormatValid}
-                  className="min-h-11 shrink-0 px-3.5 text-xs font-semibold"
                 >
                   {emailOtpSent ? "Resend OTP" : "Verify email"}
                 </DynamicButton>
               </div>
 
-              <p
-                role={
-                  email.trim() && !isEmailFormatValid && !emailError
-                    ? "alert"
-                    : undefined
-                }
-                className={`min-h-4 text-xs font-normal ${email.trim() && !isEmailFormatValid && !emailError ? "text-red-600" : "invisible"}`}
-              >
-                Enter a valid email address, for example name@example.com.
-              </p>
+              {email.trim() && !isEmailFormatValid && !emailError && (
+                <p role="alert" className="text-xs font-normal text-red-600">
+                  Enter a valid email address, for example name@example.com.
+                </p>
+              )}
 
               {emailError && (
                 <p role="alert" className="text-xs font-normal text-red-600">
@@ -605,6 +616,7 @@ export default function ProfileTab({ user }) {
       {isEditing && (
         <AccountFormActions
           borderTop
+          className="!pt-2"
           onCancel={handleCancel}
           cancelDisabled={loading || isAvatarUploading}
           submitLabel="Save Profile"
@@ -617,8 +629,8 @@ export default function ProfileTab({ user }) {
         open={emailOtpSent}
         title="Verify your email"
         icon={Mail}
-        iconBgClassName="bg-blue-50"
-        iconClassName="text-blue-700"
+        iconBgClassName="bg-[#FFF4D6]"
+        iconClassName="text-[#CE9F2D]"
         iconSize={22}
         description={`Enter the 6-digit code sent to ${email}.`}
         cancelLabel="Close"
@@ -635,24 +647,19 @@ export default function ProfileTab({ user }) {
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <div className="text-center">
-            <p className="mb-3 text-sm font-semibold text-[#2D2D2D]">
-              Enter the 6-digit verification code
-            </p>
-            <div className="mx-auto w-full max-w-[320px]">
-              <OtpInput
-                value={emailOtp}
-                length={6}
-                onChange={(value) =>
-                  setEmailOtp(
-                    String(value || "")
-                      .replace(/\D/g, "")
-                      .slice(0, 6),
-                  )
-                }
-                error=""
-              />
-            </div>
+          <div className="mx-auto w-full max-w-[320px]">
+            <OtpInput
+              value={emailOtp}
+              length={6}
+              onChange={(value) =>
+                setEmailOtp(
+                  String(value || "")
+                    .replace(/\D/g, "")
+                    .slice(0, 6),
+                )
+              }
+              error=""
+            />
           </div>
 
           {emailError && (
@@ -661,17 +668,16 @@ export default function ProfileTab({ user }) {
             </p>
           )}
 
-        
+          <div className="flex justify-end">
             <DynamicButton
               variant="link"
-             
               onClick={handleSendEmailOtp}
               disabled={emailBusy}
             >
               Resend code
             </DynamicButton>
           </div>
-        
+        </div>
       </ConfirmModal>
     </form>
   );

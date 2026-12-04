@@ -177,6 +177,7 @@ const SearchBar = ({
   value,
   onChange,
   onSearch,
+  onClear,
   onKeyDown,
   enableCategoryDropdown = false,
   enableAutocomplete = false,
@@ -442,6 +443,7 @@ const SearchBar = ({
     setIsSuggestionOpen(false);
     setActiveSuggestionIndex(-1);
     dispatch(clearSuggestions());
+    onClear?.();
   };
 
   const handleKeyDown = (e) => {

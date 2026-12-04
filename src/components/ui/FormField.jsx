@@ -9,6 +9,7 @@ export default function FormField({
   id,
   label,
   registration,
+  inputRef,
   type = "text",
   as: Component = "input",
   className = "",
@@ -69,12 +70,15 @@ export default function FormField({
       className="grid gap-1.5 text-sm lg:text-base font-medium text-[var(--customer-ink)]"
       htmlFor={id}
     >
-      <span>
-        {label}
-        {isRequired && <span className="ml-0.5 text-red-500">*</span>}
-      </span>
+      {label ? (
+        <span>
+          {label}
+          {isRequired && <span className="ml-0.5 text-red-500">*</span>}
+        </span>
+      ) : null}
       <span className="relative">
         <Component
+          ref={inputRef}
           placeholder={placeholder}
           id={id}
           type={Component === "textarea" ? undefined : inputType}
