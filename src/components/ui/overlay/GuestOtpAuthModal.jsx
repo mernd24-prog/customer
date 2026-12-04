@@ -340,7 +340,7 @@ export default function GuestOtpAuthModal({
                 <PillButton
                   type="submit"
                   size="md"
-                  disabled={isSubmitting || mobile.length < 10}
+                  disabled={isSubmitting}
                   className="w-full "
                   isLoading={isSubmitting}
                 >

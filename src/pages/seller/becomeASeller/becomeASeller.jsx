@@ -299,7 +299,7 @@ export default function BecomeASeller() {
           />
 
           {mappedExperiences.length > 0 && (
-            <section className="relative overflow-hidden bg-[#faf6ee] py-7 sm:py-12 lg:py-16">
+            <section className="relative overflow-hidden bg-[#faf6ee] pt-7 pb-4 sm:pt-12 sm:pb-6 lg:pt-16 lg:pb-8">
               <div className="customer-container relative">
                 <div
                   className={`flex flex-col gap-3 sm:gap-5 md:flex-row md:items-end md:justify-between ${
@@ -428,7 +428,7 @@ export default function BecomeASeller() {
           )}
 
           {mappedBenefits.length > 0 && (
-            <section className="bg-[#FAF8F3] py-8 sm:py-14 lg:py-24">
+            <section className="bg-[#FAF8F3] pt-8 pb-8 sm:pt-10 sm:pb-14 lg:pt-8 lg:pb-24">
               <div className="mx-auto max-w-7xl px-3 sm:px-6">
                 <div className="mx-auto max-w-3xl text-center">
                   <span className="inline-flex items-center gap-2 rounded-lg bg-[#F5E9C6] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#B88400] sm:px-4 sm:py-2">

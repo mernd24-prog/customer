@@ -10,7 +10,7 @@ import { PillButton } from "../../../components/ui/button/buttonSpecialized";
 import DynamicButton from "../../../components/ui/button/button.jsx";
 
 export default function ForgotPasswordPage() {
-  const { register, handleSubmit, errors, isValid, loading, error, submit } =
+  const { register, handleSubmit, errors, loading, error, submit } =
     useForgotPassword();
 
   return (
@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
             size="md"
             type="submit"
             loading={loading}
-            disabled={!isValid || loading}
+            disabled={loading}
           >
             <Mail /> Send Reset Otp
           </PillButton>

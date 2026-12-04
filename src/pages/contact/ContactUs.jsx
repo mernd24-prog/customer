@@ -312,42 +312,51 @@ export default function ContactUs() {
                   )}
 
                   <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                    <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
-                      <FormField
-                        id="contact-name"
-                        label="Full Name"
-                        required
-                        type="text"
-                        autoComplete="name"
-                        placeholder="Enter your full name"
-                        registration={register("name")}
-                        error={errors.name}
-                        reserveErrorSpace={false}
-                      />
+                    <div className="grid items-start gap-x-4 gap-y-2 sm:grid-cols-2">
+                      <div className="min-w-0 self-start">
+                        <FormField
+                          id="contact-name"
+                          label="Full Name"
+                          required
+                          type="text"
+                          autoComplete="name"
+                          placeholder="Enter your full name"
+                          registration={register("name")}
+                          error={errors.name}
+                          reserveErrorSpace={false}
+                          maxLength={80}
+                        />
+                      </div>
 
-                      <FormField
-                        id="contact-email"
-                        label="Email Address"
-                        required
-                        type="email"
-                        autoComplete="email"
-                        placeholder="Enter your email address"
-                        registration={register("email")}
-                        error={errors.email}
-                        reserveErrorSpace={false}
-                      />
+                      <div className="min-w-0 self-start">
+                        <FormField
+                          id="contact-email"
+                          label="Email Address"
+                          required
+                          type="email"
+                          autoComplete="email"
+                          placeholder="Enter your email address"
+                          registration={register("email")}
+                          error={errors.email}
+                          reserveErrorSpace={false}
+                          maxLength={254}
+                        />
+                      </div>
 
-                      <FormField
-                        id="contact-phone"
-                        label="Phone Number"
-                        required
-                        type="tel"
-                        autoComplete="tel"
-                        placeholder="Enter your 10-digit phone number"
-                        registration={register("phone")}
-                        error={errors.phone}
-                        reserveErrorSpace={false}
-                      />
+                      <div className="min-w-0 self-start">
+                        <FormField
+                          id="contact-phone"
+                          label="Phone Number"
+                          required
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="Enter your 10-digit phone number"
+                          registration={register("phone")}
+                          error={errors.phone}
+                          reserveErrorSpace={false}
+                          maxLength={10}
+                        />
+                      </div>
 
                       <div>
                         <CustomDropdown
@@ -377,6 +386,7 @@ export default function ContactUs() {
                           registration={register("message")}
                           error={errors.message}
                           reserveErrorSpace={false}
+                          maxLength={1000}
                         />
                       </div>
                     </div>

@@ -48,6 +48,7 @@ export default function BuyerRegisterForm({ error, loading, onSubmit }) {
             error={errors.firstName}
             autoComplete="given-name"
             placeholder="Enter First Name"
+            maxLength={40}
             required
           />
         </div>
@@ -60,6 +61,7 @@ export default function BuyerRegisterForm({ error, loading, onSubmit }) {
             error={errors.lastName}
             autoComplete="family-name"
             placeholder="Enter Last Name"
+            maxLength={50}
             required
           />
         </div>
@@ -76,6 +78,7 @@ export default function BuyerRegisterForm({ error, loading, onSubmit }) {
             error={errors.email}
             autoComplete="email"
             placeholder="you@example.com"
+            maxLength={254}
             required
           />
         </div>
@@ -105,6 +108,7 @@ export default function BuyerRegisterForm({ error, loading, onSubmit }) {
             error={errors.password}
             autoComplete="new-password"
             placeholder="••••••••"
+            maxLength={16}
             required
           />
         </div>
@@ -118,6 +122,7 @@ export default function BuyerRegisterForm({ error, loading, onSubmit }) {
             error={errors.confirmPassword}
             autoComplete="new-password"
             placeholder="••••••••"
+            maxLength={16}
             required
           />
         </div>

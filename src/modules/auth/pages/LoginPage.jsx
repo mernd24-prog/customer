@@ -18,7 +18,6 @@ export default function LoginPage() {
     register,
     handleSubmit,
     errors,
-    isValid,
     loading,
     googleLoading,
     submit,
@@ -91,7 +90,7 @@ export default function LoginPage() {
             size="md"
             className="w-full"
             loading={loading}
-            disabled={!isValid || isDisabled}
+            disabled={isDisabled}
             leftIcon={
               <LogIn className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" />
             }

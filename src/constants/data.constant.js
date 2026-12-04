@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 export const SORT_OPTIONS = [
-  { value: "", label: "Sort By" },
+  { value: "", label: "All" },
   { value: "newest", label: "Latest" },
   { value: "price_asc", label: "Price: Low to High" },
   { value: "price_desc", label: "Price: High to Low" },

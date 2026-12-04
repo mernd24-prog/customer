@@ -98,7 +98,7 @@ export default function ProductResultsLayout({
     .join("|");
   const hasFilterContent =
     Boolean(sidebarTopContent) || visibleFilterSections.length > 0;
-  const shouldShowFilters = !shouldShowEmpty && (loading || hasFilterContent);
+  const shouldShowFilters = loading || hasFilterContent;
 
   return (
     <>
@@ -137,6 +137,9 @@ export default function ProductResultsLayout({
         )}{" "}
         <div className="min-w-0 w-full flex-1">
           {" "}
+          {shouldShowEmpty && toolbar && (
+            <div className="mb-4 lg:hidden">{toolbar}</div>
+          )}
           {children ||
             (loading || refreshing ? (
               <div className="flex min-h-[360px] w-full items-center justify-center">
