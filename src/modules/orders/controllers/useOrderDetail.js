@@ -208,6 +208,7 @@ export function useOrderDetail({ orderId, track }) {
     return !deadline || new Date(deadline).getTime() >= Date.now();
   });
   const hasReturnableItemsRemaining = returnableItems.some((item) => {
+    if (item.requestLock) return false;
     const returnDeadline =
       item.return_eligible_until ||
       item.returnEligibleUntil ||
@@ -352,6 +353,7 @@ export function useOrderDetail({ orderId, track }) {
 
   const selectedItemCanReturn = Boolean(
     selectedOrderItem &&
+    !selectedOrderItem.requestLock &&
     selectedItemReturnableQuantity > 0 &&
     selectedItemReturnWindowOpen &&
     (selectedOrderItem.returnable ??

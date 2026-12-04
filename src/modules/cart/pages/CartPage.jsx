@@ -210,6 +210,9 @@ export default function CartPage() {
               (hasStoredSession || !cartState.current))
           }
           error={cartState.error}
+          errorTitle="Unable to load your cart"
+          errorActionLabel="Retry"
+          onErrorAction={() => window.location.reload()}
           empty={false}
           skeletonLayout={CART_PAGE_SKELETON}
           skeletonContainerClass="bg-transparent"

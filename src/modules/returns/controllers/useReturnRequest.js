@@ -125,7 +125,7 @@ export default function useReturnRequest(orderId) {
     selectedItem,
     watchedQty,
   );
-  const selectedReturnableQuantity = selectedItem
+  const selectedReturnableQuantity = selectedItem && !selectedItem.requestLock
     ? getReturnableQuantityForItem(existingReturns, selectedItem)
     : 0;
   const selectedReturnedQuantity = selectedItem
@@ -142,6 +142,7 @@ export default function useReturnRequest(orderId) {
   );
 
   const handleItemSelect = (item) => {
+    if (item.requestLock) { notify.info(item.requestLock.message); return; }
     if (!returnsChecked) {
       notify.info(
         "Checking existing return requests for this item. Please wait a moment.",
@@ -202,6 +203,7 @@ export default function useReturnRequest(orderId) {
       notify.error("Select a resolution allowed by this product's return policy.");
       return;
     }
+    if (item?.requestLock) { notify.error(item.requestLock.message); return; }
     const unitPrice = item ? getItemUnitPrice(item) : 0;
     const returnableQuantity = item
       ? getReturnableQuantityForItem(existingReturns, item)
@@ -258,7 +260,8 @@ export default function useReturnRequest(orderId) {
       );
       navigate("/returns-refunds");
     } catch (e) {
-      // silent
+      dispatch(fetchOrderById({ orderId }));
+      dispatch(fetchReturnByOrder({ orderId }));
     }
   };
 

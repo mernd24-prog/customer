@@ -13,7 +13,7 @@ const getMessage = (message) => {
 };
 
 export default function ErrorState({
-  title = "Something Went Wrong",
+  title = "Unable to load this section",
   message,
   actionLabel = "Try Again",
   onAction,

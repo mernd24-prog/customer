@@ -1,4 +1,4 @@
-export function normalizeApiError(error, fallback = "Something Went Wrong. Please try again.") {
+export function normalizeApiError(error, fallback = "We could not complete your request. Please try again.") {
   const data = error?.response?.data;
   if (error?.code === "ECONNABORTED") {
     return "The server is taking too long to respond. Please try again.";

@@ -267,6 +267,7 @@ export const getCancelledQuantityForItem = (item = {}) =>
   );
 
 export const getReturnableQuantityForItem = (returns = [], item = {}) => {
+  if (item.requestLock) return 0;
   const projectedQuantity = item.returnable_quantity ?? item.returnableQuantity;
   const cancellationAdjustedQuantity = projectedQuantity !== undefined && projectedQuantity !== null
     ? asNumber(projectedQuantity)

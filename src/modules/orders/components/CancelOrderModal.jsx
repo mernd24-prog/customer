@@ -99,7 +99,7 @@ export default function CancelOrderModal({
                 )
                 .reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
 
-              const remaining = Math.max(
+              const remaining = item.requestLock ? 0 : Math.max(
                 Number(item.quantity || 0) -
                   Number(
                     item.cancelled_quantity || item.cancelledQuantity || 0,
@@ -122,6 +122,7 @@ export default function CancelOrderModal({
                   key={itemId}
                   className="flex min-w-0 items-center gap-2.5 rounded-lg bg-white p-1.5 sm:gap-3"
                 >
+                  {item.requestLock && <p className="text-xs text-amber-800">{item.requestLock.message}</p>}
                   {!selectedOrderItem && (
                     <DynamicInput
                       unwrapped

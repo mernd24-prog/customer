@@ -32,6 +32,9 @@ export default function ApiState({
   children,
   skeletonLayout = API_STATE_SKELETON,
   skeletonContainerClass = "rounded-[16px] border border-[var(--customer-border)] bg-[var(--customer-surface-soft)] p-4 shadow-sm sm:p-5",
+  errorTitle = "Unable to load this section",
+  errorActionLabel = "Try Again",
+  onErrorAction,
   emptyTitle = "Nothing here yet",
   emptyText = "Once data is available, it will appear here.",
   emptyActionLabel,
@@ -50,7 +53,7 @@ export default function ApiState({
     if (isNotFoundApiError(error)) {
       content = <NotFoundPage />;
     } else {
-      content = <ErrorState message={error} />;
+      content = <ErrorState title={errorTitle} message={error} actionLabel={errorActionLabel} onAction={onErrorAction} />;
     }
   } else if (empty) {
     content = (

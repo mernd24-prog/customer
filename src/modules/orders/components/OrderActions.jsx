@@ -31,15 +31,20 @@ export default function OrderActions({
   const { handleOpenRaiseTicketModal } = useSupportController();
   const hasRetryPayment = canRetryOrderPayment(order, status);
 
+  const requestLock = selectedOrderItem?.requestLock ||
+    (!selectedOrderItem && order?.items?.length && order.items.every((item) => item.requestLock)
+      ? order.items[0].requestLock : null);
+
   const hasCancelAction =
+    !requestLock &&
     typeof canCancelOrder === "function" &&
     canCancelOrder(order) &&
     Boolean(hasCancellableQuantity) &&
     !hasRetryPayment;
 
-  const hasReturnAction =
+  const hasReturnAction = !requestLock && (
     (Boolean(selectedOrderItem) && Boolean(selectedItemCanReturn)) ||
-    (!selectedOrderItem && Boolean(canRequestReturn));
+    (!selectedOrderItem && Boolean(canRequestReturn)));
   const returnDeadline = selectedOrderItem
     ? selectedItemReturnDeadline
     : returnEligibleUntil;
@@ -160,6 +165,7 @@ const buttonClass =
 
  return (
   <div className="border-t border-[#E9DFC8] bg-white">
+    {requestLock && <p role="status" className="px-3 py-2 text-xs text-amber-800">{requestLock.message}</p>}
     <div
       className="grid w-full min-w-0 grid-cols-1 gap-2 p-3 sm:grid-cols-[repeat(var(--action-count),minmax(0,1fr))] sm:gap-0 sm:bg-white sm:p-0 sm:divide-x sm:divide-[#EAE6DC]"
       style={{ "--action-count": allActions.length }}

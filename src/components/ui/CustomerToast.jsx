@@ -19,7 +19,7 @@ const TYPE_CONFIG = {
     Icon: Check,
   },
   error: {
-    title: "Something Went Wrong",
+    title: "Unable to complete this action",
     Icon: AlertCircle,
   },
   warning: {

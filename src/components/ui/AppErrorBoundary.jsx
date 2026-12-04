@@ -26,7 +26,7 @@ export default class AppErrorBoundary extends React.Component {
         <main className="w-full bg-white px-4 py-6">
           <div className="mx-auto w-full max-w-2xl">
             <ErrorState
-              title="Something Went Wrong"
+              title="Unable to display this page"
               message="We hit an unexpected issue while rendering this page. Please reload and try again."
               actionLabel="Reload"
               onAction={this.handleReload}

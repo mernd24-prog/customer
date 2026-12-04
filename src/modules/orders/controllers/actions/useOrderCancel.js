@@ -38,6 +38,7 @@ export function useOrderCancel({
 
   const hasCancellableQuantity = useMemo(() => {
     if (selectedOrderItem) {
+      if (selectedOrderItem.requestLock) return false;
       const itemId = String(getOrderItemId(selectedOrderItem));
       const quantity =
         Number(selectedOrderItem.quantity || 0) -
@@ -50,6 +51,7 @@ export function useOrderCancel({
       return quantity > 0;
     }
     return items.some((item) => {
+      if (item.requestLock) return false;
       const quantity =
         Number(item.quantity || 0) -
         Number(item.cancelled_quantity || 0) -
@@ -61,7 +63,7 @@ export function useOrderCancel({
   const handleCancelOrder = async () => {
     if (loading) return;
     const selectedItems = Object.entries(cancelItems)
-      .filter(([, quantity]) => Number(quantity) > 0)
+      .filter(([itemId, quantity]) => Number(quantity) > 0 && !items.find((item) => String(getOrderItemId(item)) === itemId)?.requestLock)
       .map(([orderItemId]) => ({ orderItemId }));
     if (cancelReason.trim().length < 10) {
       setCancelReasonError(true);
@@ -81,7 +83,7 @@ export function useOrderCancel({
       }),
       "Product cancellation request submitted for seller/admin approval",
     ).catch(() => null); // Keep the form open after the existing error toast.
-    if (!result) return;
+    if (!result) { dispatch(fetchOrderById({ orderId })); return; }
     setCancelModalOpen(false);
     setCancelReason("");
     setCancelReasonError(false);
@@ -97,6 +99,7 @@ export function useOrderCancel({
       `${Date.now()}-${Math.random().toString(36).slice(2)}`
     }`;
     if (selectedOrderItem) {
+      if (selectedOrderItem.requestLock) return;
       const itemId = String(getOrderItemId(selectedOrderItem));
       const quantity =
         Number(selectedOrderItem.quantity || 0) -
@@ -113,6 +116,7 @@ export function useOrderCancel({
     setCancelItems(
       Object.fromEntries(
         items
+          .filter((item) => !item.requestLock)
           .map((item) => [
             String(item.id || item._id),
             Number(item.quantity || 0) -
