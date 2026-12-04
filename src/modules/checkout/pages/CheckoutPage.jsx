@@ -191,6 +191,13 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
+                {addresses.length === 0 && !useNewAddress && (
+                  <StockErrorAlert
+                    title="No delivery address saved"
+                    reasonSummary="Add an address to calculate shipping and continue checkout."
+                  />
+                )}
+
                 {deliverabilityBlockers.length > 0 && (
                   <StockErrorAlert
                     title={
@@ -228,11 +235,13 @@ export default function CheckoutPage() {
                         <MapPin size={22} />
                       </div>
 
-                      <StockErrorAlert
-                        className="mx-auto mt-3 max-w-2xl text-left"
-                        title="No addresses saved yet"
-                        reasonSummary="Add a delivery address to calculate shipping and continue checkout."
-                      />
+                      <h3 className="text-base font-bold leading-6 text-[#1B1D60] sm:text-[1.05rem]">
+                        No addresses saved yet
+                      </h3>
+
+                      <p className="mt-2 text-sm leading-5 text-[#64708A]">
+                        Please add address to continue.
+                      </p>
 
                       <GoldButton
                         onClick={() =>

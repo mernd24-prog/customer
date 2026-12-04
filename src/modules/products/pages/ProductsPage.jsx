@@ -1,4 +1,5 @@
 import Seo from "../../../components/ui/Seo";
+import { SORT_OPTIONS } from "../../../constants/data.constant";
 import ProductListingLayout from "../components/ProductListingLayout";
 import {
   CollectionToolbar,
@@ -9,14 +10,6 @@ import {
   RatingFilter,
 } from "../components";
 import { useProductsPageController } from "../controllers";
-
-const SORT_OPTIONS = [
-  { value: "", label: "Sort By" },
-  { value: "newest", label: "Latest" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "rating", label: "Top Rated" },
-];
 
 export default function ProductsPage() {
   const {

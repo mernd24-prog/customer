@@ -126,6 +126,7 @@ export default function AddressFormFields({
           error={errors.fullName}
           reserveErrorSpace={false}
           autoComplete="name"
+          maxLength={80}
           required
         />
         <PhoneField
@@ -185,6 +186,7 @@ export default function AddressFormFields({
           error={errors.city}
           reserveErrorSpace={false}
           autoComplete="address-level2"
+          maxLength={80}
           required
         />
         <FormField
@@ -222,6 +224,7 @@ export default function AddressFormFields({
           error={errors.line1}
           reserveErrorSpace={false}
           autoComplete="address-line1"
+          maxLength={120}
           required
         />
         <FormField
@@ -231,6 +234,7 @@ export default function AddressFormFields({
           error={errors.line2}
           reserveErrorSpace={false}
           autoComplete="address-line2"
+          maxLength={120}
         />
       </div>
       {showDefault && (

@@ -1,16 +1,9 @@
 import Seo from "../../../components/ui/Seo";
 import PageHeader from "../../../components/ui/PageHeader";
+import { SORT_OPTIONS } from "../../../constants/data.constant";
 import { ProductListingLayout } from "../../../modules/products/components";
 import { useCartActions, useWishlistActions } from "../../../modules/products/controllers/actions";
 import useSearchPageController from "../controllers/useSearchPageController";
-
-const SORT_OPTIONS = [
-  { value: "", label: "Sort By" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "newest", label: "Newest First" },
-  { value: "rating", label: "Top Rated" },
-];
 
 export default function SearchPage() {
   const addToCart = useCartActions();
