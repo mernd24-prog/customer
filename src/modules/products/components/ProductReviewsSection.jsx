@@ -657,7 +657,7 @@ export default function ProductReviewsSection({ productId, product }) {
           {!bucket.loading && displayReviews.length === 0 && (
             <EmptyState
               illustration="reviews"
-              title="Be the First to Review"
+              title="No Review's Yet"
               description={
                 canWriteReview
                   ? "Your feedback can help other shoppers choose with confidence."

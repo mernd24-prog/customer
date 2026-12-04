@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AUTH_ROUTES } from "../routes/apiRoutes";
 import {
   resetPassword,
+  verifyOtp,
   clearError,
   resendOtp,
 } from "../slices/authSlice";
@@ -20,6 +21,8 @@ export default function useResetPassword() {
   const run = useToastThunk();
   const { error } = useSelector((s) => s.auth);
   const [loading, setLoading] = useState(false);
+  const [otpVerified, setOtpVerified] = useState(false);
+  const [verifiedIdentity, setVerifiedIdentity] = useState(null);
   const [resendLoading, setResendLoading] = useState(false);
 
   useEffect(() => {
@@ -31,6 +34,7 @@ export default function useResetPassword() {
     handleSubmit,
     watch,
     setValue,
+    trigger,
     formState: { errors, isValid },
   } = useForm({
     resolver: zodResolver(resetSchema),
@@ -43,10 +47,39 @@ export default function useResetPassword() {
     },
   });
 
+  const verifyResetOtp = async (event) => {
+    event.preventDefault();
+    if (loading || resendLoading || !(await trigger(["email", "otp"]))) return;
+    const identity = { email: watch("email"), otp: watch("otp") };
+    setLoading(true);
+    dispatch(clearError());
+    try {
+      await run(dispatch, verifyOtp({ ...identity, purpose: "forgot_password" }), "OTP verified");
+      setVerifiedIdentity(identity);
+      setOtpVerified(true);
+    } catch {
+      // Keep the OTP form editable after verification fails.
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const backToOtp = () => {
+    setOtpVerified(false);
+    setVerifiedIdentity(null);
+    setValue("newPassword", "");
+    setValue("confirmPassword", "");
+    dispatch(clearError());
+  };
+
   const submit = useCallback(async (values) => {
+    if (!verifiedIdentity || values.email !== verifiedIdentity.email || values.otp !== verifiedIdentity.otp) {
+      setOtpVerified(false);
+      return;
+    }
     setLoading(true);
     try {
-      const response = await run(
+      await run(
         dispatch,
         resetPassword({
           email: values.email,
@@ -66,22 +99,29 @@ export default function useResetPassword() {
     } finally {
       setLoading(false);
     }
-  }, [dispatch, run, navigate]);
+  }, [dispatch, run, navigate, verifiedIdentity]);
 
   const handleResendOtp = useCallback(() => {
     const email = watch("email");
-    if (!email) return;
+    if (!email || loading || resendLoading) return;
+    setOtpVerified(false);
+    setVerifiedIdentity(null);
+    dispatch(clearError());
+    setValue("otp", "");
     setResendLoading(true);
     run(dispatch, resendOtp({ email, purpose: "forgot_password" }), "OTP resent")
       .catch(() => {})
       .finally(() => setResendLoading(false));
-  }, [watch, dispatch, run]);
+  }, [watch, dispatch, run, loading, resendLoading, setValue]);
 
   return {
     register,
     handleSubmit,
     watch,
     setValue,
+    otpVerified,
+    verifyResetOtp,
+    backToOtp,
     errors,
     isValid,
     loading,
