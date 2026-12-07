@@ -72,7 +72,6 @@ function ProductDescription({ content }) {
         <DynamicButton
           onClick={() => setExpanded((prev) => !prev)}
           variant="link"
-
           className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold"
         >
           <span>{expanded ? "Read Less" : "Read More"}</span>
@@ -256,8 +255,6 @@ export default function ProductInfoSection({
             {/* ── Tab 1: Specifications (Highlighted Cards Grid) ── */}
             {activeTab === "specs" && (
               <div className="pt-2">
-               
-
                 <div className="grid grid-cols-1">
                   {visibleSpecs.map(([key, value]) => (
                     <div
@@ -303,15 +300,12 @@ export default function ProductInfoSection({
                     </span>
                     <span className="capitalize text-sm font-semibold text-navy break-words sm:text-base">
                       {hasWarranty
-                        ?warrantyPeriod || "Standard Warranty"
+                        ? warrantyPeriod || "Standard Warranty"
                         : "No Warranty"}
                     </span>
                     {hasWarranty && effectiveWarranty.type && (
                       <span className="capitalize text-xs text-muted">
-                        Type:{" "}
-                        
-                          {effectiveWarranty.type.replace(/_/g, " ")}
-                        
+                        Type: {effectiveWarranty.type.replace(/_/g, " ")}
                       </span>
                     )}
                   </div>
@@ -331,9 +325,11 @@ export default function ProductInfoSection({
                         : "Direct easy return"}
                     </span>
                     <span className="text-xs text-muted">
-                      {getAllowedReturnResolutions(returnPolicy).map(value =>
-                        value === "refund" ? "Refund" : "Replacement"
-                      ).join(" or ") || "Non-returnable"}
+                      {getAllowedReturnResolutions(returnPolicy)
+                        .map((value) =>
+                          value === "refund" ? "Refund" : "Replacement",
+                        )
+                        .join(" or ") || "Non-returnable"}
                     </span>
                   </div>
                 </div>
@@ -376,29 +372,9 @@ export default function ProductInfoSection({
                       </span>
                     </div>
 
-                    {/* <div className="px-4 py-4 sm:px-5 sm:py-5"> */}
-                      {/* <span className="block text-xs font-medium text-muted">
-                        Seller Rating
-                      </span>
-                      <span className="mt-1.5 block text-sm font-bold text-ink sm:text-base">
-                        {Number.isFinite(
-                          Number(
-                            product.seller?.rating ??
-                              product.seller?.averageRating,
-                          ),
-                        ) &&
-                        Number(
-                          product.seller?.rating ??
-                            product.seller?.averageRating,
-                        ) > 0
-                          ? `${Number(product.seller?.rating ?? product.seller?.averageRating).toFixed(1)} ★`
-                          : "No Rating"}
-                      </span> */}
-                    {/* </div> */}
-
                     <div className="px-4 py-4 sm:px-5 sm:py-5">
                       <span className="block text-xs font-medium text-muted">
-                        Joined SamGlobal
+                        Joined Sam Global
                       </span>
                       <span className="mt-1.5 block text-sm font-bold text-ink sm:text-base">
                         {product.seller?.joinAt &&
@@ -431,7 +407,7 @@ export default function ProductInfoSection({
                       •
                     </span>
                     <span className="text-muted">
-                      100% Genuine Products &amp; Quality Assured on SamGlobal
+                      100% Genuine Products &amp; Quality Assured on Sam Global
                     </span>
                   </div>
                 </section>

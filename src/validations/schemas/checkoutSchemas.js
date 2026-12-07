@@ -8,7 +8,7 @@ import {
   optionalMoneyField,
   optionalString,
   phoneField,
-  postalCodeField,
+  requiredPostalCodeField,
 } from "../common/commonValidations";
 import { validatePostalCodeForCountry } from "../common/validationHelpers";
 
@@ -21,7 +21,7 @@ export const addressBaseSchema = z.object({
   line2: optionalAddressLineField(120),
   city: locationField("City"),
   state: locationField("State"),
-  postalCode: postalCodeField,
+  postalCode: requiredPostalCodeField,
   country: locationField("Country"),
   isDefault: z.coerce.boolean().optional(),
   couponCode: couponCodeField,
@@ -29,6 +29,9 @@ export const addressBaseSchema = z.object({
 });
 
 const validateCountryPostalCode = (values, ctx) => {
+  // Empty value is already reported as "Postal Code is required".
+  if (!String(values.postalCode || "").trim()) return;
+
   const result = validatePostalCodeForCountry(
     values.postalCode,
     values.country,

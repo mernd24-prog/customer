@@ -518,6 +518,32 @@ export default function useCheckout() {
     }
   }, [addresses, selectedAddressId, setValue]);
 
+  // Blank values for the "new shipping address" modal fields.
+  const resetNewAddressForm = useCallback(() => {
+    const blankAddress = {
+      label: "home",
+      fullName: "",
+      dialCode: "+91",
+      phone: "",
+      line1: "",
+      line2: "",
+      city: "",
+      state: "",
+      postalCode: "",
+      country: "India",
+      isDefault: false,
+    };
+    Object.entries(blankAddress).forEach(([field, value]) => {
+      setValue(field, value, { shouldValidate: false, shouldDirty: false, shouldTouch: false });
+    });
+    clearErrors(Object.keys(blankAddress));
+  }, [setValue, clearErrors]);
+
+  const handleCloseNewAddress = useCallback(() => {
+    setValue("useNewAddress", false);
+    resetNewAddressForm();
+  }, [setValue, resetNewAddressForm]);
+
   const handleAddNewAddress = () => {
     if (useNewAddress && newAddressFormRef.current) {
       newAddressFormRef.current.scrollIntoView({
@@ -528,6 +554,7 @@ export default function useCheckout() {
     }
 
     shouldScrollToNewAddressRef.current = true;
+    resetNewAddressForm();
     setValue("useNewAddress", true, { shouldValidate: true });
   };
 
@@ -1471,6 +1498,7 @@ export default function useCheckout() {
     countryId,
     checkoutDialCodes,
     handleAddNewAddress,
+    handleCloseNewAddress,
     quoteShippingAddress,
     orderItems,
     checkoutFingerprint,

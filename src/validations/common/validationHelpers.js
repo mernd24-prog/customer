@@ -91,31 +91,42 @@ export const isValidSearchQuery = (value = "", options = {}) => {
   return query.length >= min && query.length <= max;
 };
 
+// Runs checks in order and reports only the FIRST failure, so a field never
+// shows several messages at once (Zod would otherwise run every check and the
+// visible message could change between submits/re-validation).
+const firstFailure = (checks) => (value, ctx) => {
+  for (const [isValid, message] of checks) {
+    if (!isValid(value)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+      return;
+    }
+  }
+};
+
 export const requiredString = (field, options = {}) => {
   const {
     min = 1,
     max = 120,
     pattern,
     patternMessage = ERROR_MESSAGES.safeText,
+    refinements = [],
   } = options;
 
-  let stringSchema = trimString.min(1, ERROR_MESSAGES.required(field));
-
-  if (min > 1) {
-    stringSchema = stringSchema.min(min, ERROR_MESSAGES.min(field, min));
-  }
-
-  stringSchema = stringSchema.max(max, ERROR_MESSAGES.max(field, max));
-
-  if (pattern) {
-    stringSchema = stringSchema.regex(pattern, patternMessage);
-  }
-
-  stringSchema = stringSchema.refine(hasNoMarkup, patternMessage);
-
   return z.preprocess(
-    (value) => (typeof value === "string" ? sanitizeTextInput(value) : value),
-    stringSchema,
+    (value) => {
+      if (value === undefined || value === null) return "";
+      return typeof value === "string" ? sanitizeTextInput(value) : value;
+    },
+    z.string().superRefine(
+      firstFailure([
+        [(v) => v.length > 0, ERROR_MESSAGES.required(field)],
+        [(v) => v.length >= min, ERROR_MESSAGES.min(field, min)],
+        [(v) => v.length <= max, ERROR_MESSAGES.max(field, max)],
+        [hasNoMarkup, patternMessage],
+        [(v) => !pattern || pattern.test(v), patternMessage],
+        ...refinements,
+      ]),
+    ),
   );
 };
 
@@ -183,8 +194,9 @@ export const addressLineField = (field, options = {}) =>
     ...options,
     pattern: REGEX.addressLine,
     patternMessage: `Enter a valid ${field.toLowerCase()}`,
-  }).refine((value) => /\p{L}/u.test(value), {
-    message: `${field} must include at least one letter`,
+    refinements: [
+      [(value) => /\p{L}/u.test(value), `${field} must include at least one letter`],
+    ],
   });
 
 export const optionalAddressLineField = (max = 120) =>
@@ -302,10 +314,14 @@ export const normalizePhoneNumber = (value = "") =>
   String(value).replace(/\D/g, "").slice(0, 10);
 
 export const phoneField = z.preprocess(
-  (value) => (typeof value === "string" ? normalizePhoneNumber(value) : value),
-  trimString
-    .min(1, ERROR_MESSAGES.required("Phone number"))
-    .regex(REGEX.phone, ERROR_MESSAGES.phone),
+  (value) =>
+    typeof value === "string" ? normalizePhoneNumber(value) : (value ?? ""),
+  z.string().superRefine(
+    firstFailure([
+      [(v) => v.length > 0, ERROR_MESSAGES.required("Phone number")],
+      [(v) => REGEX.phone.test(v), ERROR_MESSAGES.phone],
+    ]),
+  ),
 );
 
 export const passwordField = z
@@ -339,9 +355,22 @@ export const strongPasswordField = passwordField
 
 export const otpField = trimString.regex(REGEX.otp, ERROR_MESSAGES.otp);
 
-export const postalCodeField = trimString
-  .min(1, ERROR_MESSAGES.required("Postal Code"))
-  .regex(REGEX.postalCode, ERROR_MESSAGES.postalCode);
+export const postalCodeField = z.preprocess(
+  (value) => (typeof value === "string" ? value.trim() : (value ?? "")),
+  z.string().superRefine(
+    firstFailure([
+      [(v) => v.length > 0, ERROR_MESSAGES.required("Postal Code")],
+      [(v) => REGEX.postalCode.test(v), ERROR_MESSAGES.postalCode],
+    ]),
+  ),
+);
+
+// Required-only postal code; the format is checked per country at schema level
+// (see validatePostalCodeForCountry) so only one message is ever shown.
+export const requiredPostalCodeField = z.preprocess(
+  (value) => (typeof value === "string" ? value.trim() : (value ?? "")),
+  z.string().min(1, ERROR_MESSAGES.required("Postal Code")),
+);
 
 export const commonFieldValidators = Object.freeze({
   email: emailField,
