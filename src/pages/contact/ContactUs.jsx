@@ -4,17 +4,13 @@ import {
   CheckCircle,
   ChevronRight,
   CircleHelp,
-  Handshake,
   Headset,
   Info,
   Mail,
   MapPin,
   MessageCircle,
-  Package,
   Phone,
-  RefreshCw,
   Send,
-  Store,
   Truck,
   Wallet,
 } from "lucide-react";
@@ -37,6 +33,8 @@ import {
 } from "./contactUtils";
 import { DynamicButton } from "../../components/ui/button";
 import { PillButton } from "../../components/ui/button/buttonSpecialized";
+import { apiRequest } from "../../api/client";
+import { endpoints } from "../../api/endpoints";
 
 const INITIAL_FORM = {
   name: "",
@@ -48,11 +46,6 @@ const INITIAL_FORM = {
 
 const inquiryTypes = [
   { label: "General Inquiry", icon: MessageCircle, subject: "General Inquiry" },
-  { label: "Order & Delivery", icon: Package, subject: "Order & Delivery" },
-  { label: "Returns & Refunds", icon: RefreshCw, subject: "Returns & Refunds" },
-  { label: "Business Partnership", icon: Handshake, subject: "Business Partnership" },
-  { label: "Seller Support", icon: Store, subject: "Seller Support" },
-
 ];
 
 export default function ContactUs() {
@@ -130,13 +123,7 @@ export default function ContactUs() {
       .map((item) => [String(item.subject).trim(), item.label || item.subject]),
   );
 
-  const dropdownOptions = Array.from(
-    new Map(
-      [...inquiryTypes.map((item) => item.subject), ...subjectOptions]
-        .filter(Boolean)
-        .map((subject) => [String(subject).trim().toLowerCase(), subject]),
-    ).values(),
-  );
+  const dropdownOptions = ["General Inquiry"];
 
   const selectedInquiry =
     subjectDisplayMap.get(currentSubject) || "General Inquiry";
@@ -148,13 +135,21 @@ export default function ContactUs() {
     });
   };
 
-  const onSubmit = (values) => {
+  const onSubmit = async (values) => {
     setLoadingForm(true);
-    setTimeout(() => {
+    try {
+      await apiRequest({
+        method: "post",
+        url: endpoints.support.publicQueries,
+        data: { ...values, inquiryType: selectedInquiry, metadata: { source: "public_contact_form" } },
+      });
       setLoadingForm(false);
       setSubmitted(true);
       reset(INITIAL_FORM);
-    }, 1500);
+    } catch (error) {
+      setLoadingForm(false);
+      throw error;
+    }
   };
 
   return (

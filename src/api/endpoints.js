@@ -186,6 +186,7 @@ export const endpoints = {
   },
   support: {
     queries: `${API_PREFIX}/support/queries`,
+    publicQueries: `${API_PREFIX}/support/public-queries`,
     query: (queryId) => `${API_PREFIX}/support/queries/${queryId}`,
     aiChat: `${API_PREFIX}/support/ai-chat`,
     reply: (queryId) => `${API_PREFIX}/support/queries/${queryId}/replies`,
