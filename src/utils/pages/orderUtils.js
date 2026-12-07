@@ -268,7 +268,7 @@ export const getTaxPayableAmount = (order, taxBreakup = {}) =>
     0,
   );
 export const getCustomerPlatformFeeAmount = (order) => {
-  const customerSpecificFee = asNumber(
+  const customerSpecificFee = (
     order?.summary?.customerPlatformFeeAmount ??
     order?.summary?.customer_platform_fee_amount ??
     order?.amounts?.customerPlatformFeeAmount ??
@@ -276,10 +276,12 @@ export const getCustomerPlatformFeeAmount = (order) => {
     order?.customerPlatformFeeAmount ??
     order?.customer_platform_fee_amount ??
     order?.metadata?.pricingSummary?.customerPlatformFeeAmount ??
-    order?.metadata?.pricing_summary?.customer_platform_fee_amount,
+    order?.metadata?.pricing_summary?.customer_platform_fee_amount
   );
   const platformFee = asNumber(getAmount(order, "platformFee"));
-  return customerSpecificFee > 0 ? customerSpecificFee : platformFee;
+  return customerSpecificFee !== undefined && customerSpecificFee !== null
+    ? asNumber(customerSpecificFee)
+    : platformFee;
 };
 export const getCustomerPlatformFeeTaxAmount = (order) =>
   asNumber(
