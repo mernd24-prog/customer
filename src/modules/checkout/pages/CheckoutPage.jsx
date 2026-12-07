@@ -53,6 +53,7 @@ export default function CheckoutPage() {
     selectedAddressId,
     handleInvalidCheckout,
     handleAddNewAddress,
+    handleCloseNewAddress,
     checkoutActionLoading,
     savingAddress,
     handleSaveShippingAddressOnly,
@@ -81,10 +82,6 @@ export default function CheckoutPage() {
   const handleSuccessGuestOtp = useCallback(() => {
     setShowGuestOtpModal(false);
   }, [setShowGuestOtpModal]);
-
-  const handleCloseNewAddress = useCallback(() => {
-    setValue("useNewAddress", false);
-  }, [setValue]);
 
   const handleExcludeUnavailableItems = useCallback(() => {
     if (isBuyNowCheckout) return;
@@ -262,11 +259,7 @@ export default function CheckoutPage() {
                       </p>
 
                       <GoldButton
-                        onClick={() =>
-                          setValue("useNewAddress", true, {
-                            shouldValidate: true,
-                          })
-                        }
+                        onClick={handleAddNewAddress}
                         leftIcon={<Plus size={24} />}
                         className="mt-5 w-full max-w-[200px]"
                       >
