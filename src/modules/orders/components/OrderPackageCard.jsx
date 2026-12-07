@@ -21,6 +21,7 @@ export function OrderPackageCard({
   group,
   groupIndex,
   totalGroups,
+  totalOrderItems,
   itemFulfillment,
   isSingleItemView,
   reviewByItem,
@@ -209,10 +210,15 @@ export function OrderPackageCard({
 
     const packageDocuments = (itemProps.downloadableDocuments || []).filter(
       (document) => {
-        const isTaxOrReceipt =
-          document.type === "tax_invoice" || document.type === "order_receipt";
+        if (document.type === "tax_invoice" && !isDelivered) {
+          return false;
+        }
 
-        if (isTaxOrReceipt && !isDelivered) {
+        if (
+          totalOrderItems > 1 &&
+          (document.type === "platform_fee" ||
+            document.type === "order_receipt")
+        ) {
           return false;
         }
 
@@ -304,6 +310,7 @@ export function OrderPackageCard({
     returns,
     cancellations,
     totalGroups,
+    totalOrderItems,
     reviewByItem,
     orderId,
     isSingleItemView,

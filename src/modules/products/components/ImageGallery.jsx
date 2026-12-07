@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Heart, Play, Share2, ZoomIn, X } from "lucide-react";
+import { Play, Share2, ZoomIn, X } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 
 import { applyImageFallback } from "../../../utils/ecommerce";
-import IconActionButton from "./IconActionButton";
+import IconButton from "../../../components/ui/buttons/IconButton";
+import WishlistButton from "../../wishlist/components/WishlistButton";
 import ShareProductPopover from "./socialMediaShare";
 
 
@@ -398,34 +399,32 @@ export default function ImageGallery({
       />
 
       <div className="absolute right-3  top-3 z-20 flex flex-col gap-2 sm:right-4 sm:top-4">
-        <IconActionButton
+        <IconButton
+          appearance="gallery"
           title="Zoom Image"
           onClick={() => openModal(activeIndex)}
           className="hidden text-[#1B1D60] md:flex"
         >
           <ZoomIn size={18} />
-        </IconActionButton>
+        </IconButton>
 
-        <IconActionButton
-          title="Add to Wishlist"
+        <WishlistButton
+          label={productTitle || fallbackLabel || "product"}
+          active={isWishlisted}
+          iconSize={18}
+          buttonAppearance="gallery"
           onClick={onWishlist}
-          className={isWishlisted ? "border-rose-200 bg-rose-50/90 text-rose-500" : "text-[#1B1D60] hover:text-[#1B1D60]"}
-        >
-          <Heart
-            size={18}
-            fill={isWishlisted ? "#e11d48" : "none"}
-            stroke={isWishlisted ? "#e11d48" : "currentColor"}
-          />
-        </IconActionButton>
+        />
 
         <div ref={shareRef} className="relative">
-          <IconActionButton
+          <IconButton
+            appearance="gallery"
             title="Share Product"
             onClick={onShareToggle}
             className="text-[#1B1D60]"
           >
             <Share2 size={18} />
-          </IconActionButton>
+          </IconButton>
 
           {shareOpen && <ShareProductPopover productTitle={productTitle} />}
         </div>

@@ -79,6 +79,20 @@ export function useOrderDocuments({
     ).toLowerCase();
 
   const invoiceDownloadAvailable = hasDeliveredSellerPackage(order);
+  const orderStatus = String(
+    order?.status || order?.order_status || "",
+  ).toLowerCase();
+  const paymentStatus = String(
+    order?.payment_status || order?.paymentStatus || "",
+  ).toLowerCase();
+  const receiptAvailable =
+    Boolean(orderId) &&
+    !["pending_payment", "payment_failed", "initiated"].includes(
+      orderStatus,
+    ) &&
+    !["pending", "pending_payment", "payment_failed", "initiated", "failed", "created"].includes(
+      paymentStatus,
+    );
   const customerInvoices = Array.isArray(invoices?.sellerInvoices)
     ? invoices.sellerInvoices
     : [];
@@ -266,7 +280,7 @@ export function useOrderDocuments({
         type: "tax_invoice",
       };
     }),
-    invoiceDownloadAvailable && (orderReceipt || orderId)
+    receiptAvailable && (orderReceipt || orderId)
       ? {
           id: getDocumentId(orderReceipt) || `receipt-${orderId}`,
           title: "Order receipt",

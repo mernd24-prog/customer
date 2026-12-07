@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Banknote, Clock3, Heart, ShoppingCart, Star } from "lucide-react";
+import { Banknote, Clock3, ShoppingCart, Star } from "lucide-react";
 
 import AddToCartButton from "./AddToCartButton";
 import Label from "../../../components/ui/label/Label";
@@ -520,39 +520,18 @@ export default function ProductCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#EAE2D3] bg-white transition-all duration-300 hover:border-[#CE9F2D] hover:shadow-[0_4px_16px_rgba(27,29,96,0.08)]",
-        isFeatured &&
-          "border-[#CE9F2D]/60 shadow-[0_2px_8px_rgba(206,159,45,0.08)]",
+        "group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#CE9F2D]/60 bg-white transition-all duration-300 hover:border-[#CE9F2D] hover:shadow-[0_4px_16px_rgba(27,29,96,0.08)]",
+        isFeatured && "shadow-[0_2px_8px_rgba(206,159,45,0.08)]",
         className,
       )}
     >
       {showActions && (
-        <DynamicButton
-          title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          variant="iconNeutral"
-          aria-label={
-            isWishlisted
-              ? `Remove ${title} from wishlist`
-              : `Add ${title} to wishlist`
-          }
-          size="iconSm"
-          shape="circle"
+        <WishlistButton
+          active={isWishlisted}
+          label={title}
           onClick={handleWishlist}
-          className={cn(
-            (className = "absolute right-2 top-2 z-10 "),
-            isWishlisted
-              ? "text-rose-500 bg-rose-50/90 border-rose-200"
-              : "text-[#1B1D60] hover:text-rose-500",
-          )}
-        >
-          <Heart
-            size={15}
-            strokeWidth={1.8}
-            fill={isWishlisted ? "#e11d48" : "none"}
-            stroke={isWishlisted ? "#e11d48" : "currentColor"}
-            className="transition-colors duration-200"
-          />
-        </DynamicButton>
+          className="absolute right-2 top-2 z-10"
+        />
       )}
       <div className="absolute left-2 top-2 z-20 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-1">
         {isFeatured && (
@@ -672,7 +651,7 @@ export default function ProductCard({
                 <span>Ends</span>
               </div>
 
-              <span className="flex min-w-0 items-center gap-0.5 whitespace-nowrap text-xs font-bold text-[#1B1D60]">
+              <span className="flex min-w-0 items-center gap-[4px] whitespace-nowrap text-xs font-bold text-[#1B1D60]">
                 <Clock3 size={10} className="shrink-0" />
                 <span className="truncate">{dealEndDate}</span>
               </span>

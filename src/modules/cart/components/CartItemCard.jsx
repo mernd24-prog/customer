@@ -8,12 +8,13 @@ import {
 } from "../../../utils/ecommerce";
 import { calculateDiscountPercent } from "../../../utils/ecommerce/money";
 import { Link } from "react-router-dom";
-import { CircleAlert, Heart, Trash2, Zap } from "lucide-react";
+import { CircleAlert, Trash2, Zap } from "lucide-react";
 import { FaShoppingCart } from "react-icons/fa";
 import ProductPriceBlock from "../../products/components/ProductPriceBlock";
 import StarRating from "../../../components/ui/display/StarRating";
 import DynamicButton from "../../../components/ui/button/button";
 import DynamicInput from "../../../components/ui/input/input";
+import WishlistButton from "../../wishlist/components/WishlistButton";
 
 export default function CartItemCard({
   item,
@@ -195,7 +196,7 @@ export default function CartItemCard({
           >
             {Number.isFinite(ratingValue) && ratingValue > 0 && (
               <div className="flex min-w-0 shrink-0 items-center">
-                <StarRating rating={ratingValue} count={reviewCount} />
+                <StarRating rating={ratingValue} />
               </div>
             )}
 
@@ -251,22 +252,14 @@ export default function CartItemCard({
       {/* Product actions */}
       <div className="grid grid-cols-3 divide-x divide-[#EAE6DC] border-t border-[#E9DFC8] bg-[#F8F5EE]">
         {/* Save for later */}
-        <DynamicButton
-          as="button"
+        <WishlistButton
+          appearance="action"
+          active={showFilledHeart}
+          actionLabel={saveActionLabel}
+          label={item?.title || "product"}
           onClick={handleSaveForLater}
           disabled={isWishlistAction && isWishlisted && !isOutOfStock || isSaving}
-          aria-label={showFilledHeart ? saveActionLabel : saveForLaterLabel}
-          className={`flex min-w-0 min-h-[52px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-sm font-semibold text-[#51545A] transition-colors hover:bg-[#F5F0E7] hover:text-[#1B1D60] sm:min-h-[40px] sm:flex-row sm:gap-2 sm:px-4 sm:py-1.5 sm:text-base ${
-            showFilledHeart ? "text-[#1B1D60]" : ""
-          }`}
-        >
-          <Heart
-            size={15}
-            className="shrink-0"
-            fill={showFilledHeart ? "currentColor" : "none"}
-          />
-          <span className="truncate">{saveActionLabel}</span>
-        </DynamicButton>
+        />
 
         {/* Remove */}
         <DynamicButton

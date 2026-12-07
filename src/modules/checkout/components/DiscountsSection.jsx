@@ -28,8 +28,11 @@ export default function DiscountsSection({
   };
 
   return (
-    <DetailSectionCard title="Discounts">
-      <div className="flex flex-col gap-4 px-3 py-4 sm:px-5 sm:py-5 lg:flex-row lg:gap-6 lg:px-6 lg:py-6">
+    <DetailSectionCard
+      title="Discounts"
+      headerClassName="!min-h-[36px] !px-3 !py-1.5 sm:!min-h-[50px] sm:!px-5 sm:!py-3"
+    >
+      <div className="flex flex-col gap-3 px-2 py-2.5 sm:gap-4 sm:px-5 sm:py-5 lg:flex-row lg:gap-6 lg:px-6 lg:py-6">
         <div className="flex-1">
           <FormField
             id="couponCode"
@@ -39,14 +42,15 @@ export default function DiscountsSection({
             error={errors.couponCode}
             maxLength={30}
             loading={isCouponLoading}
+            reserveErrorSpace={false}
           />
         </div>
 
         <div className="flex-1">
-          <div className="grid gap-1.5 text-sm lg:text-base font-medium text-[var(--customer-ink)]">
+          <div className="grid gap-1 text-sm lg:gap-1.5 lg:text-base font-medium text-[var(--customer-ink)]">
             <span>Pay from Wallet</span>
             <label
-              className={`min-h-[42px] w-full rounded-md border border-[var(--customer-border-strong)] bg-white relative flex items-center justify-between transition-all cursor-pointer px-3 ${
+              className={`min-h-[38px] w-full rounded-md border border-[var(--customer-border-strong)] bg-white relative flex items-center justify-between transition-all cursor-pointer px-2.5 sm:min-h-[42px] sm:px-3 ${
                 isWalletApplied
                   ? "!border-[#CE9F2D] !bg-[#CE9F2D]/5"
                   : "hover:border-[#CE9F2D]/50 hover:bg-gray-50"
@@ -72,7 +76,7 @@ export default function DiscountsSection({
                 disabled={!walletBalance}
               />
             </label>
-            <span className="min-h-4 text-xs font-normal text-red-600">
+            <span className="min-h-3 text-xs font-normal text-red-600 sm:min-h-4">
               {errors.walletAmount?.message}
             </span>
           </div>

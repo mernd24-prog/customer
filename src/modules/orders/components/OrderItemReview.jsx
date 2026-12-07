@@ -204,6 +204,7 @@ function ReviewModal({
     title: "",
     reviewText: "",
   });
+  const [validationErrors, setValidationErrors] = useState({});
 
   const [reviewImages, setReviewImages] = useState([]);
   const [submitting, setSubmitting] = useState(false);
@@ -218,20 +219,13 @@ function ReviewModal({
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!form.rating) {
-      notify.warning("Please select a rating.");
-      return;
-    }
-
-    if (!form.title.trim()) {
-      notify.warning("Please enter a review title.");
-      return;
-    }
-
-    if (!form.reviewText.trim()) {
-      notify.warning("Please write your review.");
-      return;
-    }
+    const nextValidationErrors = {
+      rating: form.rating ? "" : "Please select a rating.",
+      title: form.title.trim() ? "" : "Please enter a review title.",
+      reviewText: form.reviewText.trim() ? "" : "Please write your review.",
+    };
+    setValidationErrors(nextValidationErrors);
+    if (Object.values(nextValidationErrors).some(Boolean)) return;
 
     setSubmitting(true);
 
@@ -291,13 +285,7 @@ function ReviewModal({
       cancelLabel="Cancel"
       onConfirm={() => formRef.current?.requestSubmit()}
       onCancel={onClose}
-      confirmDisabled={
-        submitting ||
-        isUploadingImages ||
-        !form.rating ||
-        !form.title.trim() ||
-        !form.reviewText.trim()
-      }
+      confirmDisabled={submitting || isUploadingImages}
       variant="navy"
       maxWidth="max-w-lg"
       confirmClassName="!bg-[#CE9F2D] hover:!bg-[#B88D26]"
@@ -308,10 +296,16 @@ function ReviewModal({
 
           <StarInput
             value={form.rating}
-            onChange={(rating) =>
-              setForm((current) => ({ ...current, rating }))
-            }
+            onChange={(rating) => {
+              setForm((current) => ({ ...current, rating }));
+              setValidationErrors((current) => ({ ...current, rating: "" }));
+            }}
           />
+          {validationErrors.rating && (
+            <span className="text-xs font-normal text-red-600" role="alert">
+              {validationErrors.rating}
+            </span>
+          )}
         </div>
 
         <div className="space-y-0">
@@ -319,17 +313,20 @@ function ReviewModal({
             id="product-review-title"
             label="Title"
             value={form.title}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, title: event.target.value }))
+            error={
+              validationErrors.title
+                ? { message: validationErrors.title }
+                : undefined
             }
+            onChange={(event) => {
+              setForm((current) => ({ ...current, title: event.target.value }));
+              setValidationErrors((current) => ({ ...current, title: "" }));
+            }}
             maxLength={MAX_REVIEW_TITLE_LENGTH}
             reserveErrorSpace={false}
             className="!rounded-lg !border-[#CE9F2D66] !px-3 !py-2 text-[13px] font-medium focus:!border-[#CE9F2D]"
             placeholder="Summarise your experience"
           />
-          <div className="-mt-0.5 text-right text-[11px] leading-4 text-slate-500">
-            {form.title.length}/{MAX_REVIEW_TITLE_LENGTH}
-          </div>
         </div>
 
         <div className="space-y-0">
@@ -338,22 +335,24 @@ function ReviewModal({
             id="product-review-message"
             label="Review"
             value={form.reviewText}
-            onChange={(event) =>
+            error={
+              validationErrors.reviewText
+                ? { message: validationErrors.reviewText }
+                : undefined
+            }
+            onChange={(event) => {
               setForm((current) => ({
                 ...current,
                 reviewText: event.target.value,
-              }))
-            }
+              }));
+              setValidationErrors((current) => ({ ...current, reviewText: "" }));
+            }}
             maxLength={MAX_REVIEW_MESSAGE_LENGTH}
             reserveErrorSpace={false}
             rows={3}
             className="!min-h-[84px] !resize-none !rounded-lg !border-[#CE9F2D66] !px-3 !py-2 text-[13px] font-medium focus:!border-[#CE9F2D]"
             placeholder="Share product quality, delivery condition, and fit."
           />
-          <div className="-mt-0.5 text-right text-[11px] leading-4 text-slate-500">
-            {form.reviewText.length.toLocaleString()}/
-            {MAX_REVIEW_MESSAGE_LENGTH.toLocaleString()}
-          </div>
         </div>
 
         <ReviewImageUploader

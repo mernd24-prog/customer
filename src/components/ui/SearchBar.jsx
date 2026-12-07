@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Search, ChevronDown, X } from "lucide-react";
+import { Search, ChevronDown, X, Folder } from "lucide-react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import DynamicButton from "./button/button";
 import DynamicInput from "./input/input";
+import IconButton from "./buttons/IconButton";
 import { useDispatch, useSelector } from "react-redux";
 import { sanitizeSearchQuery } from "../../validations";
 import { normalizeCatalogSearchTerm } from "../../utils/filterUtils";
@@ -542,41 +543,55 @@ const SearchBar = ({
                 </DynamicButton>
 
                 <div
-                  className={`absolute  left-0 top-[calc(100%+10px)] z-50 max-h-[280px] w-[220px] max-w-[calc(100vw-32px)] overflow-hidden rounded-lg border border-[#1B1D601A] bg-white  transition-all duration-300 ease-in-out sm:left-2 sm:max-h-[320px] sm:min-w-[260px] sm:w-auto sm:max-w-none ${
+                  className={`absolute left-0 top-[calc(100%+10px)] z-50 max-h-[280px] w-[220px] max-w-[calc(100vw-32px)] overflow-hidden rounded-lg border border-[var(--customer-border)] bg-white shadow-lg transition-all duration-200 ease-in-out sm:left-2 sm:max-h-[320px] sm:min-w-[260px] sm:w-auto sm:max-w-none ${
                     isDropdownOpen
                       ? "visible translate-y-0 opacity-100"
                       : "invisible -translate-y-2 opacity-0 pointer-events-none"
                   }`}
                 >
-                  <div className="max-h-[280px] overflow-y-auto overscroll-contain p-1.5  [scrollbar-color:#CE9F2D33_transparent] [scrollbar-width:thin] sm:max-h-[320px]">
+                  <div className="max-h-[280px] overflow-y-auto overscroll-contain p-0 [scrollbar-color:#CE9F2D33_transparent] [scrollbar-width:thin] sm:max-h-[320px]">
                     {categories.length > 0 ? (
                       categories.map((category) => {
                         const label = getCategoryLabel(category);
                         const key = getCategoryId(category);
+                        const categoryIcon = getImageUrlFromValue(
+                          category?.iconUrl || category?.icon,
+                        );
 
-                        const isSelected =
+                        const isSelected = Boolean(
                           selectedCategory &&
-                          (selectedCategory.categoryId ===
-                            category.categoryId ||
-                            selectedCategory.categoryKey ===
-                              category.categoryKey ||
-                            selectedCategory.key === category.key ||
-                            selectedCategory.slug === category.slug ||
-                            selectedCategory._id === category._id ||
-                            selectedCategory.id === category.id);
+                            categoryMatchesParam(
+                              category,
+                              getCategoryId(selectedCategory),
+                            ),
+                        );
 
                         return (
                           <DynamicButton
                             as="button"
                             key={key}
                             onClick={() => handleSelectCategory(category)}
-                            className={`w-full justify-start rounded-lg px-3 py-2.5 text-left text-sm leading-snug transition-all duration-300 ease-in-out !outline-none focus:!outline-none focus-visible:!outline-none sm:px-4 sm:py-3 sm:text-sm ${
+                            className={`flex w-full flex-row items-center justify-start gap-1.5 rounded-none border-y border-y-transparent px-4 py-2 text-left text-sm leading-snug transition-colors duration-150 !outline-none focus:!outline-none focus-visible:!outline-none hover:border-y-[var(--customer-dropdown-item-border-hover)] first:border-t-0 last:border-b-0 sm:px-4 sm:py-2 sm:text-sm ${
                               isSelected
-                                ? "font-semibold text-[#03014D]"
+                                ? "bg-[var(--customer-dropdown-highlight)] font-semibold text-[#03014D]"
                                 : "font-medium text-[var(--customer-ink)]"
-                            } hover:bg-[#F8F3E7] hover:text-[#03014D] focus-visible:bg-[#F8F3E7]`}
+                            } hover:bg-[var(--customer-dropdown-highlight)] hover:text-[#03014D] focus-visible:bg-[var(--customer-dropdown-highlight)]`}
                           >
-                            {label}
+                            {categoryIcon ? (
+                              <img
+                                src={categoryIcon}
+                                alt=""
+                                aria-hidden="true"
+                                className="h-7 w-7 shrink-0 object-contain"
+                              />
+                            ) : (
+                              <Folder
+                                size={22}
+                                aria-hidden="true"
+                                className="shrink-0 text-[var(--customer-gold-dark)]"
+                              />
+                            )}
+                            <span className="truncate">{label}</span>
                           </DynamicButton>
                         );
                       })
@@ -638,14 +653,14 @@ const SearchBar = ({
           )}
 
           {/* Search Button */}
-          <DynamicButton
-            as="button"
+          <IconButton
+            appearance="search"
             onClick={() => handleSearch()}
-            className="flex h-full w-[42px] shrink-0 items-center justify-center rounded-r-full bg-[#CE9F2D] text-[#03014D] transition-all duration-200 hover:bg-[#CE9F2D]/95 active:scale-[0.98] min-[375px]:w-[44px] min-[425px]:w-[48px] sm:w-[64px] !outline-none focus:!outline-none focus-visible:!outline-none"
+            className="!outline-none focus:!outline-none focus-visible:!outline-none"
             aria-label="Search"
           >
             <Search size={18} className="text-[#03014D] sm:size-5" />
-          </DynamicButton>
+          </IconButton>
         </div>
       </div>
       {shouldShowSuggestions && (
@@ -670,8 +685,8 @@ const SearchBar = ({
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveSuggestionIndex(index)}
                 onClick={() => handleSuggestionSelect(suggestion)}
-                className={`flex min-h-[56px] w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[#CE9F2D]/10 ${
-                  isActive ? "bg-[#CE9F2D]/10" : ""
+                className={`flex min-h-[56px] w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[var(--customer-dropdown-highlight)] ${
+                  isActive ? "bg-[var(--customer-dropdown-highlight)]" : ""
                 }`}
               >
                 <SuggestionImage

@@ -404,7 +404,28 @@ export function OrderItemCard({
   };
   const renderProductImage = () => (
     <div className="hidden sm:block h-[140px] w-[115px] shrink-0 overflow-hidden rounded-lg bg-white">
-      {getItemImage(item) ? (
+      {productPath ? (
+        <Link
+          to={productPath}
+          aria-label={`View ${getProductTitle(item) || "product"}`}
+          className="block h-full w-full"
+        >
+          {getItemImage(item) ? (
+            <img
+              loading="lazy"
+              width="400"
+              height="400"
+              src={getItemImage(item)}
+              alt={getProductTitle(item)}
+              className="h-full w-full object-contain p-1"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <Package size={28} className="text-[#9E886A]/50" />
+            </div>
+          )}
+        </Link>
+      ) : getItemImage(item) ? (
         <img
           loading="lazy"
           width="400"

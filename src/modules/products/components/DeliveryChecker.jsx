@@ -290,7 +290,7 @@ export default function DeliveryChecker({
         confirmLabel={loading ? "Checking..." : "Check Availability"}
         confirmLoadingLabel="Checking availability…"
         loading={loading}
-        confirmDisabled={loading || pincode.length !== 6}
+        confirmDisabled={loading}
         cancelLabel="Close"
         onConfirm={check}
         onCancel={closeModal}
@@ -313,7 +313,7 @@ export default function DeliveryChecker({
                 setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && pincode.length === 6 && !loading) {
+                if (e.key === "Enter" && !loading) {
                   e.preventDefault();
                   check();
                 }
