@@ -24,7 +24,9 @@ import {
 
 import { formatMoney } from "../../../utils/ecommerce";
 import { PageContainer } from "../../../components/ui/layout";
+import { useSearchParams } from "react-router-dom";
 export default function OrderDetailPage({ orderId }) {
+  const [searchParams] = useSearchParams();
   const {
     state,
     order,
@@ -78,6 +80,11 @@ export default function OrderDetailPage({ orderId }) {
     isCodOrder,
     visibleReturns,
   } = useOrderDetail({ orderId });
+  const isSingleItemView = Boolean(
+    selectedOrderItem ||
+      searchParams.get("item") ||
+      searchParams.get("orderItemId"),
+  );
   return (
     <>
       <Seo title={`Order ${orderNumber || "Details"} | Sam Global`} />
@@ -181,15 +188,7 @@ export default function OrderDetailPage({ orderId }) {
                       const globalDocuments = (
                         downloadableDocuments || []
                       ).filter((doc) => {
-                        if (visibleOrderItems.length <= 1) {
-                          return false;
-                        }
-                        const isDelivered = [
-                          "delivered",
-                          "completed",
-                          "partially_delivered",
-                        ].includes(String(status).toLowerCase());
-                        if (doc.type === "order_receipt" && !isDelivered) {
+                        if (isSingleItemView || visibleOrderItems.length <= 1) {
                           return false;
                         }
                         return (

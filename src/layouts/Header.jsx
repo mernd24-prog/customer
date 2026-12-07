@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   Bell,
   Camera,
-  Heart,
   Lock,
   LogOut,
   Settings,
@@ -21,6 +20,8 @@ import {
 import moreImage from "/image/png/MoreImage.png";
 import ImageSkeleton from "../components/ui/Image";
 import SearchBar from "../components/ui/SearchBar";
+import IconButton from "../components/ui/buttons/IconButton";
+import WishlistButton from "../modules/wishlist/components/WishlistButton";
 import {
   CategoryMoreButton,
   DynamicButton,
@@ -478,10 +479,7 @@ export const Navbar = ({ icons: propIcons }) => {
               {utilityIcons.length > 0 && (
                 <div className="hidden h-6 w-px bg-[var(--customer-border)] lg:block" />
               )}
-              <DynamicButton
-                variant="headerIconOutlined"
-                size="icon"
-                shape="circle"
+              <IconButton
                 to="/cart"
                 className="relative overflow-visible"
                 aria-label={`Cart with ${cartItemCount} ${
@@ -495,27 +493,26 @@ export const Navbar = ({ icons: propIcons }) => {
                     {cartItemCount > 99 ? "99+" : cartItemCount}
                   </span>
                 )}
-              </DynamicButton>
+              </IconButton>
 
-              <DynamicButton
-                variant="headerIconOutlined"
+              <WishlistButton
+                variant="filledHeart"
                 size="icon"
-                shape="circle"
+                buttonAppearance="header"
+                label="wishlist"
+                ariaLabel={`Watchlist with ${wishlistCount} ${
+                  wishlistCount === 1 ? "item" : "items"
+                }`}
                 to="/wishlist"
                 onClick={handleWishlistClick}
                 className="relative overflow-visible"
-                aria-label={`Watchlist with ${wishlistCount} ${
-                  wishlistCount === 1 ? "item" : "items"
-                }`}
               >
-                <Heart className="h-4 w-4 fill-current md:h-5 md:w-5" />
-
                 {wishlistCount > 0 && (
                   <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border-[1.5px] border-white bg-[#CE9F2D] px-0.5 text-[10px] font-extrabold leading-none text-white shadow-sm md:-right-1.5 md:-top-1.5 md:h-[18px] md:min-w-[18px] md:border-2 md:px-1 md:text-[11px]">
                     {wishlistCount > 99 ? "99+" : wishlistCount}
                   </span>
                 )}
-              </DynamicButton>
+              </WishlistButton>
             </div>
 
             {currentUser ? (

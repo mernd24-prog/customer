@@ -10,9 +10,12 @@ import { ChevronDown, Search, Star, X } from "lucide-react";
 import { Check } from "lucide-react";
 import { DynamicButton } from "../../../components/ui/button";
 import { DynamicInput } from "../../../components/ui/input";
+import IconButton from "../../../components/ui/buttons/IconButton";
 
 const FILTER_ROW_CLASS =
   "flex min-w-0 cursor-pointer items-center gap-2.5 py-0.5 text-[14px] font-medium leading-none text-[#434343] transition-colors duration-200 sm:text-[15px]";
+const FILTER_COUNT_CLASS =
+  "w-8 shrink-0 whitespace-nowrap text-right text-[11px] font-medium leading-none text-[#373737]";
 
 function FilterTick({ checked }) {
   return (
@@ -117,13 +120,13 @@ export function FilterSection({
           </DynamicButton>
 
           {searchable && (
-            <DynamicButton
+            <IconButton
+              appearance="filterSearch"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-[#6F7480] transition-colors duration-200 hover:bg-[#ECECF0]"
               aria-label={`Search ${title}`}
             >
               <Search size={14} />
-            </DynamicButton>
+            </IconButton>
           )}
         </div>
       )}
@@ -548,7 +551,7 @@ function FilterOptionGroup({
                 </span>
 
                 {count != null && (
-                  <span className="shrink-0 text-[11px] text-[#888] whitespace-nowrap">
+                  <span className={FILTER_COUNT_CLASS}>
                     ({count})
                   </span>
                 )}
@@ -724,7 +727,7 @@ export function OptionFilter({
               </span>
 
               {count != null && (
-                  <span className="shrink-0 font-medium leading-none text-[#373737] text-[11px] whitespace-nowrap">
+                  <span className={FILTER_COUNT_CLASS}>
                   ({count})
                 </span>
               )}
@@ -806,7 +809,7 @@ export function CheckboxListFilter({
             </span>
 
             {count != null && (
-              <span className="shrink-0 font-medium leading-none text-[#373737] text-[11px]">
+              <span className={FILTER_COUNT_CLASS}>
                 ({count})
               </span>
             )}
@@ -834,7 +837,7 @@ export function RatingFilter({
   return (
     <div
       className={`grid gap-1 ${
-        multiple ? "sidebar-scrollbar overflow-y-auto pr-2" : ""
+        multiple ? "sidebar-scrollbar overflow-y-auto" : ""
       }`}
     >
       {[5, 4, 3, 2, 1]
@@ -881,7 +884,7 @@ export function RatingFilter({
               </span>
 
               {counts[String(stars)] != null && (
-                <span className="shrink-0 whitespace-nowrap text-[11px] font-medium leading-none text-[#373737]">
+                <span className={FILTER_COUNT_CLASS}>
                   ({counts[String(stars)]})
                 </span>
               )}

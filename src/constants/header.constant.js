@@ -52,18 +52,4 @@ export const DEFAULT_TOP_NAV_LINKS = [
   { name: "Shop by Brand", path: "/brand-outlet" },
 ];
 
-export const DEFAULT_SELL_DROPDOWN = {
-  title: "Start selling in a snap",
-  description: "Turn your pre-loved items into extra cash.",
-  features: [
-    { icon: "camera", text: "Listing is easy and faster than ever in the app" },
-    { icon: "lock", text: "Seller protections and secure payments" },
-    { icon: "truck", text: "Easy shipping and local pickup" },
-  ],
-  buttons: [
-    { label: "List an item", path: "/products" },
-    { label: "Download the app", path: "/mobile-app" },
-  ],
-};
-
 export const DEFAULT_FASHION_MENU = { leftSections: [], promo: null };

@@ -2,7 +2,7 @@ import { cn } from "../../../utils/common";
 
 export const buttonBaseClasses = cn(
   "group inline-flex items-center justify-center",
-  "font-medium transition-all duration-300 ease-in-out",
+  "font-medium transition-colors duration-300 ease-in-out",
   "outline-none focus:outline-none focus-visible:outline-none",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   "whitespace-nowrap align-middle",
@@ -10,7 +10,6 @@ export const buttonBaseClasses = cn(
 
 export const buttonInteractionClasses = cn(
   "focus-visible:ring-2 focus-visible:ring-[var(--customer-navy)]/20 focus-visible:ring-offset-2",
-  "active:translate-y-px",
 );
 
 export const buttonShapes = {

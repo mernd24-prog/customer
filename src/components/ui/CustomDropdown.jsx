@@ -318,7 +318,7 @@ export default function CustomDropdown({
               "customer-dropdown-panel absolute left-0 top-[calc(100%+6px)]",
               "z-30 w-full overflow-hidden",
               "rounded-lg",
-              "border border-[#CE9F2D]",
+              "border border-[var(--customer-dropdown-border)]",
               "bg-white shadow-lg",
               optionsClassName,
             )}
@@ -381,9 +381,9 @@ export default function CustomDropdown({
                         "text-left text-sm font-semibold",
                         "transition-all duration-200",
                         "border border-transparent rounded-none",
-                        "hover:border-[#E5DAB5] hover:bg-[#F8F1E2]",
+                        "hover:border-[var(--customer-dropdown-item-border-hover)] hover:bg-[var(--customer-dropdown-highlight)]",
                         isSelected
-                          ? "bg-[#F8F1E2] text-[#1B1D60]"
+                          ? "bg-[var(--customer-dropdown-highlight)] text-[#1B1D60]"
                           : "text-[#2E2E2E] hover:text-[#1B1D60]",
                         optionClassName,
                       )}

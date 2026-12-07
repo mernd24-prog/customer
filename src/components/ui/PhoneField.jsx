@@ -29,11 +29,11 @@ export default function PhoneField({
       </span>
 
       <div
-        className={`relative box-border flex h-[42px] min-h-[42px] max-h-[42px] w-full min-w-0 overflow-hidden rounded-[var(--customer-radius-sm)] border bg-transparent shadow-sm transition-colors duration-200 ease-out focus-within:border-[var(--customer-gold)]/70 ${
+        className={`relative box-border flex h-[42px] min-h-[42px] max-h-[42px] w-full min-w-0 items-stretch overflow-hidden rounded-[var(--customer-radius-sm)] border bg-transparent shadow-sm transition-colors duration-200 ease-out focus-within:border-[var(--customer-gold)]/70 ${
           error ? "border-red-500" : "border-[var(--customer-border)]"
         }`}
       >
-        <div className=" flex h-full w-[45px] shrink-0 items-center justify-center px-2 text-base  font-normal leading-5 text-[var(--customer-ink)]">
+        <div className="flex h-full w-[52px] shrink-0 items-center justify-center px-2 text-base font-normal leading-5 text-[var(--customer-ink)]">
           <span>{FIXED_INDIAN_DIAL_CODE}</span>
         </div>
 
@@ -55,7 +55,7 @@ export default function PhoneField({
           maxLength={10}
           inputMode="numeric"
           aria-invalid={Boolean(error)}
-          className="customer-input h-full min-w-0 flex-1 !rounded-none !border-0 !bg-transparent !px-3 !py-0 text-base font-normal leading-5 text-[var(--customer-ink)] outline-none placeholder:font-normal placeholder:text-[var(--customer-muted)] focus:!border-0 focus:!ring-0"
+          className="customer-input !box-border !h-full !min-h-0 min-w-0 flex-1 !rounded-none !border-0 !bg-transparent !px-3 !py-0 text-base font-normal leading-5 text-[var(--customer-ink)] outline-none placeholder:font-normal placeholder:text-[var(--customer-muted)] focus:!border-0 focus:!ring-0"
           onInput={(e) => {
             e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
           }}

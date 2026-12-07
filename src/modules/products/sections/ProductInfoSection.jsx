@@ -63,7 +63,7 @@ function ProductDescription({ content }) {
     <div className="w-full text-ink">
       <div
         ref={contentRef}
-        className={`rich-text-content w-full min-w-0 max-w-none text-sm sm:text-base leading-relaxed text-ink transition-[max-height] duration-300 ${
+        className={`rich-text-content w-full min-w-0 max-w-none text-sm sm:text-base leading-relaxed text-ink ${
           !expanded && canExpand ? "max-h-[220px] overflow-hidden" : ""
         }`}
         dangerouslySetInnerHTML={{ __html: normalizeDescriptionHtml(content) }}

@@ -300,6 +300,11 @@ function OrderItemsSection({
     requestedItemParam,
   ]);
 
+  const renderedOrderItemCount = packageGroups.reduce(
+    (count, group) => count + group.items.length,
+    0,
+  );
+
   const handleSubmitted = (review) => {
     if (!reviewTarget) return;
     const key = reviewKeyForItem(orderId, reviewTarget);
@@ -317,6 +322,7 @@ function OrderItemsSection({
     group={group}
     groupIndex={groupIndex}
     totalGroups={packageGroups.length}
+    totalOrderItems={renderedOrderItemCount}
     itemFulfillment={itemFulfillment}
     isSingleItemView={isSingleItemView}
     reviewByItem={reviewByItem}

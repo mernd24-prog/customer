@@ -152,14 +152,16 @@ const buttonClass =
     </DynamicButton>,
     <DynamicButton
       key="chat"
+      as={Link}
+      to="/contact-us"
       variant="softGold"
       size="sm"
       shape="rounded"
-      onClick={handleChatClick}
+      // onClick={handleChatClick}
       className={buttonClass}
     >
       <MessageSquare size={15} className={iconClass} />
-      <span className={textClass}>Chat with us</span>
+      <span className={textClass}>Contact with us</span>
     </DynamicButton>,
   ];
 

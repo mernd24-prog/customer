@@ -379,14 +379,14 @@ export default function DownloadApp() {
 
             {/* App Preview */}
 
-            <div className="relative z-10 flex items-end justify-center self-end lg:h-full lg:justify-end">
+            <div className="relative z-10 flex min-h-[320px] w-full items-center justify-center self-stretch overflow-hidden sm:min-h-[440px] md:min-h-[480px] lg:min-h-[600px] lg:justify-end xl:min-h-[700px]">
               <img
                 loading="lazy"
-                width="400"
-                height="400"
-                src="/image/png/downloadApp.png"
+                width="1535"
+                height="1024"
+                src="/image/png/mobileApp.png"
                 alt="Sam Global Mobile App Preview"
-                className="w-full max-w-[330px] object-contain sm:max-w-[430px] lg:max-w-[520px] xl:max-w-[570px]"
+                className="absolute inset-0 h-full w-full max-w-none object-contain object-center"
               />
             </div>
           </div>
