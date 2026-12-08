@@ -45,8 +45,8 @@ const HeroSwiper = memo(({ slides }) => {
 
           <div className="pointer-events-none absolute inset-y-0 left-0 right-1/4 z-10 bg-gradient-to-r from-[#1B1D60] via-[#1B1D60]/95 to-transparent" />
 
-          <div className="customer-container relative z-20 flex h-full flex-col items-center justify-between gap-3 px-4 pb-9 pt-7 text-white sm:gap-5 sm:px-6 sm:pb-9 sm:pt-10 md:gap-6 md:pb-10 md:pt-12 lg:flex-row lg:px-0 lg:py-0">
-            <div className="flex w-full flex-1 flex-col items-center space-y-3 text-center text-white sm:space-y-4 md:space-y-5 lg:items-start lg:space-y-6 lg:text-left">
+          <div className="customer-container relative z-20 flex h-full flex-col items-center justify-center gap-3 px-4 py-5 text-white sm:gap-5 sm:px-6 sm:py-8 md:gap-6 md:py-10 lg:flex-row lg:justify-between lg:px-0 lg:py-0">
+            <div className="flex w-full flex-1 flex-col items-center justify-center space-y-3 text-center text-white sm:space-y-4 md:space-y-5 lg:items-start lg:justify-start lg:space-y-6 lg:text-left">
               <div className="flex w-full flex-col items-center gap-2 sm:gap-3 md:gap-4 lg:items-start lg:gap-6">
                 {slide.badge && (
                   <Label

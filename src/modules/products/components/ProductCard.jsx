@@ -533,15 +533,15 @@ export default function ProductCard({
           className="absolute right-2 top-2 z-10"
         />
       )}
-      <div className="absolute left-2 top-2 z-20 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-1">
+      <div className="absolute left-1 top-1 z-20 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-1 sm:left-2 sm:top-2">
         {isFeatured && (
-          <span className="rounded bg-[#CE9F2D] px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs sm:text-xs">
+          <span className="whitespace-nowrap rounded bg-[#CE9F2D] px-1 py-0.5 text-[9px] font-bold uppercase leading-none tracking-normal text-white shadow-xs sm:px-1.5 sm:text-xs sm:tracking-wider">
             Featured
           </span>
         )}
 
         {isDealProduct && dealBadge && (
-          <span className="rounded bg-[#1B1D60] px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs sm:text-xs">
+          <span className="whitespace-nowrap rounded bg-[#1B1D60] px-1 py-0.5 text-[9px] font-bold uppercase leading-none tracking-normal text-white shadow-xs sm:px-1.5 sm:text-xs sm:tracking-wider">
             {dealBadge}
           </span>
         )}
@@ -604,14 +604,14 @@ export default function ProductCard({
           {rating > 0 && (
             <div
               className={cn(
-                "absolute left-2 z-20 flex items-center gap-0.5 rounded bg-white/90 backdrop-blur-sm px-1.5 py-0.5 text-xs font-bold text-slate-800 shadow-xs border border-black/5",
+                "absolute left-1 z-20 flex items-center gap-0.5 rounded bg-white/90 backdrop-blur-sm border border-black/5 px-1 py-0 text-[10px] font-bold text-slate-800 shadow-xs sm:left-2 sm:px-1.5 sm:py-0.5 sm:text-xs",
                 isDealProduct && dealEndDate ? "bottom-7" : "bottom-2",
               )}
             >
               <Star size={10} className="fill-[#CE9F2D] text-[#CE9F2D]" />
               <span>{Number(rating).toFixed(1)}</span>
               {ratingCount > 0 && (
-                <span className="text-xs font-normal text-slate-500">
+                <span className="text-[10px] font-normal text-slate-500 sm:text-xs">
                   ({formatRatingCount(ratingCount)})
                 </span>
               )}

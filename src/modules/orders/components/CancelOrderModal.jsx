@@ -79,7 +79,7 @@ export default function CancelOrderModal({
     >
       <div className="grid min-h-0 gap-4">
         {/* Scrollable content keeps the modal actions accessible. */}
-        <div className="grid min-h-0 max-h-[45dvh] gap-3 overflow-y-auto overscroll-contain pr-1 sm:max-h-[42dvh]">
+        <div className="grid min-h-0 max-h-[45dvh] gap-3 overflow-y-auto overscroll-contain pr-1 sm:max-h-[34dvh]">
           <div className="grid gap-2 rounded-lg border border-[#E7D9B8] bg-[#FFFDF9] p-2.5 sm:p-3">
             {selectedItems.map((item) => {
               const itemId = String(getOrderItemId(item));
@@ -120,7 +120,7 @@ export default function CancelOrderModal({
               return (
                 <div
                   key={itemId}
-                  className="flex min-w-0 items-center gap-2.5 rounded-lg bg-white p-1.5 sm:gap-3"
+                  className="  flex min-w-0 items-center gap-2 rounded-lg bg-white p-1 sm:gap-2.5"
                 >
                   {item.requestLock && <p className="text-xs text-amber-800">{item.requestLock.message}</p>}
                   {!selectedOrderItem && (
@@ -152,23 +152,23 @@ export default function CancelOrderModal({
                     <img
                       src={imgSrc}
                       alt={getProductTitle(item)}
-                      className="h-12 w-12 shrink-0 rounded-lg object-cover sm:h-[60px] sm:w-[60px]"
+                      className="h-10 w-10 shrink-0 rounded-lg object-cover sm:h-12 sm:w-12"
                     />
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 break-words text-xs font-bold leading-5 text-[#1B1D60] sm:text-sm">
+                    <p className="line-clamp-2 break-words text-xs font-bold leading-4 text-[#1B1D60] sm:text-sm sm:leading-5">
                       {getProductTitle(item)}
                     </p>
 
                     {color && color !== "N/A" && (
-                      <p className="mt-0.5 truncate text-xs text-[#5F6078]">
+                      <p className="truncate text-[11px] leading-4 text-[#5F6078] sm:text-xs">
                         Color: {color}
                       </p>
                     )}
 
                     {price > 0 && (
-                      <p className="mt-1 text-sm font-bold text-[#1B1D60]">
+                      <p className="mt-0.5 text-xs font-bold leading-4 text-[#1B1D60] sm:text-sm">
                         {formatMoney(price, currency)}
                       </p>
                     )}

@@ -102,7 +102,10 @@ export default function CategoryPage() {
           />
         )}
 
-        <div id="category-results">
+        <div
+          id="category-results"
+          className={showSubCategoryStrip ? "pt-0" : "pt-1 lg:pt-2"}
+        >
           <ProductResultsLayout
             filterSections={filterSections}
             sidebarTopContent={

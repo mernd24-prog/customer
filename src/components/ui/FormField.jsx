@@ -13,6 +13,7 @@ export default function FormField({
   type = "text",
   as: Component = "input",
   className = "",
+  fieldClassName = "",
   loading = false,
   required = false,
   reserveErrorSpace = true,
@@ -76,7 +77,7 @@ export default function FormField({
           {isRequired && <span className="ml-0.5 text-red-500">*</span>}
         </span>
       ) : null}
-      <span className="relative">
+      <span className={`relative ${fieldClassName}`}>
         <Component
           ref={inputRef}
           placeholder={placeholder}

@@ -470,6 +470,7 @@ button.product-variant-option:active {
 
 .customer-input {
   min-height: 42px;
+  min-width: 0;
   width: 100%;
   border: 1px solid var(--customer-border-strong);
   border-radius: var(--customer-radius-sm);
@@ -489,6 +490,12 @@ button.product-variant-option:active {
 
 .customer-input::placeholder {
   color: var(--customer-subtle);
+}
+
+input.customer-input:placeholder-shown {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 main {

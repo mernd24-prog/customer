@@ -41,7 +41,7 @@ function StarInput({ value, onChange, size = 24 }) {
         interactive
         size={size}
         filledClassName="text-[#CE9F2D]"
-        emptyClassName="text-[#D1D5DB]"
+        emptyClassName="text-[#CE9F2D]"
         onSelect={onChange}
         onHover={setHovered}
         ariaLabelPrefix="Rate"

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Search, ChevronDown, X, Folder } from "lucide-react";
+import { Search, ChevronDown, X, Grid2X2 } from "lucide-react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import DynamicButton from "./button/button";
 import DynamicInput from "./input/input";
@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { sanitizeSearchQuery } from "../../validations";
 import { normalizeCatalogSearchTerm } from "../../utils/filterUtils";
 import { getImageUrlFromValue } from "../../utils/ecommerce/product";
+import { getCategoryImage } from "../../utils/pages/categoryUtils";
 import {
   clearSuggestions,
   searchAutocomplete,
@@ -554,9 +555,7 @@ const SearchBar = ({
                       categories.map((category) => {
                         const label = getCategoryLabel(category);
                         const key = getCategoryId(category);
-                        const categoryIcon = getImageUrlFromValue(
-                          category?.iconUrl || category?.icon,
-                        );
+                        const categoryIcon = getCategoryImage(category);
 
                         const isSelected = Boolean(
                           selectedCategory &&
@@ -578,18 +577,27 @@ const SearchBar = ({
                             } hover:bg-[var(--customer-dropdown-highlight)] hover:text-[#03014D] focus-visible:bg-[var(--customer-dropdown-highlight)]`}
                           >
                             {categoryIcon ? (
-                              <img
-                                src={categoryIcon}
-                                alt=""
-                                aria-hidden="true"
-                                className="h-7 w-7 shrink-0 object-contain"
-                              />
+                              <span className="relative flex h-7 w-7 shrink-0 items-center justify-center">
+                                <img
+                                  src={categoryIcon}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="h-full w-full object-contain"
+                                  onError={(event) => {
+                                    event.currentTarget.classList.add("hidden");
+                                    event.currentTarget.nextElementSibling?.classList.remove("hidden");
+                                  }}
+                                />
+                                <span className="hidden">
+                                  <Grid2X2 size={18} strokeWidth={1.7} className="text-[#2F4384] sm:hidden" />
+                                  <Grid2X2 size={22} strokeWidth={1.7} className="hidden text-[#2F4384] sm:block" />
+                                </span>
+                              </span>
                             ) : (
-                              <Folder
-                                size={22}
-                                aria-hidden="true"
-                                className="shrink-0 text-[var(--customer-gold-dark)]"
-                              />
+                              <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center">
+                                <Grid2X2 size={18} strokeWidth={1.7} className="text-[#2F4384] sm:hidden" />
+                                <Grid2X2 size={22} strokeWidth={1.7} className="hidden text-[#2F4384] sm:block" />
+                              </span>
                             )}
                             <span className="truncate">{label}</span>
                           </DynamicButton>

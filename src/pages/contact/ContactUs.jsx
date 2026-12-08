@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CheckCircle,
   ChevronRight,
-  CircleHelp,
   Headset,
   Info,
   Mail,
@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  Truck,
   Wallet,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -29,7 +28,6 @@ import { contactSchema } from "../../validations/validationSchemas";
 import {
   getSectionByTitle,
   mapContactInformation,
-  getSubjectOptions,
 } from "./contactUtils";
 import { DynamicButton } from "../../components/ui/button";
 import { PillButton } from "../../components/ui/button/buttonSpecialized";
@@ -45,10 +43,15 @@ const INITIAL_FORM = {
 };
 
 const inquiryTypes = [
-  { label: "General Inquiry", icon: MessageCircle, subject: "General Inquiry" },
+  { label: "General Inquiry", icon: MessageCircle, subject: "General Inquiry", category: "OTHER" },
+  { label: "Order Issue", icon: Headset, subject: "Order Issue", category: "ORDER_ISSUE" },
+  { label: "Payment Issue", icon: Wallet, subject: "Payment Issue", category: "PAYMENT_ISSUE" },
+  { label: "Return & Refund", icon: Wallet, subject: "Return & Refund", category: "REFUND_RETURN_ISSUE" },
 ];
 
 export default function ContactUs() {
+  const isSignedIn = useSelector((state) => Boolean(state.auth.current));
+  const availableInquiries = isSignedIn ? inquiryTypes : inquiryTypes.slice(0, 1);
   const { page: cmsPage, loading } = useCmsRecord("contact-us");
 
   const cmsPayload = getCmsPayload(cmsPage);
@@ -74,14 +77,6 @@ export default function ContactUs() {
     cmsContactInformation.length > 0
       ? cmsContactInformation
       : fallbackContactInformation;
-
-  const cmsSubjectSection = getSectionByTitle(cmsSections, "subject");
-  const fallbackSubjectSection = getSectionByTitle(fallbackSections, "subject");
-  const cmsSubjectOptions = getSubjectOptions(cmsSubjectSection);
-  const fallbackSubjectOptions = getSubjectOptions(fallbackSubjectSection);
-
-  const subjectOptions =
-    cmsSubjectOptions.length > 0 ? cmsSubjectOptions : fallbackSubjectOptions;
 
   const pageTitle =
     cmsPayload?.title?.trim() || FALLBACK_CONTACT_PAGE?.title || "Contact Us";
@@ -113,20 +108,16 @@ export default function ContactUs() {
   });
 
   const currentSubject = watch("subject") || "";
-  const subjectDisplayMap = new Map(
-    [...inquiryTypes, ...subjectOptions.map((subject) => ({
-      label: subject,
-      subject,
-      icon: MessageCircle,
-    }))]
-      .filter((item) => item?.subject)
-      .map((item) => [String(item.subject).trim(), item.label || item.subject]),
+  const dropdownOptions = availableInquiries.map((inquiry) => inquiry.subject);
+  const selectedInquiry = availableInquiries.find(
+    (inquiry) => inquiry.subject === currentSubject,
   );
 
-  const dropdownOptions = ["General Inquiry"];
-
-  const selectedInquiry =
-    subjectDisplayMap.get(currentSubject) || "General Inquiry";
+  useEffect(() => {
+    if (!isSignedIn && currentSubject && currentSubject !== "General Inquiry") {
+      setValue("subject", "General Inquiry", { shouldValidate: true });
+    }
+  }, [isSignedIn, currentSubject, setValue]);
 
   const handleInquirySelect = (inquiry) => {
     setValue("subject", inquiry.subject, {
@@ -140,8 +131,20 @@ export default function ContactUs() {
     try {
       await apiRequest({
         method: "post",
-        url: endpoints.support.publicQueries,
-        data: { ...values, inquiryType: selectedInquiry, metadata: { source: "public_contact_form" } },
+        url: isSignedIn ? endpoints.support.queries : endpoints.support.publicQueries,
+        data: isSignedIn
+          ? {
+              category: selectedInquiry?.category || "OTHER",
+              subject: values.subject,
+              message: values.message,
+              metadata: {
+                source: "customer_contact_form",
+                contactName: values.name,
+                contactEmail: values.email,
+                contactPhone: values.phone,
+              },
+            }
+          : { ...values, inquiryType: "General Inquiry", metadata: { source: "public_contact_form" } },
       });
       setLoadingForm(false);
       setSubmitted(true);
@@ -246,10 +249,10 @@ export default function ContactUs() {
                     </p>
                   </div>
 
-                  <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
-                    {inquiryTypes.map((inquiry) => {
+                  <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {availableInquiries.map((inquiry) => {
                       const Icon = inquiry.icon;
-                      const isSelected = selectedInquiry === inquiry.label;
+                      const isSelected = selectedInquiry?.subject === inquiry.subject;
 
                       return (
                         <DynamicButton

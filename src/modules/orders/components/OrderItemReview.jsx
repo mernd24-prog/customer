@@ -29,8 +29,8 @@ function StarInput({ value, onChange }) {
         hoverStar={hoverStar}
         interactive
         size={25}
-        filledClassName="text-[#F59E0B]"
-        emptyClassName="text-[#D7D7E0]"
+        filledClassName="text-[#CE9F2D]"
+        emptyClassName="text-[#CE9F2D]"
         onSelect={onChange}
         onHover={setHoverStar}
         ariaLabelPrefix="Rate"
@@ -350,7 +350,8 @@ function ReviewModal({
             maxLength={MAX_REVIEW_MESSAGE_LENGTH}
             reserveErrorSpace={false}
             rows={3}
-            className="!min-h-[84px] !resize-none !rounded-lg !border-[#CE9F2D66] !px-3 !py-2 text-[13px] font-medium focus:!border-[#CE9F2D]"
+            fieldClassName={`block w-full overflow-hidden rounded-lg border ${validationErrors.reviewText ? "border-red-500 focus-within:border-red-500" : "border-[#CE9F2D66] focus-within:border-[#CE9F2D]"}`}
+            className="!min-h-[84px] !resize-none !border-0 !rounded-lg !px-3 !py-2 text-[13px] font-medium"
             placeholder="Share product quality, delivery condition, and fit."
           />
         </div>

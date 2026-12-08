@@ -134,8 +134,8 @@ export const StarRatingUI = ({
             hoverStar={hoverStar || 0}
             interactive
             size={22}
-            filledClassName="text-[#F59E0B] sm:h-6 sm:w-6"
-            emptyClassName="text-[#9CA3AF] sm:h-6 sm:w-6"
+            filledClassName="text-[#CE9F2D] sm:h-6 sm:w-6"
+            emptyClassName="text-[#CE9F2D] sm:h-6 sm:w-6"
             onSelect={(star) => onReviewClick?.(item, order, star)}
             onHover={setHoverStar}
             ariaLabelPrefix="Rate"

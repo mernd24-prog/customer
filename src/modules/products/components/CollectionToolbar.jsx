@@ -23,6 +23,8 @@ export default function CollectionToolbar({
   }));
 
   const mobileEqualWidthClass = "basis-0 flex-1 min-w-0";
+  const triggerClassName =
+    "h-[44px] min-h-[44px] w-full rounded-lg border !border-[#e4ca8e] bg-white px-3 !text-xs font-semibold !text-[#03014D] shadow-xs sm:w-[180px] sm:!text-sm";
 
   return (
     <div className={shellClassName}>
@@ -37,7 +39,7 @@ export default function CollectionToolbar({
         {!!sortOptions.length && (
           <CustomDropdown
             className={`${mobileEqualWidthClass} w-full sm:w-[180px] sm:flex-none`}
-            buttonClassName="h-[44px] min-h-[44px] w-full sm:w-[180px] rounded-lg text-xs sm:text-sm font-semibold text-[#03014D] shadow-xs"
+            buttonClassName={triggerClassName}
             options={sortOptions}
             value={sortValue}
             onChange={onSortChange}
@@ -49,7 +51,7 @@ export default function CollectionToolbar({
         {!!pageSizes.length && (
           <CustomDropdown
             className={`${mobileEqualWidthClass} w-full sm:w-[180px] sm:flex-none`}
-            buttonClassName="h-[44px] min-h-[44px] w-full sm:w-[180px] rounded-lg text-xs sm:text-sm font-semibold text-[#03014D] shadow-xs"
+            buttonClassName={triggerClassName}
             options={pageSizeOptions}
             value={pageSizeValue}
             onChange={onPageSizeChange}
@@ -64,7 +66,7 @@ export default function CollectionToolbar({
         {onOpenFilters && (
           <DynamicButton
             onClick={onOpenFilters}
-            className={`flex h-[44px] min-h-[44px] ${mobileEqualWidthClass} items-center justify-start gap-1.5 rounded-lg border border-[#E7D9B8] bg-white px-3 text-xs font-semibold text-[#03014D] shadow-xs transition hover:border-[#CE9F2D] hover:bg-[#F8F3E7] focus:outline-none sm:h-11 sm:w-[180px] sm:flex-none sm:gap-2 sm:px-4 sm:text-sm lg:hidden`}
+            className={`flex ${triggerClassName} ${mobileEqualWidthClass} items-center justify-start gap-1.5 transition hover:!border-[#CE9F2D] hover:bg-[#F8F3E7] focus:outline-none sm:flex-none sm:gap-2 sm:px-4 lg:hidden`}
           >
             <SlidersHorizontal size={16} className="shrink-0 text-[#CE9F2D]" />
             <span>Filters</span>

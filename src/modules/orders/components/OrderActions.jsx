@@ -166,10 +166,10 @@ const buttonClass =
   ];
 
  return (
-  <div className="border-t border-[#E9DFC8] bg-white">
+  <div className="bg-white">
     {requestLock && <p role="status" className="px-3 py-2 text-xs text-amber-800">{requestLock.message}</p>}
     <div
-      className="grid w-full min-w-0 grid-cols-1 gap-2 p-3 sm:grid-cols-[repeat(var(--action-count),minmax(0,1fr))] sm:gap-0 sm:bg-white sm:p-0 sm:divide-x sm:divide-[#EAE6DC]"
+      className="grid w-full min-w-0 grid-cols-1 gap-2 border-t border-[#E9DFC8] p-3 sm:grid-cols-[repeat(var(--action-count),minmax(0,1fr))] sm:gap-0 sm:bg-white sm:p-0 sm:divide-x sm:divide-[#EAE6DC]"
       style={{ "--action-count": allActions.length }}
     >
       {allActions}

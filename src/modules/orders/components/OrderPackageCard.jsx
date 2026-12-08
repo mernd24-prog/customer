@@ -210,7 +210,10 @@ export function OrderPackageCard({
 
     const packageDocuments = (itemProps.downloadableDocuments || []).filter(
       (document) => {
-        if (document.type === "tax_invoice" && !isDelivered) {
+        const isTaxOrReceipt =
+          document.type === "tax_invoice" || document.type === "order_receipt";
+
+        if (isTaxOrReceipt && !isDelivered) {
           return false;
         }
 

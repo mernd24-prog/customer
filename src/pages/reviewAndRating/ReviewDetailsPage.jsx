@@ -44,7 +44,9 @@ function StarRow({ rating, size = 18 }) {
           key={star}
           size={size}
           className={
-            star <= filled ? "fill-gold text-gold" : "fill-border text-border"
+            star <= filled
+              ? "fill-[#16A34A] text-[#16A34A]"
+              : "fill-border text-border"
           }
         />
       ))}
@@ -286,6 +288,7 @@ function ReviewCard({ review, currentUser, currentUserId, onHelpful }) {
             text={review.title}
             mode="lines"
             limit={1}
+            textClassName="[overflow-wrap:anywhere]"
             buttonClassName="inline whitespace-nowrap text-xs font-semibold text-[#CE9F2D] ml-1"
           />
         </div>
@@ -293,13 +296,14 @@ function ReviewCard({ review, currentUser, currentUserId, onHelpful }) {
 
       {/* Review Description - Single More/Less */}
       {text && (
-        <div className="mt-1.5 min-w-0 w-full text-sm leading-relaxed text-ink">
+        <div className=" mt-1.5 min-w-0 w-full text-sm leading-relaxed text-ink">
           <ShowMoreText
             text={text}
             mode="lines"
             limit={3}
             moreLabel="more"
             lessLabel="less"
+            textClassName="[overflow-wrap:anywhere]"
             buttonClassName="inline whitespace-nowrap text-xs font-semibold text-[#CE9F2D] ml-1"
           />
         </div>
@@ -637,7 +641,7 @@ export default function ReviewDetailsPage() {
         <div className="mx-auto grid max-w-[1240px] items-start gap-8 px-4 py-8 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)]">
           <ProductReviewSidebar product={product} />
 
-          <section className="min-w-0">
+          <section className="min-w-0 lg:pt-6">
             <RatingSummary
               avgRating={avgRating}
               reviewCount={reviewCount}

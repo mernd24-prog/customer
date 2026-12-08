@@ -160,7 +160,7 @@ export default function ReviewImageUploader({
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+      <div className="grid grid-cols-[repeat(4,minmax(0,56px))] gap-1.5 sm:grid-cols-6 sm:gap-2">
         {value.map((image, index) => (
           <div
             key={image.id || image.url || image.previewUrl}
@@ -197,14 +197,8 @@ export default function ReviewImageUploader({
             disabled={uploadDisabled}
             aria-label="Upload Review Images"
           >
-            {uploading ? (
-              <Loader2 size={22} className="animate-spin" />
-            ) : (
-              <ImagePlus size={22} />
-            )}
-            <span className="text-xs font-bold">
-              {uploading ? "Uploading" : "Add"}
-            </span>
+            <ImagePlus size={22} />
+            <span className="text-xs font-bold">Add</span>
           </DynamicButton>
         )}
       </div>

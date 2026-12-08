@@ -135,7 +135,7 @@ export default function ProductResultsLayout({
             />{" "}
           </FilterDrawer>
         )}{" "}
-        <div className="min-w-0 w-full flex-1">
+        <div className={`min-w-0 w-full flex-1 ${shouldShowFilters ? "lg:pt-2" : ""}`}>
           {" "}
           {shouldShowEmpty && toolbar && (
             <div className="mb-4 lg:hidden">{toolbar}</div>

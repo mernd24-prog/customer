@@ -225,7 +225,7 @@ function Footer({ data }) {
               loading="lazy"
               width="290"
               height="60"
-              className="h-9 w-[290px] rounded object-contain sm:h-12 lg:h-16 xl:h-[60px]"
+              className="h-9 w-auto rounded object-contain sm:h-12 md:w-[290px] lg:h-16 xl:h-[60px]"
               src={footer?.logo || "/image/webp/logoWithName.webp"}
               alt={footer?.logoAlt || "Sam Global"}
             />
