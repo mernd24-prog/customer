@@ -133,6 +133,7 @@ function OrderPaymentSummary({
   customerPlatformFee,
   customerPlatformFeeTax,
   customerAmount,
+  paymentMethod,
   cancellations = [],
   tax,
   taxBreakup,
@@ -226,6 +227,14 @@ function OrderPaymentSummary({
       {variant === "order" && subtotal !== undefined && (
         <div>
           <SummaryRow label="Price" value={formatMoney(subtotal, currency)} />
+        </div>
+      )}
+      {variant === "order" && paymentMethod && paymentMethod !== "N/A" && (
+        <div className="border-t border-[#04258626] pt-2">
+          <SummaryRow
+            label="Payment Method"
+            value={String(paymentMethod).toLowerCase() === "cod" ? "Cash on Delivery" : String(paymentMethod).replace(/[_-]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase())}
+          />
         </div>
       )}
       {/* Product Discount */}

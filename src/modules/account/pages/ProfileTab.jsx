@@ -72,16 +72,30 @@ const ensureAbsoluteUrl = (url) => {
 
 const getAvatar = (user) =>
   user?.profile?.avatarUrl || user?.profile?.avatar || FALLBACK_AVATAR;
+const unwrapProfileUser = (result) =>
+  result?.data?.user || result?.data?.data?.user || result?.data || result;
+const isProfileComplete = (user) =>
+  Boolean(
+    String(user?.profile?.firstName || "").trim() &&
+      String(user?.profile?.lastName || "").trim() &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(user?.email || "").trim()) &&
+      user?.emailVerified === true,
+  );
 
-export default function ProfileTab({ user }) {
+export default function ProfileTab({
+  user,
+  startInEditMode = false,
+  onProfileComplete,
+}) {
   const dispatch = useDispatch();
   const run = useToastThunk();
   const { loading } = useSelector((state) => state.user);
 
   const fileInputRef = useRef(null);
   const previewUrlRef = useRef("");
+  const pendingAvatarFileRef = useRef(null);
 
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(startInEditMode);
   const { src: profileAvatar, isLoading: isAvatarFetching } =
     useProfileImageState(getAvatar(user), user?.updatedAt);
   const [localPreview, setLocalPreview] = useState("");
@@ -102,6 +116,7 @@ export default function ProfileTab({ user }) {
   const {
     register,
     handleSubmit,
+    getValues,
     reset,
     trigger,
     formState: { errors, isValid },
@@ -200,9 +215,14 @@ export default function ProfileTab({ user }) {
       // Email verification saves only the email. Keep the profile form open
       // so the user can save any unsaved first and last name afterward.
       setIsEditing(true);
-      await dispatch(fetchMe()).unwrap();
+      const latestUser = unwrapProfileUser(await dispatch(fetchMe()).unwrap());
       setEmailOtpSent(false);
       notify.success("Email verified. It is now secured and cannot be edited.");
+      if (isProfileComplete(latestUser)) {
+        if (pendingAvatarFileRef.current) {
+          await uploadProfileImageFile(pendingAvatarFileRef.current);
+        }
+      }
     } catch (error) {
       setEmailError(
         getRequestError(error, "The email OTP is invalid or expired."),
@@ -248,8 +268,66 @@ export default function ProfileTab({ user }) {
       previewUrlRef.current = "";
     }
     setLocalPreview("");
+    pendingAvatarFileRef.current = null;
     setAvatarError("");
     setIsEditing(false);
+  };
+
+  const uploadProfileImageFile = async (file) => {
+    const firstName = String(
+      getValues("firstName") || user?.profile?.firstName || "",
+    ).trim();
+    const lastName = String(
+      getValues("lastName") || user?.profile?.lastName || "",
+    ).trim();
+    if (!firstName || !lastName) {
+      setAvatarError("Add your first and last name before uploading a profile image.");
+      return false;
+    }
+
+    setAvatarError("");
+    setIsAvatarUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("module", FILE_UPLOAD_MODULES.profiles);
+
+      const result = await apiRequest({
+        method: "post",
+        url: endpoints.fileUploader.upload,
+        data: formData,
+      });
+      const uploadedUrl = getUploadedFileUrl(result);
+      if (!uploadedUrl) {
+        throw new Error("The server did not return the uploaded image URL.");
+      }
+
+      const absoluteUploadedUrl = ensureAbsoluteUrl(uploadedUrl);
+      const { avatarUrl: _oldAvatar, ...restProfileOnUpload } =
+        user?.profile || {};
+      const profilePayload = { ...restProfileOnUpload, firstName, lastName };
+      if (absoluteUploadedUrl && /^https?:\/\//i.test(absoluteUploadedUrl)) {
+        profilePayload.avatarUrl = absoluteUploadedUrl;
+      }
+
+      await dispatch(updateMe({ profile: profilePayload })).unwrap();
+      invalidateProfileImageCache();
+      await dispatch(fetchMe()).unwrap();
+      pendingAvatarFileRef.current = null;
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = "";
+      }
+      setLocalPreview("");
+      setAvatarError("");
+      return true;
+    } catch (error) {
+      console.error("Profile image upload failed:", error);
+      setAvatarError(error?.message || "Failed to upload profile image.");
+      return false;
+    } finally {
+      setIsAvatarUploading(false);
+    }
   };
 
   const handleAvatarChange = async (event) => {
@@ -268,6 +346,7 @@ export default function ProfileTab({ user }) {
       return;
     }
 
+    pendingAvatarFileRef.current = file;
     setAvatarError("");
 
     if (previewUrlRef.current) {
@@ -277,67 +356,14 @@ export default function ProfileTab({ user }) {
     const localUrl = URL.createObjectURL(file);
     previewUrlRef.current = localUrl;
     setLocalPreview(localUrl);
-
-    try {
-      setIsAvatarUploading(true);
-
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("module", FILE_UPLOAD_MODULES.profiles);
-
-      const result = await apiRequest({
-        method: "post",
-        url: endpoints.fileUploader.upload,
-        data: formData,
-      });
-
-      const uploadedUrl = getUploadedFileUrl(result);
-
-      if (!uploadedUrl) {
-        throw new Error("The server did not return the uploaded image URL.");
-      }
-
-      const absoluteUploadedUrl = ensureAbsoluteUrl(uploadedUrl);
-
-      const { avatarUrl: _oldAvatar, ...restProfileOnUpload } =
-        user?.profile || {};
-      const profilePayload = {
-        ...restProfileOnUpload,
-        firstName: (user?.profile?.firstName || "").trim(),
-        lastName: (user?.profile?.lastName || "").trim(),
-      };
-
-      if (absoluteUploadedUrl && /^https?:\/\//i.test(absoluteUploadedUrl)) {
-        profilePayload.avatarUrl = absoluteUploadedUrl;
-      }
-
-      await dispatch(
-        updateMe({
-          profile: profilePayload,
-        }),
-      ).unwrap();
-
-      invalidateProfileImageCache();
-      await dispatch(fetchMe()).unwrap();
-
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-        previewUrlRef.current = "";
-      }
-      setLocalPreview("");
-    } catch (error) {
-      console.error("Profile image upload failed:", error);
-
-      setAvatarError(error?.message || "Failed to upload profile image.");
-
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-        previewUrlRef.current = "";
-      }
-      setLocalPreview("");
-    } finally {
-      setIsAvatarUploading(false);
+    const hasName =
+      String(getValues("firstName") || user?.profile?.firstName || "").trim() &&
+      String(getValues("lastName") || user?.profile?.lastName || "").trim();
+    if (!hasName) {
+      setAvatarError("Add your first and last name; your selected image will upload after profile completion.");
+      return;
     }
+    await uploadProfileImageFile(file);
   };
 
   const submit = async (values) => {
@@ -356,7 +382,17 @@ export default function ProfileTab({ user }) {
     try {
       await run(dispatch, updateMe({ profile }), "Profile updated");
 
-      await dispatch(fetchMe()).unwrap();
+      const latestUser = unwrapProfileUser(await dispatch(fetchMe()).unwrap());
+      if (isProfileComplete(latestUser)) {
+        if (pendingAvatarFileRef.current) {
+          const uploaded = await uploadProfileImageFile(
+            pendingAvatarFileRef.current,
+          );
+          if (uploaded) onProfileComplete?.();
+        } else {
+          onProfileComplete?.();
+        }
+      }
 
       setIsEditing(false);
     } catch (error) {
@@ -390,7 +426,9 @@ export default function ProfileTab({ user }) {
         }
       }}
       noValidate
-      className="grid w-full min-w-0 gap-2"
+      className={`grid w-full min-w-0 ${
+        startInEditMode ? "gap-4 sm:gap-5" : "gap-2"
+      }`}
     >
       {/* Avatar + User Header Card */}
       <section className="flex min-w-0 w-full flex-col gap-3 rounded-md border border-[#E7D9B8]/70 bg-[#FFFDF8] p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
@@ -455,9 +493,23 @@ export default function ProfileTab({ user }) {
             </p>
 
             {avatarError && (
-              <p role="alert" className="mt-1 text-xs font-normal text-red-600">
-                {avatarError}
-              </p>
+              <div className="mt-1">
+                <p role="alert" className="text-xs font-normal text-red-600">
+                  {avatarError}
+                </p>
+                {pendingAvatarFileRef.current && isProfileComplete(user) && (
+                  <DynamicButton
+                    variant="link"
+                    className="mt-1 text-xs"
+                    disabled={isAvatarUploading}
+                    onClick={() =>
+                      void uploadProfileImageFile(pendingAvatarFileRef.current)
+                    }
+                  >
+                    Retry image upload
+                  </DynamicButton>
+                )}
+              </div>
             )}
           </div>
         </div>
@@ -582,7 +634,7 @@ export default function ProfileTab({ user }) {
                   onClick={handleSendEmailOtp}
                   disabled={emailBusy || !isEmailFormatValid}
                 >
-                  {emailOtpSent ? "Resend OTP" : "Verify email"}
+                  {emailOtpSent ? "Resend OTP" : "Verify"}
                 </DynamicButton>
               </div>
 
@@ -634,7 +686,7 @@ export default function ProfileTab({ user }) {
         iconSize={22}
         description={`Enter the 6-digit code sent to ${email}.`}
         cancelLabel="Close"
-        confirmLabel="Verify email"
+        confirmLabel="Verify"
         confirmDisabled={emailBusy || emailOtp.length !== 6}
         confirmLoading={emailBusy}
         confirmLoadingLabel="Verifying email…"

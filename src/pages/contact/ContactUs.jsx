@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Headset,
   Info,
+  LockKeyhole,
   Mail,
   MapPin,
   MessageCircle,
@@ -33,6 +34,7 @@ import { DynamicButton } from "../../components/ui/button";
 import { PillButton } from "../../components/ui/button/buttonSpecialized";
 import { apiRequest } from "../../api/client";
 import { endpoints } from "../../api/endpoints";
+import { useAuthModal } from "../../modules/auth/context/AuthModalContext";
 
 const INITIAL_FORM = {
   name: "",
@@ -51,6 +53,7 @@ const inquiryTypes = [
 
 export default function ContactUs() {
   const isSignedIn = useSelector((state) => Boolean(state.auth.current));
+  const { openAuthModal } = useAuthModal();
   const availableInquiries = isSignedIn ? inquiryTypes : inquiryTypes.slice(0, 1);
   const { page: cmsPage, loading } = useCmsRecord("contact-us");
 
@@ -104,7 +107,10 @@ export default function ContactUs() {
   } = useForm({
     resolver: zodResolver(contactSchema),
     mode: "onChange",
-    defaultValues: INITIAL_FORM,
+    defaultValues: {
+      ...INITIAL_FORM,
+      subject: isSignedIn ? INITIAL_FORM.subject : "General Inquiry",
+    },
   });
 
   const currentSubject = watch("subject") || "";
@@ -114,8 +120,10 @@ export default function ContactUs() {
   );
 
   useEffect(() => {
-    if (!isSignedIn && currentSubject && currentSubject !== "General Inquiry") {
+    if (!isSignedIn && currentSubject !== "General Inquiry") {
       setValue("subject", "General Inquiry", { shouldValidate: true });
+    } else if (isSignedIn && currentSubject === "General Inquiry") {
+      setValue("subject", "", { shouldValidate: true });
     }
   }, [isSignedIn, currentSubject, setValue]);
 
@@ -244,40 +252,60 @@ export default function ContactUs() {
                     </h2>
                     <div className="mt-2 h-0.5 w-12 bg-[#D4A12F]" />
                     <p className="mt-2 text-sm leading-5 text-[#626982]">
-                      Select a topic and share your details. Our team will get
-                      back to you at the earliest.
+                      {isSignedIn
+                        ? "Select a topic and share your details. Our team will get back to you at the earliest."
+                        : "Send us a general inquiry and our team will get back to you at the earliest."}
                     </p>
                   </div>
 
-                  <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {availableInquiries.map((inquiry) => {
-                      const Icon = inquiry.icon;
-                      const isSelected = selectedInquiry?.subject === inquiry.subject;
+                  {!isSignedIn && (
+                    <div className="mb-5 flex flex-col gap-3 rounded-lg border border-[#E9D9B5] bg-gradient-to-r from-[#FFFAEF] to-[#F1F2FF] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <LockKeyhole size={16} className="mt-0.5 shrink-0 text-[#B98212]" />
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-[#171B3F]">
+                            Need help with an Order, Payment, or Return?
+                          </p>
+                          <p className="mt-0.5 text-xs leading-4 text-[#626982]">
+                            Sign in to select your order directly and get faster, order-linked support.
+                          </p>
+                        </div>
+                      </div>
+                      <DynamicButton
+                        type="button"
+                        onClick={openAuthModal}
+                        className="h-9 shrink-0 rounded-md border border-[#D4A12F] bg-white px-3 text-xs font-semibold text-[#171B65] hover:bg-[#FFF5DF]"
+                      >
+                        Log in for order support
+                      </DynamicButton>
+                    </div>
+                  )}
 
-                      return (
-                        <DynamicButton
-                          key={inquiry.label}
-                          onClick={() => handleInquirySelect(inquiry)}
-                          aria-pressed={isSelected}
-                          variant={isSelected ? "contactChipActive" : "contactChip"}
-                          className="!h-auto !min-h-11 !w-full !min-w-0 !justify-start !gap-2 !whitespace-normal !px-2 !py-2 sm:!justify-center sm:!px-3"
-                        >
-                          <span
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                              isSelected
-                                ? "bg-white text-[#B98212] shadow-xs"
-                                : "bg-[#F5F6FA] text-[#171B65] group-hover:bg-white group-hover:text-[#B98212]"
-                            }`}
+                  {isSignedIn && (
+                    <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {availableInquiries.map((inquiry) => {
+                        const Icon = inquiry.icon;
+                        const isSelected = selectedInquiry?.subject === inquiry.subject;
+
+                        return (
+                          <DynamicButton
+                            key={inquiry.label}
+                            onClick={() => handleInquirySelect(inquiry)}
+                            aria-pressed={isSelected}
+                            variant={isSelected ? "contactChipActive" : "contactChip"}
+                            className="!h-auto !min-h-11 !w-full !min-w-0 !justify-start !gap-2 !whitespace-normal !px-2 !py-2 sm:!justify-center sm:!px-3"
                           >
-                            <Icon size={18} strokeWidth={1.8} />
-                          </span>
-                          <span className="min-w-0 break-words text-left text-xs font-semibold leading-4 sm:text-center">
-                            {inquiry.label}
-                          </span>
-                        </DynamicButton>
-                      );
-                    })}
-                  </div>
+                            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${isSelected ? "bg-white text-[#B98212] shadow-xs" : "bg-[#F5F6FA] text-[#171B65] group-hover:bg-white group-hover:text-[#B98212]"}`}>
+                              <Icon size={18} strokeWidth={1.8} />
+                            </span>
+                            <span className="min-w-0 break-words text-left text-xs font-semibold leading-4 sm:text-center">
+                              {inquiry.label}
+                            </span>
+                          </DynamicButton>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {submitted && (
                     <BaseModal
@@ -356,8 +384,9 @@ export default function ContactUs() {
                         />
                       </div>
 
-                      <div>
-                        <CustomDropdown
+                      {isSignedIn && (
+                        <div>
+                          <CustomDropdown
                           options={dropdownOptions}
                           label="Subject"
                           required
@@ -370,8 +399,9 @@ export default function ContactUs() {
                           }}
                           placeholder="Select a subject"
                           error={errors.subject}
-                        />
-                      </div>
+                          />
+                        </div>
+                      )}
 
                       <div className="sm:col-span-2">
                         <FormField

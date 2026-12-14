@@ -12,6 +12,7 @@ import {
   hasDeliveredSellerPackage,
   getOrderItemId,
   isDeliveredOrderItem,
+  getPaymentMethod,
 } from "../../../../utils/pages/orderUtils";
 
 export function useOrderDocuments({
@@ -79,6 +80,11 @@ export function useOrderDocuments({
     ).toLowerCase();
 
   const invoiceDownloadAvailable = hasDeliveredSellerPackage(order);
+  // Wait until the order's payment provider is known so a fee invoice cannot
+  // briefly appear before a COD order finishes loading.
+  const paymentMethod = getPaymentMethod(order);
+  const shouldShowCustomerFeeInvoice =
+    paymentMethod !== "N/A" && paymentMethod.toLowerCase() !== "cod";
   const customerInvoices = Array.isArray(invoices?.sellerInvoices)
     ? invoices.sellerInvoices
     : [];
@@ -279,7 +285,7 @@ export function useOrderDocuments({
           type: "order_receipt",
         }
       : null,
-    customerFeeInvoice && getDocumentId(customerFeeInvoice)
+    shouldShowCustomerFeeInvoice && customerFeeInvoice && getDocumentId(customerFeeInvoice)
       ? {
           id: getDocumentId(customerFeeInvoice),
           title: "Platform fee invoice",

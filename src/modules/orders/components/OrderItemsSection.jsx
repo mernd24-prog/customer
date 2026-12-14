@@ -43,6 +43,7 @@ function OrderItemsSection({
   handleRetryPayment,
   openCancellation,
   hasCancellableQuantity,
+  getCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
   returnEligibleUntil,
@@ -339,6 +340,7 @@ function OrderItemsSection({
     handleRetryPayment={handleRetryPayment}
     openCancellation={openCancellation}
     hasCancellableQuantity={hasCancellableQuantity}
+    getCancellableQuantity={getCancellableQuantity}
     canRequestReturn={canRequestReturn}
     selectedItemCanReturn={selectedItemCanReturn}
     returnEligibleUntil={returnEligibleUntil}

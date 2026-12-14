@@ -127,6 +127,7 @@ export default function LoginPage() {
             onClick={handleGoogleLogin}
             loading={googleLoading}
             disabled={isDisabled}
+            className="mt-2 w-full"
             leftIcon={
               <img
                 loading="lazy"

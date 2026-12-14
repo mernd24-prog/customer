@@ -20,11 +20,13 @@ import {
   getItemLineTotal,
   asNumber,
   canCancelOrder,
+  getPaymentMethod,
 } from "../../../utils/pages/orderUtils";
 
 import { formatMoney } from "../../../utils/ecommerce";
 import { PageContainer } from "../../../components/ui/layout";
 import { useSearchParams } from "react-router-dom";
+import { getItemDiscountAmount } from "../../../utils/pages/returnUtils";
 export default function OrderDetailPage({ orderId }) {
   const [searchParams] = useSearchParams();
   const {
@@ -64,6 +66,7 @@ export default function OrderDetailPage({ orderId }) {
     cancelReasonError,
     cancelReasonCode,
     cancelItems,
+    cancelTargetItem,
     downloadingId,
     retrying,
     setCancelModalOpen,
@@ -76,6 +79,7 @@ export default function OrderDetailPage({ orderId }) {
     handleCancelOrder,
     openCancellation,
     hasCancellableQuantity,
+    getCancellableQuantity,
     getInvoiceUrl,
     isCodOrder,
     visibleReturns,
@@ -85,6 +89,72 @@ export default function OrderDetailPage({ orderId }) {
       searchParams.get("item") ||
       searchParams.get("orderItemId"),
   );
+  const itemPaymentSummary = selectedOrderItem
+    ? (() => {
+        const itemSubtotal = Number(getItemLineTotal(selectedOrderItem) || 0);
+        const orderSubtotal = Number(subtotal || 0);
+        const proportion = orderSubtotal > 0 ? itemSubtotal / orderSubtotal : 0;
+        const knownItemDiscounts = items.reduce(
+          (total, item) => total + getItemDiscountAmount(item),
+          0,
+        );
+        const orderLevelDiscount = Math.max(
+          0,
+          Number(discount || 0) - knownItemDiscounts,
+        );
+        const itemDiscount =
+          getItemDiscountAmount(selectedOrderItem) +
+          orderLevelDiscount * proportion;
+        const shippingConfig =
+          selectedOrderItem.product_snapshot?.shipping ||
+          selectedOrderItem.productSnapshot?.shipping;
+        const configuredShipping = Number(shippingConfig?.shippingCharge);
+        const itemShipping = shippingConfig?.freeShipping
+          ? 0
+          : Number.isFinite(configuredShipping)
+            ? configuredShipping
+            : Number(shipping || 0) * proportion;
+        const roundMoney = (value) => Number(Number(value || 0).toFixed(2));
+        const itemDiscountAmount = roundMoney(itemDiscount);
+        const itemWalletDiscount = roundMoney(Number(walletDiscount || 0) * proportion);
+        const itemPlatformFee = roundMoney(
+          Number(customerPlatformFeeBase || 0) * proportion,
+        );
+        const itemPlatformFeeTax = roundMoney(
+          Number(customerPlatformFeeTax || 0) * proportion,
+        );
+        const itemTaxPayable = roundMoney(
+          Number(order?.summary?.taxPayableAmount || 0) * proportion,
+        );
+        const itemCodCharge = roundMoney(
+          Number(order?.summary?.codChargeAmount || 0) * proportion,
+        );
+        return {
+          subtotal: itemSubtotal,
+          discount: itemDiscountAmount,
+          walletDiscount: itemWalletDiscount,
+          shipping: roundMoney(itemShipping),
+          platformFee: itemPlatformFee,
+          platformFeeTax: itemPlatformFeeTax,
+          sellerFundedDiscount:
+            Number(pricingSummary.sellerFundedDiscountAmount || 0) * proportion,
+          marketplaceFundedDiscount:
+            Number(pricingSummary.marketplaceFundedDiscountAmount || 0) * proportion,
+          paymentPartnerFundedDiscount:
+            Number(pricingSummary.paymentPartnerFundedDiscountAmount || 0) * proportion,
+          amount: roundMoney(
+            itemSubtotal -
+              itemDiscountAmount -
+              itemWalletDiscount +
+              itemShipping +
+              itemPlatformFee +
+              itemPlatformFeeTax +
+              itemTaxPayable +
+              itemCodCharge,
+          ),
+        };
+      })()
+    : null;
   return (
     <>
       <Seo title={`Order ${orderNumber || "Details"} | Sam Global`} />
@@ -142,6 +212,7 @@ export default function OrderDetailPage({ orderId }) {
                   handleRetryPayment={handleRetryPayment}
                   openCancellation={openCancellation}
                   hasCancellableQuantity={hasCancellableQuantity}
+                  getCancellableQuantity={getCancellableQuantity}
                   canRequestReturn={canRequestReturn}
                   selectedItemCanReturn={selectedItemCanReturn}
                   returnEligibleUntil={returnEligibleUntil}
@@ -161,23 +232,18 @@ export default function OrderDetailPage({ orderId }) {
                     ) : <OrderPaymentSummary
                       variant="order"
                       cancellations={visibleCancellations}
-                      subtotal={subtotal}
-                      discount={discount}
+                      subtotal={itemPaymentSummary?.subtotal ?? subtotal}
+                      discount={itemPaymentSummary?.discount ?? discount}
                       discountFundingType={pricingSummary.discountFundingType}
-                      sellerFundedDiscount={
-                        pricingSummary.sellerFundedDiscountAmount
-                      }
-                      marketplaceFundedDiscount={
-                        pricingSummary.marketplaceFundedDiscountAmount
-                      }
-                      paymentPartnerFundedDiscount={
-                        pricingSummary.paymentPartnerFundedDiscountAmount
-                      }
-                      walletDiscount={walletDiscount}
-                      shipping={shipping}
-                      customerPlatformFee={customerPlatformFeeBase}
-                      customerPlatformFeeTax={customerPlatformFeeTax}
-                      customerAmount={customerAmount}
+                      sellerFundedDiscount={itemPaymentSummary?.sellerFundedDiscount ?? pricingSummary.sellerFundedDiscountAmount}
+                      marketplaceFundedDiscount={itemPaymentSummary?.marketplaceFundedDiscount ?? pricingSummary.marketplaceFundedDiscountAmount}
+                      paymentPartnerFundedDiscount={itemPaymentSummary?.paymentPartnerFundedDiscount ?? pricingSummary.paymentPartnerFundedDiscountAmount}
+                      walletDiscount={itemPaymentSummary?.walletDiscount ?? walletDiscount}
+                      shipping={itemPaymentSummary?.shipping ?? shipping}
+                      customerPlatformFee={itemPaymentSummary?.platformFee ?? customerPlatformFeeBase}
+                      customerPlatformFeeTax={itemPaymentSummary?.platformFeeTax ?? customerPlatformFeeTax}
+                      customerAmount={itemPaymentSummary?.amount ?? customerAmount}
+                      paymentMethod={getPaymentMethod(order)}
                       currency={currency}
                       formatMoney={formatMoney}
                       asNumber={asNumber}
@@ -261,7 +327,8 @@ export default function OrderDetailPage({ orderId }) {
       <CancelOrderModal
         open={cancelModalOpen}
         state={state}
-        selectedOrderItem={selectedOrderItem}
+        order={order}
+        selectedOrderItem={cancelTargetItem}
         items={items}
         cancellations={cancellations}
         cancelItems={cancelItems}

@@ -417,7 +417,7 @@ export function OrderItemCard({
               height="400"
               src={getItemImage(item)}
               alt={getProductTitle(item)}
-              className="h-full w-full object-contain p-1"
+              className="h-full w-full object-contain object-top p-1"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
@@ -432,7 +432,7 @@ export function OrderItemCard({
           height="400"
           src={getItemImage(item)}
           alt={getProductTitle(item)}
-          className="h-full w-full object-contain p-1"
+          className="h-full w-full object-contain object-top p-1"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
@@ -446,7 +446,7 @@ export function OrderItemCard({
 
     return (
       <h3
-        className={`w-full min-w-0 basis-full flex-1 truncate whitespace-nowrap text-sm font-bold leading-snug text-[#1F2430] sm:basis-[180px] sm:whitespace-normal sm:break-words sm:text-base sm:leading-6 sm:line-clamp-2 ${titleClassName}`}
+        className={`w-full min-w-0 basis-full flex-1 truncate whitespace-nowrap text-sm font-bold leading-snug text-[#1F2430] sm:basis-[180px] sm:text-base sm:leading-6 ${titleClassName}`}
         title={productTitle}
       >
         {productPath ? (

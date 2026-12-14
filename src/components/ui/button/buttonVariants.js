@@ -23,7 +23,7 @@ export const buttonVariants = {
     "border border-white/25 bg-white/10 text-white hover:bg-white/20 active:scale-[0.98]",
 
   iconNeutral:
-    "border border-black/5 bg-white/90 text-[var(--customer-navy)] shadow-xs hover:bg-white hover:text-red-500 hover:bg-[var(--customer-gold-soft)]",
+    "border border-black/5 bg-white/90 text-[var(--customer-navy)] shadow-xs hover:bg-[var(--customer-gold-soft)] hover:text-[var(--customer-navy)]",
 
   iconGhost:
     "border border-transparent bg-transparent text-gray hover:text-red-500 focus-visible:ring-gold/30",

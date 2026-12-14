@@ -413,6 +413,11 @@ export default function ImageGallery({
           active={isWishlisted}
           iconSize={18}
           buttonAppearance="gallery"
+          className={
+            isWishlisted
+              ? "border-[#D9C58F] hover:border-[#CE9F2D] focus-visible:ring-[#CE9F2D]/40"
+              : "border-blue/60 hover:border-blue focus-visible:ring-blue/30"
+          }
           onClick={onWishlist}
         />
 

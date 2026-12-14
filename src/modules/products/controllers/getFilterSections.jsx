@@ -10,6 +10,31 @@ import {
   serializeMultiValue,
 } from "../../../utils/filterUtils";
 
+const packSizeValueInGrams = (value) => {
+  const match = String(value || "").match(/([0-9]+(?:\.[0-9]+)?)\s*(kg|kgs|kilograms?|g|grams?)?/i);
+  if (!match) return null;
+  const amount = Number(match[1]);
+  const unit = String(match[2] || "g").toLowerCase();
+  if (!Number.isFinite(amount)) return null;
+  return unit.startsWith("k") ? amount * 1000 : amount;
+};
+
+const sortPackSizeOptions = (options = []) =>
+  [...options].sort((left, right) => {
+    const leftValue = packSizeValueInGrams(left.label || left.value);
+    const rightValue = packSizeValueInGrams(right.label || right.value);
+    if (leftValue == null && rightValue == null) {
+      return String(left.label || left.value).localeCompare(
+        String(right.label || right.value),
+        undefined,
+        { numeric: true, sensitivity: "base" },
+      );
+    }
+    if (leftValue == null) return 1;
+    if (rightValue == null) return -1;
+    return leftValue - rightValue;
+  });
+
 export function getFilterSections({
   categoryOptions = [],
   brandOptions = [],
@@ -27,6 +52,22 @@ export function getFilterSections({
 }) {
   const selectedBrands = parseMultiValue(searchParams.get("brand"));
   const selectedRatings = parseMultiValue(searchParams.get("rating"));
+  const rawRatingFacet = productFacets?.ratings || productFacets?.rating;
+  const facetRatingCounts = Array.isArray(rawRatingFacet)
+    ? rawRatingFacet.reduce((counts, option) => {
+        const value = option.value ?? option.rating ?? option.stars ?? option.key;
+        if (value != null) counts[String(value)] = Number(option.count ?? option.doc_count ?? 0);
+        return counts;
+      }, {})
+    : rawRatingFacet && typeof rawRatingFacet === "object"
+      ? rawRatingFacet
+      : {};
+  const hasFacetRatingCounts = Object.values(facetRatingCounts).some(
+    (count) => Number(count) > 0,
+  );
+  const ratingCounts = hasFacetRatingCounts
+    ? facetRatingCounts
+    : effectiveRatingCounts;
   const brandGroups = new Map();
   for (const option of brandOptions) {
     const key = String(option.label || option.name || option.value).trim().toLowerCase();
@@ -173,35 +214,43 @@ export function getFilterSections({
           />
         ),
       },
-    Object.values(effectiveRatingCounts).some((count) => Number(count) > 0) && {
+    Object.values(ratingCounts).some((count) => Number(count) > 0) && {
       key: "rating",
       title: "Rating",
       content: (
         <RatingFilter
           selected={selectedRatings}
           multiple
-          counts={effectiveRatingCounts}
+          counts={ratingCounts}
           onChange={(values) =>
             updateParam("rating", serializeMultiValue(values))
           }
         />
       ),
     },
-    ...attributeFacets.map((attribute) => ({
-      key: `attr_${attribute.key}`,
-      title: attribute.label,
-      content: (
-        <OptionFilter
-          name={`attr_${attribute.key}`}
-          options={attribute.values}
-          selected={parseMultiValue(searchParams.get(`attr_${attribute.key}`))}
-          multiple
-          onChange={(values) =>
-            updateParam(`attr_${attribute.key}`, serializeMultiValue(values))
-          }
-        />
-      ),
-    })),
+    ...attributeFacets.map((attribute) => {
+      const isPackSize = /pack\s*size|weight|volume/i.test(
+        `${attribute.key} ${attribute.label}`,
+      );
+      const values = isPackSize
+        ? sortPackSizeOptions(attribute.values)
+        : attribute.values;
+      return {
+        key: `attr_${attribute.key}`,
+        title: attribute.label,
+        content: (
+          <OptionFilter
+            name={`attr_${attribute.key}`}
+            options={values}
+            selected={parseMultiValue(searchParams.get(`attr_${attribute.key}`))}
+            multiple
+            onChange={(selectedValues) =>
+              updateParam(`attr_${attribute.key}`, serializeMultiValue(selectedValues))
+            }
+          />
+        ),
+      };
+    }),
 
     availabilityCounts.inStock > 0 || availabilityCounts.outOfStock > 0
       ? {

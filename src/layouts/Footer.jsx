@@ -34,7 +34,7 @@ function FooterLinkGroups({ groups = [], socialLinks = [], hasDynamicGroups = fa
         <div
           className={
             hasDynamicGroups
-              ? "grid grid-cols-2 gap-6 border-t border-white/25 pt-8 md:grid-cols-3 md:gap-10 lg:grid-cols-4 xl:gap-24 2xl:grid-cols-5"
+              ? "grid grid-cols-2 gap-5 border-t border-white/25 pt-8 md:grid-cols-3 md:gap-6 lg:grid-cols-5 xl:gap-8"
               : "grid w-full grid-cols-1 gap-6 border-t border-white/25 pt-8 sm:grid-cols-2 lg:grid-cols-3"
           }
         >

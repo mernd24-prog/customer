@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
@@ -141,29 +141,37 @@ export default function useReturnRequest(orderId) {
     watchedQuantityNumber > selectedReturnableQuantity,
   );
 
+  const getEligibilityMessage = useCallback((item) => {
+    if (!item) return "Please select an item to return.";
+    if (item.requestLock) return item.requestLock.message || "This item already has an active request.";
+    const policy = getItemReturnPolicy(item);
+    if (!isItemDelivered(order, item)) return "This item can be returned after it is delivered.";
+    if (!policy.returnable) return "This item is not eligible for return.";
+    if (policy.eligibleUntil && new Date(policy.eligibleUntil).getTime() < Date.now()) {
+      return "The return window for this item has closed.";
+    }
+    if (returnsChecked && getReturnableQuantityForItem(existingReturns, item) <= 0) {
+      return "No returnable quantity remains for this item.";
+    }
+    return "";
+  }, [existingReturns, order, returnsChecked]);
+
   const handleItemSelect = (item) => {
-    if (item.requestLock) { notify.info(item.requestLock.message); return; }
     if (!returnsChecked) {
       notify.info(
         "Checking existing return requests for this item. Please wait a moment.",
       );
       return;
     }
-    const policy = getItemReturnPolicy(item);
+    const eligibilityMessage = getEligibilityMessage(item);
+    if (eligibilityMessage) {
+      notify.info(eligibilityMessage);
+      return;
+    }
     const returnableQuantity = getReturnableQuantityForItem(
       existingReturns,
       item,
     );
-    const expired =
-      policy.eligibleUntil &&
-      new Date(policy.eligibleUntil).getTime() < Date.now();
-    if (
-      !isItemDelivered(order, item) ||
-      !policy.returnable ||
-      expired ||
-      returnableQuantity <= 0
-    )
-      return;
     const pid = getItemProductId(item);
     const orderItemId = getItemId(item);
     setSelectedOrderItemId(orderItemId);
@@ -182,16 +190,30 @@ export default function useReturnRequest(orderId) {
   }, [selectedItem, selectedOrderedQuantity, setValue, watchedQty]);
 
   useEffect(() => {
-    if (deepLinkApplied || !orderItems.length) return;
+    if (deepLinkApplied || !orderItems.length || !returnsChecked) return;
     const requestedItemId = searchParams.get("orderItemId");
     if (requestedItemId) {
       const requestedItem = orderItems.find(
         (item) => String(getItemId(item)) === String(requestedItemId),
       );
-      if (requestedItem) handleItemSelect(requestedItem);
+      if (requestedItem) {
+        const eligibilityMessage = getEligibilityMessage(requestedItem);
+        if (eligibilityMessage) {
+          notify.info(eligibilityMessage);
+        } else {
+          setSelectedOrderItemId(getItemId(requestedItem));
+          setValue("productId", getItemProductId(requestedItem), {
+            shouldValidate: true,
+          });
+          setValue("orderItemId", getItemId(requestedItem), {
+            shouldValidate: true,
+          });
+          setValue("quantity", 1, { shouldValidate: true });
+        }
+      }
     }
     setDeepLinkApplied(true);
-  }, [deepLinkApplied, orderItems, searchParams]);
+  }, [deepLinkApplied, getEligibilityMessage, orderItems, returnsChecked, searchParams, setValue]);
 
   const submit = async (values) => {
     const item =
@@ -204,6 +226,11 @@ export default function useReturnRequest(orderId) {
       return;
     }
     if (item?.requestLock) { notify.error(item.requestLock.message); return; }
+    const eligibilityMessage = getEligibilityMessage(item);
+    if (eligibilityMessage) {
+      notify.error(eligibilityMessage);
+      return;
+    }
     const unitPrice = item ? getItemUnitPrice(item) : 0;
     const returnableQuantity = item
       ? getReturnableQuantityForItem(existingReturns, item)
@@ -254,7 +281,6 @@ export default function useReturnRequest(orderId) {
           ],
           reason: values.reason,
           resolution: values.resolution,
-          description: values.description,
         }),
         "Return request submitted",
       );

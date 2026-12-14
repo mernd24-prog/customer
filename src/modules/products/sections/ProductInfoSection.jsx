@@ -141,11 +141,15 @@ export default function ProductInfoSection({
   const returnPolicy = effectiveWarranty.returnPolicy || {};
   const warrantyDescription =
     effectiveWarranty.coveredInWarranty || effectiveWarranty.terms || "";
-  const sellerDisplayName =
-    product.seller?.storeName ||
-    product.seller?.name ||
-    product.sellerName ||
-    "SamGlobal Seller";
+  const storeDisplayName = [
+    product.storeDisplayName,
+    product.seller?.storeDisplayName,
+    product.seller?.organizationSnapshot?.storeDisplayName,
+    product.organizationSnapshot?.storeDisplayName,
+    product.sellerFulfillmentGroups?.[0]?.organizationSnapshot?.storeDisplayName,
+    product.seller?.storeName,
+    product.storeName,
+  ].find((value) => typeof value === "string" && value.trim()) || "SamGlobal Seller";
 
   const hasDescription = Boolean(
     effectiveDescription ||
@@ -364,7 +368,7 @@ export default function ProductInfoSection({
                         Store Name
                       </span>
                       <span className="mt-1.5 block break-words text-sm font-bold text-ink sm:text-base">
-                        {sellerDisplayName
+                        {storeDisplayName
                           .toLocaleLowerCase("en-IN")
                           .replace(/(^|\s)\p{L}/gu, (letter) =>
                             letter.toLocaleUpperCase("en-IN"),

@@ -137,6 +137,27 @@ export default function useCheckout() {
   const cartState = useSelector((s) => s.cart);
   const walletState = useSelector((s) => s.wallet);
   const userState = useSelector((s) => s.user);
+  const profileUser = userState?.current || currentUser;
+  const profileCompletionIssues = useMemo(() => {
+    const issues = [];
+    if (
+      !String(profileUser?.profile?.firstName || "").trim() ||
+      !String(profileUser?.profile?.lastName || "").trim()
+    ) {
+      issues.push("Add your name");
+    }
+
+    const email = String(profileUser?.email || "").trim();
+    if (!email) {
+      issues.push("Add email");
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      issues.push("Enter a valid email");
+    } else if (profileUser?.emailVerified !== true) {
+      issues.push("Verify email");
+    }
+    return issues;
+  }, [profileUser]);
+  const isProfileComplete = profileCompletionIssues.length === 0;
   const orderState = useSelector((s) => s.order);
   const paymentState = useSelector((s) => s.payment);
   const productEntities = useSelector((s) => s.product?.entities) || {};
@@ -928,7 +949,6 @@ export default function useCheckout() {
         })
         .catch((error) => {
           if (!active) return;
-          setQuoteData(null);
           const rawMsg =
             typeof error === "string"
               ? error
@@ -950,10 +970,15 @@ export default function useCheckout() {
             : rawMsg;
 
           if (quotePayload?.couponCode) {
+            // A coupon validation failure does not invalidate the last valid
+            // delivery quote. Keep shipping and fee rows visible while the
+            // coupon error is shown.
             setError("couponCode", {
               type: "manual",
               message: rawMsg || "Invalid coupon or influencer code",
             });
+          } else {
+            setQuoteData(null);
           }
 
           setQuoteError(errMsg);
@@ -1159,6 +1184,27 @@ export default function useCheckout() {
     };
 
     try {
+      // Guest OTP login can create a phone-verified account without a name or
+      // verified email. Keep checkout blocked until the buyer completes these
+      // profile fields. Preserve the address validation so both issues can be
+      // shown together when the buyer has neither a profile nor an address.
+      if (!isProfileComplete) {
+        if (
+          !values.useNewAddress &&
+          (!values.selectedAddressId ||
+            !addresses.some(
+              (address) =>
+                getAddressId(address) === String(values.selectedAddressId),
+            ))
+        ) {
+          setError("selectedAddressId", {
+            type: "manual",
+            message: "Select a delivery address",
+          });
+        }
+        return;
+      }
+
       let shippingAddress;
       if (!values.useNewAddress) {
         if (!values.selectedAddressId) {
@@ -1427,6 +1473,8 @@ export default function useCheckout() {
     navigate,
     run,
     currentUser,
+    profileUser,
+    profileCompletionIssues,
     showGuestOtpModal,
     setShowGuestOtpModal,
     cartState,

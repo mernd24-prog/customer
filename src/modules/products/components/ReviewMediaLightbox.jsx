@@ -153,7 +153,7 @@ export default function ReviewMediaLightbox({
                 loading="lazy"
                 src={images[safeIndex]}
                 alt={`Review media ${safeIndex + 1}`}
-                className="max-h-full max-w-full rounded-md object-contain shadow-sm"
+                className="h-full w-full rounded-md object-contain shadow-sm"
               />
             </div>
           </div>

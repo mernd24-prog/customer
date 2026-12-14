@@ -29,8 +29,8 @@ function StarInput({ value, onChange }) {
         hoverStar={hoverStar}
         interactive
         size={25}
-        filledClassName="text-[#CE9F2D]"
-        emptyClassName="text-[#CE9F2D]"
+        filledClassName="text-[#16A34A]"
+        emptyClassName="text-[#16A34A]"
         onSelect={onChange}
         onHover={setHoverStar}
         ariaLabelPrefix="Rate"
@@ -44,8 +44,8 @@ function ReviewRating({ rating = 0 }) {
     <RatingStars
       rating={rating}
       size={16}
-      filledClassName="text-[#F59E0B]"
-      emptyClassName="text-[#D7D7E0]"
+      filledClassName="text-[#16A34A]"
+      emptyClassName="text-[#16A34A]"
     />
   );
 }

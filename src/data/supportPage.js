@@ -92,11 +92,6 @@ export const SUPPORT_FALLBACK_TOPICS = [
     path: "/#",
   },
   {
-    title: "Rewards Help",
-    image: "/image/png/fallback/Help&Support/account-security.png",
-    path: "#",
-  },
-  {
     title: "Account Security",
     image: "/image/png/fallback/Help&Support/account-security.png",
     path: "/account/profile",

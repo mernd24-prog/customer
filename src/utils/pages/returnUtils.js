@@ -157,10 +157,20 @@ export const getOrderMoney = (order = {}, keys = []) => {
   }
   return 0;
 };
-export const shouldRefundComponent = (policy = {}, fullReturn = false) => {
-  if (!policy || typeof policy !== "object") return false;
-  if (!fullReturn && policy.partialReturn) return true;
-  return Boolean(policy.customerReturn);
+const getRefundComponentEligibility = (
+  policy = {},
+  { action = "return", fullReturn = false, fullCancellation = false } = {},
+) => {
+  if (!policy || typeof policy !== "object") return null;
+  if (action === "cancellation") {
+    const key = fullCancellation ? "fullCancellation" : "itemCancellation";
+    return typeof policy[key] === "boolean" ? policy[key] : null;
+  }
+  if (!fullReturn && policy.partialReturn === true) return true;
+  if (typeof policy.customerReturn === "boolean") {
+    return policy.customerReturn;
+  }
+  return null;
 };
 export const getRefundPolicy = (order = {}) => {
   const metadata = getSnapshot(order?.metadata);
@@ -176,12 +186,21 @@ export const getRefundPolicy = (order = {}) => {
 };
 export const getPaymentMethod = (order = {}) => {
   const relations = order?.relations || {};
-  const payment = Array.isArray(relations.payments)
-    ? relations.payments[0]
-    : null;
+  const relatedPayments = relations.payments;
+  const orderPayments = order?.payments;
+  const payments = Array.isArray(relatedPayments) && relatedPayments.length > 0
+    ? relatedPayments
+    : Array.isArray(orderPayments)
+      ? orderPayments
+      : [];
+  const payment = payments.find((record) =>
+    record?.provider || record?.method || record?.payment_method || record?.paymentMethod,
+  );
   return String(
     payment?.provider ||
       payment?.method ||
+      payment?.payment_method ||
+      payment?.paymentMethod ||
       order?.payment_provider ||
       order?.paymentProvider ||
       order?.payment_method ||
@@ -194,6 +213,7 @@ export const calculateEstimatedRefundBreakup = (
   order = {},
   item = null,
   quantity = 1,
+  options = {},
 ) => {
   if (!item) {
     return { total: 0, rows: [], note: "" };
@@ -216,13 +236,26 @@ export const calculateEstimatedRefundBreakup = (
   const proportion =
     orderSubtotal > 0 ? Math.min(itemGross / orderSubtotal, 1) : 0;
   const policy = getRefundPolicy(order);
-  const fullReturn = orderItems.length === 1 && qty >= itemQty;
+  const action = options.action || "return";
+  const fullReturn = action === "return" && orderItems.length === 1 && qty >= itemQty;
+  const restockingFee = action === "return"
+    ? asNumber(getItemReturnPolicy(item).restockingFee) * qty
+    : 0;
   const shippingTotal = getOrderMoney(order, [
     "shipping_fee_amount",
     "shippingFeeAmount",
     "deliveryChargeAmount",
     "delivery_charge_amount",
   ]);
+  // Use the item's shipping charge from its product snapshot when available.
+  // This prevents a higher priced item from being assigned more shipping than
+  // a lower priced item when the order contains different shipping charges.
+  const itemShippingConfig =
+    item?.product_snapshot?.shipping || item?.productSnapshot?.shipping;
+  const itemShippingCharge = Number(itemShippingConfig?.shippingCharge);
+  const itemShippingTotal = Number.isFinite(itemShippingCharge)
+    ? itemShippingCharge * ratio
+    : shippingTotal * proportion;
   const platformFeeTotal = getOrderMoney(order, [
     "customer_platform_fee_amount",
     "customerPlatformFeeAmount",
@@ -233,12 +266,17 @@ export const calculateEstimatedRefundBreakup = (
     "customerPlatformFeeTaxAmount",
     "customerPlatformFeeGST",
   ]);
-  const shippingRefundable = shouldRefundComponent(policy.shipping, fullReturn);
-  const platformFeeRefundable = shouldRefundComponent(
-    policy.platformFee,
-    fullReturn,
+  const shippingEligibility = getRefundComponentEligibility(
+    policy.shipping,
+    { ...options, action, fullReturn },
   );
-  const shippingRefund = shippingRefundable ? shippingTotal * proportion : 0;
+  const platformFeeEligibility = getRefundComponentEligibility(
+    policy.platformFee,
+    { ...options, action, fullReturn },
+  );
+  const shippingRefundable = shippingEligibility === true;
+  const platformFeeRefundable = platformFeeEligibility === true;
+  const shippingRefund = shippingRefundable ? itemShippingTotal : 0;
   const platformFeeRefund = platformFeeRefundable
     ? platformFeeTotal * proportion
     : 0;
@@ -247,43 +285,89 @@ export const calculateEstimatedRefundBreakup = (
     : 0;
   const total = Math.max(
     0,
-    productPaid + shippingRefund + platformFeeRefund + platformFeeTaxRefund,
+    productPaid + shippingRefund + platformFeeRefund + platformFeeTaxRefund - restockingFee,
   );
+  const paidTotal =
+    productPaid +
+    itemShippingTotal +
+    (platformFeeTotal + platformFeeTaxTotal) * proportion;
+  const notRefundedTotal =
+    restockingFee +
+    (shippingEligibility === false ? itemShippingTotal : 0) +
+    (platformFeeEligibility === false
+      ? (platformFeeTotal + platformFeeTaxTotal) * proportion
+      : 0);
+  const eligibilityPendingTotal =
+    (shippingEligibility === null ? itemShippingTotal : 0) +
+    (platformFeeEligibility === null
+      ? (platformFeeTotal + platformFeeTaxTotal) * proportion
+      : 0);
 
   const cod = isCodOrder(order);
 
   return {
     total,
+    paidTotal,
+    notRefundedTotal,
+    eligibilityPendingTotal,
     rows: [
       {
         label: "Product amount paid by you",
         value: productPaid,
         tone: "credit",
       },
+      restockingFee > 0
+        ? {
+            label: "Restocking deduction",
+            value: restockingFee,
+            tone: "deduction",
+          }
+        : null,
       shippingTotal > 0
         ? {
-            label: shippingRefundable
-              ? "Shipping refunded"
-              : "Shipping not refundable",
-            value: shippingRefundable ? shippingRefund : 0,
-            displayValue: shippingRefundable ? null : "Not refundable",
-            tone: shippingRefundable ? "credit" : "muted",
+            label:
+              shippingEligibility === true
+                ? "Shipping refundable"
+                : shippingEligibility === false
+                  ? "Shipping not refundable"
+                  : "Shipping refund eligibility pending",
+            value:
+              shippingEligibility === true
+                ? shippingRefund
+                : itemShippingTotal,
+            displayValue: null,
+            tone:
+              shippingEligibility === true
+                ? "credit"
+                : shippingEligibility === false
+                  ? "muted"
+                  : "pending",
           }
         : null,
       platformFeeTotal + platformFeeTaxTotal > 0
         ? {
-            label: platformFeeRefundable
-              ? "Platform fee refunded"
-              : "Platform fee not refundable",
-            value: platformFeeRefund + platformFeeTaxRefund,
-            displayValue: platformFeeRefundable ? null : "Not refundable",
-            tone: platformFeeRefundable ? "credit" : "muted",
+            label:
+              platformFeeEligibility === true
+                ? "Platform fee refundable"
+                : platformFeeEligibility === false
+                  ? "Platform fee not refundable"
+                  : "Platform fee refund eligibility pending",
+            value: platformFeeRefundable
+              ? platformFeeRefund + platformFeeTaxRefund
+              : (platformFeeTotal + platformFeeTaxTotal) * proportion,
+            displayValue: null,
+            tone:
+              platformFeeEligibility === true
+                ? "credit"
+                : platformFeeEligibility === false
+                  ? "muted"
+                  : "pending",
           }
         : null,
     ].filter(Boolean),
-    note: cod
+    note: `${cod
       ? "Refund is based on the COD amount payable for the returned quantity. After approval and QC, refund will be completed by wallet/bank/manual process according to the marketplace COD policy."
-      : "Refund is based on the amount you paid for the returned quantity. Shipping and platform fee are added only if refundable as per policy.",
+      : "Refund is based on the amount you paid for the returned quantity."}${eligibilityPendingTotal > 0 ? " Shipping or platform fee eligibility is not specified in this order's policy, so those amounts are pending review and are not included as refundable or non-refundable yet." : " Shipping and platform fees are included only when the policy explicitly marks them refundable."}`,
     cod,
   };
 };

@@ -229,17 +229,18 @@ export function PaymentResultPage() {
       rightIcon={<ArrowRight />}
       className={paymentActionClassName}
       onClick={() => {
-        if (orderId) {
-          if (status === "failed" || reason === "dismissed") {
-            navigate("/orders");
-          } else {
-            dispatch(fetchOrderById({ orderId }))
-              .unwrap()
-              .finally(() => navigate(getOpaqueOrderPath(orderId)));
-          }
-        } else {
+        if (!orderId) {
           navigate("/orders");
+          return;
         }
+        if (status === "failed" || reason === "dismissed") {
+          navigate("/orders");
+          return;
+        }
+        dispatch(fetchOrderById({ orderId }))
+          .unwrap()
+          .catch(() => null)
+          .finally(() => navigate(getOpaqueOrderPath(orderId)));
       }}
     >
       {status === "success"

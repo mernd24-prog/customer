@@ -1,8 +1,7 @@
 import { z } from "zod";
 import {
   quantityField,
-  requiredString,
-  safeTextField
+  requiredString
 } from "../common/commonValidations";
 export const returnSchema = z.object({
   productId: requiredString("Product"),
@@ -25,5 +24,4 @@ export const returnSchema = z.object({
       required_error: "Select a return reason",
     },
   ),
-  description: safeTextField("Description", { min: 10, max: 1000 }),
 });

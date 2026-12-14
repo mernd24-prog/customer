@@ -380,7 +380,7 @@ export const Navbar = ({ icons: propIcons }) => {
   return (
     <>
       <header className="customer-container w-full">
-        <div className="flex h-auto flex-wrap items-center justify-between gap-x-2 gap-y-3 py-3 min-[375px]:gap-x-3 sm:gap-4 lg:h-[90px] lg:flex-nowrap lg:gap-5">
+        <div className="flex h-auto flex-wrap items-center justify-between gap-x-2 gap-y-3 py-3 min-[375px]:gap-x-3 sm:gap-4 min-[650px]:flex-nowrap min-[650px]:gap-2 lg:h-[90px] lg:gap-5">
           <div className="order-1 flex min-w-0 shrink items-center gap-3 min-[375px]:gap-4 sm:gap-6">
             <Link
               to="/"
@@ -405,7 +405,7 @@ export const Navbar = ({ icons: propIcons }) => {
                   width="130"
                   height="72"
                   fetchpriority="high"
-                  className="h-auto w-[74px] object-contain min-[375px]:w-[86px] min-[425px]:w-[98px] sm:w-[160px] md:w-[135px] lg:w-[120px] xl:w-[130px]"
+                  className="h-auto w-[74px] object-contain min-[375px]:w-[86px] min-[425px]:w-[98px] sm:w-[120px] md:w-[120px] lg:w-[120px] xl:w-[130px]"
                 />
               </picture>
             </Link>
@@ -427,11 +427,11 @@ export const Navbar = ({ icons: propIcons }) => {
             autocompleteDebounceMs={300}
             placeholder="Search for Products, Brands and Categories..."
             showButtonLabel={false}
-            className="order-3 my-2 w-full min-w-0 lg:order-2 lg:my-0 lg:flex-1"
+            className="order-3 my-2 w-full min-w-0 min-[650px]:order-2 min-[650px]:my-0 min-[650px]:w-auto min-[650px]:flex-1 lg:order-2 lg:my-0"
           />
 
           {/* Actions */}
-          <div className="order-2 flex items-center gap-2 min-[375px]:gap-2.5 sm:gap-3 lg:order-3 lg:gap-4">
+          <div className="order-2 flex items-center gap-2 min-[375px]:gap-2.5 sm:gap-3 min-[650px]:order-3 min-[650px]:gap-2 lg:gap-4">
             <div className="flex items-center gap-2 sm:gap-5">
               {utilityIcons.map((item, iconIndex) => (
                 <Fragment key={keyOr(item?.name, `icon-${iconIndex}`)}>

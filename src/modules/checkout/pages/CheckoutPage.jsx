@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { MapPin, Plus } from "lucide-react";
 import useCheckout from "../controllers/useCheckout";
 import AppErrorBoundary from "../../../components/ui/AppErrorBoundary";
@@ -14,17 +14,22 @@ import DiscountsSection from "../components/DiscountsSection";
 import CheckoutSummary from "../components/CheckoutSummary";
 import AddressEditModal from "../../common/components/address/AddressEditModal";
 import GuestOtpAuthModal from "../../../components/ui/overlay/GuestOtpAuthModal";
+import BaseModal from "../../../components/ui/overlay/BaseModal";
 import Loader from "../../../components/ui/Loader";
 import { CHECKOUT_PAGE_SKELETON } from "../../../components/ui/skeleton/layouts";
 import { PageContainer } from "../../../components/ui/layout";
 import { GoldButton } from "../../../components/ui/button/buttonSpecialized";
 import { DynamicInput } from "../../../components/ui/input";
 import { StockErrorAlert } from "../../../components/ui";
+import ProfileTab from "../../account/pages/ProfileTab";
 
 export default function CheckoutPage() {
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const {
     navigate,
     currentUser,
+    profileUser,
+    profileCompletionIssues,
     showGuestOtpModal,
     setShowGuestOtpModal,
     cartState,
@@ -198,6 +203,15 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
+                {currentUser && profileCompletionIssues.length > 0 && (
+                  <StockErrorAlert
+                    title="Complete your profile to place your order"
+                    reasonSummary={profileCompletionIssues.join(" · ")}
+                    actionLabel="Complete Profile"
+                    onAction={() => setShowProfileModal(true)}
+                  />
+                )}
+
                 {addresses.length === 0 && !useNewAddress && (
                   <StockErrorAlert
                     title="No delivery address saved"
@@ -316,8 +330,7 @@ export default function CheckoutPage() {
                   shipping={shipping}
                   shippingUnavailable={
                     !quoteShippingAddress ||
-                    deliverabilityBlockers.length > 0 ||
-                    Boolean(errors.couponCode)
+                    deliverabilityBlockers.length > 0
                   }
                   total={total}
                   quote={quoteData}
@@ -331,12 +344,36 @@ export default function CheckoutPage() {
                   disabled={
                     Boolean(quoteError) ||
                     deliverabilityBlockers.length > 0 ||
-                    !isAddressAvailable
+                    !isAddressAvailable ||
+                    profileCompletionIssues.length > 0
                   }
                 />
               </OrderDetailAside>
             </OrderDetailLayout>
           </form>
+          {showProfileModal && (
+            <BaseModal
+              onClose={() => setShowProfileModal(false)}
+              maxWidth="max-w-2xl"
+              className="max-h-[calc(100dvh-24px)]"
+            >
+              <div className="px-4 py-5 sm:px-6 sm:py-6">
+                <div className="mb-4 pr-8">
+                  <h2 className="text-lg font-bold text-[#1B1D60] sm:text-xl">
+                    Complete your profile
+                  </h2>
+                  <p className="mt-1 text-sm text-[#64708A]">
+                    Add your name and verify your email to continue checkout.
+                  </p>
+                </div>
+                <ProfileTab
+                  user={profileUser || currentUser}
+                  startInEditMode
+                  onProfileComplete={() => setShowProfileModal(false)}
+                />
+              </div>
+            </BaseModal>
+          )}
         </PageContainer>
       </ApiState>
     </AppErrorBoundary>

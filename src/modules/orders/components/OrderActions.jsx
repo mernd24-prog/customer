@@ -27,6 +27,9 @@ export default function OrderActions({
   returnEligibleUntil,
   selectedItemReturnDeadline,
   getOrderItemId,
+  showCancelAction = true,
+  showReturnAction = true,
+  showSupportActions = true,
 }) {
   const { handleOpenRaiseTicketModal } = useSupportController();
   const hasRetryPayment = canRetryOrderPayment(order, status);
@@ -42,9 +45,10 @@ export default function OrderActions({
     Boolean(hasCancellableQuantity) &&
     !hasRetryPayment;
 
-  const hasReturnAction = !requestLock && (
-    (Boolean(selectedOrderItem) && Boolean(selectedItemCanReturn)) ||
-    (!selectedOrderItem && Boolean(canRequestReturn)));
+  const hasReturnAction =
+    Boolean(selectedOrderItem) &&
+    !requestLock &&
+    Boolean(selectedItemCanReturn);
   const returnDeadline = selectedOrderItem
     ? selectedItemReturnDeadline
     : returnEligibleUntil;
@@ -75,7 +79,7 @@ const buttonClass =
     );
   }
 
-  if (hasCancelAction) {
+  if (showCancelAction && hasCancelAction) {
     actionItems.push(
       <DynamicButton
         key="cancel"
@@ -93,7 +97,7 @@ const buttonClass =
     );
   }
 
-  if (hasReturnAction) {
+  if (showReturnAction && hasReturnAction) {
     actionItems.push(
       <DynamicButton
         key="return"
@@ -137,8 +141,7 @@ const buttonClass =
     window.dispatchEvent(new CustomEvent("open-ai-chat"));
   };
 
-  const allActions = [
-    ...actionItems,
+  const supportActions = showSupportActions ? [
     <DynamicButton
       key="ticket"
       variant="softGold"
@@ -163,7 +166,10 @@ const buttonClass =
       <MessageSquare size={15} className={iconClass} />
       <span className={textClass}>Contact with us</span>
     </DynamicButton>,
-  ];
+  ] : [];
+  const allActions = [...actionItems, ...supportActions];
+
+  if (!allActions.length) return null;
 
  return (
   <div className="bg-white">

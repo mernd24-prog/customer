@@ -14,6 +14,8 @@ import {
   getItemId,
   resolveReturnForItem,
   getReturnedQuantityForItem,
+  getReturnableQuantityForItem,
+  getItemReturnPolicy,
 } from "../utils/orderItems";
 import { STATUS_RANK } from "../utils/orderTimelineUtils";
 
@@ -38,6 +40,7 @@ export function OrderPackageCard({
   handleRetryPayment,
   openCancellation,
   hasCancellableQuantity,
+  getCancellableQuantity,
   canRequestReturn,
   selectedItemCanReturn,
   returnEligibleUntil,
@@ -51,6 +54,7 @@ export function OrderPackageCard({
     expectedDelivery,
     events,
     currentRank,
+    shipmentFailed,
     isDelivered,
     isCancelled,
     resolvedGroupReturn,
@@ -100,6 +104,24 @@ export function OrderPackageCard({
       0,
       ...allStatuses.map((itemStatus) => STATUS_RANK[itemStatus] || 0),
     );
+    const failedStatuses = new Set([
+      "failed",
+      "delivery_failed",
+      "failed_delivery",
+      "shipment_failed",
+      "undeliverable",
+    ]);
+    const shipmentFailed = [
+      shipment.status,
+      shipment.shipmentStatus,
+      shipment.deliveryStatus,
+      ...items.flatMap((item) => [
+        item?.delivery_status,
+        item?.deliveryStatus,
+        item?.effective_status,
+      ]),
+      ...events.map((event) => event?.status || event?.to_status || event?.toStatus),
+    ].some((value) => failedStatuses.has(String(value || "").toLowerCase()));
 
     const isDelivered = currentRank >= 5;
 
@@ -297,6 +319,7 @@ export function OrderPackageCard({
       expectedDelivery,
       events,
       currentRank,
+      shipmentFailed,
       isDelivered,
       isCancelled,
       resolvedGroupReturn,
@@ -320,6 +343,12 @@ export function OrderPackageCard({
   ]);
 
   const hideEmptyTimeline = canRetryOrderPayment(order, status || orderStatus);
+  const showRowItemActions = !selectedOrderItem && (group?.items || []).length > 1;
+  const packageActionItem = selectedOrderItem ||
+    ((group?.items || []).length === 1 ? group.items[0] : null);
+  const packageHasCancellableQuantity = packageActionItem && getCancellableQuantity
+    ? getCancellableQuantity(packageActionItem) > 0
+    : hasCancellableQuantity;
 
   return (
     <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#E9DFC8] bg-[#FFFEFB] transition-colors hover:bg-[#FFFCF4]">
@@ -334,6 +363,17 @@ export function OrderPackageCard({
               resolveReturnForItem(returns, item);
 
             const returnedQuantity = getReturnedQuantityForItem(returns, item);
+            const itemReturnPolicy = getItemReturnPolicy(item);
+            const returnDeadline = itemReturnPolicy.eligibleUntil || null;
+            const returnWindowExpired = returnDeadline &&
+              new Date(returnDeadline).getTime() < Date.now();
+            const itemCanReturn = Boolean(
+              !item.requestLock &&
+              fulfillment.delivered &&
+              itemReturnPolicy.returnable &&
+              !returnWindowExpired &&
+              getReturnableQuantityForItem(returns, item) > 0,
+            );
             const reviewKey = reviewKeyForItem(orderId, item);
             const reviewEntry = reviewByItem?.[reviewKey];
 
@@ -388,7 +428,7 @@ export function OrderPackageCard({
                 />
 
                 {!hideEmptyTimeline && (
-                  <div className="min-w-0 rounded-lg border border-[#E7D9B8] bg-[#FAF6EE] p-3 sm:p-4 md:p-5">
+                  <div className={`min-w-0 rounded-lg border p-3 sm:p-4 md:p-5 ${shipmentFailed ? "border-red-300 bg-red-50/40" : "border-[#E7D9B8] bg-[#FAF6EE]"}`}>
                     <OrderTimeline
                       isReplacement={isReplacementOrder(order)}
                       isCancelled={isCancelled}
@@ -409,6 +449,24 @@ export function OrderPackageCard({
                   <div className="min-w-0">
                     <ExistingReviewCard review={existingReview} />
                   </div>
+                )}
+
+                {showRowItemActions && (
+                  <OrderActions
+                    order={order}
+                    orderId={orderId}
+                    status={status || orderStatus}
+                    canCancelOrder={canCancelOrder}
+                    retrying={retrying}
+                    handleRetryPayment={handleRetryPayment}
+                    openCancellation={() => openCancellation(item)}
+                    selectedOrderItem={item}
+                    hasCancellableQuantity={getCancellableQuantity?.(item) > 0}
+                    selectedItemCanReturn={itemCanReturn}
+                    selectedItemReturnDeadline={returnDeadline}
+                    getOrderItemId={getOrderItemId}
+                    showSupportActions={false}
+                  />
                 )}
               </div>
             );
@@ -454,14 +512,16 @@ export function OrderPackageCard({
           canCancelOrder={canCancelOrder}
           retrying={retrying}
           handleRetryPayment={handleRetryPayment}
-          openCancellation={openCancellation}
-          selectedOrderItem={selectedOrderItem}
-          hasCancellableQuantity={hasCancellableQuantity}
+          openCancellation={() => openCancellation(packageActionItem || undefined)}
+          selectedOrderItem={packageActionItem}
+          hasCancellableQuantity={packageHasCancellableQuantity}
           canRequestReturn={canRequestReturn}
           selectedItemCanReturn={selectedItemCanReturn}
           returnEligibleUntil={returnEligibleUntil}
           selectedItemReturnDeadline={selectedItemReturnDeadline}
           getOrderItemId={getOrderItemId}
+          showCancelAction={!showRowItemActions}
+          showReturnAction={!showRowItemActions}
         />
       </div>
     </div>

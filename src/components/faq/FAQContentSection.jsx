@@ -11,25 +11,30 @@ export default function FAQContentSection({ faqs = [] }) {
   const [activeTopic, setActiveTopic] = useState("");
 
   useEffect(() => {
-    if (topics.length && !activeTopic) {
+    if (topics.length && !topics.includes(activeTopic)) {
       setActiveTopic(topics[0]);
     }
   }, [topics, activeTopic]);
 
-  const filteredFaqs = useMemo(() => {
-    return faqs.filter((faq) => faq.topic === activeTopic);
-  }, [faqs, activeTopic]);
+  const filteredFaqs = useMemo(
+    () => faqs.filter((faq) => faq.topic === activeTopic),
+    [faqs, activeTopic],
+  );
 
   return (
     <section className="pb-4">
-      <div className="mx-auto grid w-full max-w-[1495px] grid-cols-1 gap-6 lg:grid-cols-[250px_1fr]">
+      <div className="mx-auto grid w-full max-w-[1495px] grid-cols-1 gap-3 lg:grid-cols-[250px_1fr] lg:gap-6">
+
         <FAQSidebar
           activeTopic={activeTopic}
           setActiveTopic={setActiveTopic}
           topics={topics}
         />
 
-        <FAQAccordion faqs={filteredFaqs} />
+        <div className="min-w-0">
+          <FAQAccordion faqs={filteredFaqs} />
+        </div>
+
       </div>
     </section>
   );

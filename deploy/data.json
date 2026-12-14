@@ -1,0 +1,2695 @@
+{
+    "success": true,
+    "data": {
+        "id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+        "buyer_id": "6b1139fc9b2f5f05ae32fc3d",
+        "status": "confirmed",
+        "currency": "INR",
+        "subtotal_amount": "1399.00",
+        "discount_amount": "0.00",
+        "tax_amount": "160.95",
+        "total_amount": "1653.76",
+        "shipping_address": {
+            "city": "Pune",
+            "line1": "Ram mandir",
+            "line2": "Near Central Market",
+            "phone": "6265095792",
+            "state": "Andhra Pradesh",
+            "country": "India",
+            "fullName": "Hiteshvari Prajapat",
+            "postalCode": "560001"
+        },
+        "coupon_code": null,
+        "wallet_discount_amount": "0.00",
+        "payable_amount": "1653.76",
+        "tax_breakup": {
+            "items": [
+                {
+                    "gstRate": 18,
+                    "taxMode": "igst",
+                    "taxType": "gst",
+                    "cessRate": 0,
+                    "lineTotal": 899,
+                    "productId": "6b115e50ac8fd3232357c412",
+                    "taxAmount": 137.13,
+                    "variantId": "6b1ba01b3e13337f7d336294",
+                    "cessAmount": 0.01,
+                    "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                    "gstInclusive": true,
+                    "pricingLineId": "6b115e50ac8fd3232357c412:6b1ba01b3e13337f7d336294:0",
+                    "taxableAmount": 761.86,
+                    "taxPayableAmount": 0,
+                    "taxIncludedAmount": 137.14,
+                    "discountedLineTotal": 899,
+                    "sellerFundedDiscountAmount": 0,
+                    "customerDiscountedLineTotal": 899,
+                    "taxableAmountBeforeDiscount": 761.86
+                },
+                {
+                    "gstRate": 5,
+                    "taxMode": "igst",
+                    "taxType": "gst",
+                    "cessRate": 0,
+                    "lineTotal": 500,
+                    "productId": "6b191f573ed44621b226b9c4",
+                    "taxAmount": 23.81,
+                    "variantId": "6b1b9c213e13337f7d33269c",
+                    "cessAmount": 0,
+                    "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                    "gstInclusive": true,
+                    "pricingLineId": "6b191f573ed44621b226b9c4:6b1b9c213e13337f7d33269c:1",
+                    "taxableAmount": 476.19,
+                    "taxPayableAmount": 0,
+                    "taxIncludedAmount": 23.81,
+                    "discountedLineTotal": 500,
+                    "sellerFundedDiscountAmount": 0,
+                    "customerDiscountedLineTotal": 500,
+                    "taxableAmountBeforeDiscount": 476.19
+                }
+            ],
+            "taxMode": "igst",
+            "cessAmount": 0.01,
+            "cgstAmount": 0,
+            "igstAmount": 160.94,
+            "sgstAmount": 0,
+            "taxableAmount": 1238.05,
+            "totalTaxAmount": 160.95,
+            "taxPayableAmount": 0,
+            "taxIncludedAmount": 160.95
+        },
+        "platform_fee_amount": "106.76",
+        "created_at": "2026-12-11T09:13:40.509Z",
+        "updated_at": "2026-12-11T09:14:05.456Z",
+        "order_number": "ORD-261211-6YHUMO11",
+        "payment_status": "captured",
+        "delivery_status": null,
+        "created_by": "6b1139fc9b2f5f05ae32fc3d",
+        "updated_by": "6b1139fc9b2f5f05ae32fc3d",
+        "payment_provider": "razorpay",
+        "cod_charge_amount": "0.00",
+        "cancellation_status": null,
+        "cancelled_amount": "0.00",
+        "shipping_fee_amount": "158.00",
+        "return_window_days": null,
+        "return_eligible_until": null,
+        "return_policy_snapshot": {},
+        "fulfillment_eligible_at": null,
+        "checkout_idempotency_key": "977313d4-798e-459f-a030-8791db00c53d:NOCOUPON:0.00:razorpay:1653.76",
+        "buyerName": "Hiteshvari Prajapat",
+        "buyerEmail": "hiteshvari28@gmail.com",
+        "buyerPhone": "+916269115002",
+        "summary": {
+            "itemAmount": 1399,
+            "subtotalAmount": 1399,
+            "discountAmount": 0,
+            "walletDiscountAmount": 0,
+            "taxAmount": 160.95,
+            "taxIncludedAmount": 160.95,
+            "taxPayableAmount": 0,
+            "platformFeeAmount": 106.76,
+            "sellerPlatformFeeAmount": 24.76,
+            "customerPlatformFeeAmount": 82,
+            "customerPlatformFeeTaxAmount": 14.76,
+            "codChargeAmount": 0,
+            "deliveryChargeAmount": 158,
+            "shippingFeeAmount": 158,
+            "customerTotalAmount": 1653.76,
+            "customerPayableAmount": 1653.76,
+            "sellerPayoutAmount": 1520.36,
+            "platformFeeChargedToCustomer": true,
+            "refundPolicySnapshot": {
+                "shipping": {
+                    "fullCancellation": true,
+                    "itemCancellation": true,
+                    "sellerCancellation": true,
+                    "rtoDeliveryFailed": true,
+                    "customerReturn": false,
+                    "partialReturn": false
+                },
+                "platformFee": {
+                    "fullCancellation": true,
+                    "itemCancellation": false,
+                    "sellerCancellation": true,
+                    "rtoDeliveryFailed": true,
+                    "customerReturn": false,
+                    "partialReturn": false
+                }
+            }
+        },
+        "items": [
+            {
+                "id": "af8da205-5647-4282-8712-4e3f8a95725a",
+                "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                "product_id": "6b191f573ed44621b226b9c4",
+                "variant_id": "6b1b9c213e13337f7d33269c",
+                "variant_sku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                "variant_title": null,
+                "attributes": {},
+                "seller_id": "6b18fe93e3446aff42ce0400",
+                "quantity": 1,
+                "unit_price": "500.00",
+                "line_total": "500.00",
+                "created_at": "2026-12-11T09:13:40.509Z",
+                "product_title": "Bogenlite 1 Compartments Wood Eyeglass Holder Stand (Brown)",
+                "product_slug": "bogenlite-1-compartments-wood-eyeglass-holder-stand-brown-1796808535333",
+                "product_sku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                "product_image": "https://res.cloudinary.com/jklgd0r1/image/upload/v1796808480/ecommerce/uploads/product/image-1-56865216-8b1e-49cc-813b-fc5c34751e71.webp",
+                "brand": "6b129c5c579d22b7bcaf2681",
+                "category": "office-study-furniture",
+                "hsn_code": "4401",
+                "gst_rate": "5.00",
+                "discount_amount": "0.00",
+                "tax_amount": "23.81",
+                "tax_breakup": {
+                    "gstRate": 5,
+                    "taxMode": "igst",
+                    "taxType": "gst",
+                    "cessRate": 0,
+                    "lineTotal": 500,
+                    "productId": "6b191f573ed44621b226b9c4",
+                    "taxAmount": 23.81,
+                    "variantId": "6b1b9c213e13337f7d33269c",
+                    "cessAmount": 0,
+                    "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                    "gstInclusive": true,
+                    "pricingLineId": "6b191f573ed44621b226b9c4:6b1b9c213e13337f7d33269c:1",
+                    "taxableAmount": 476.19,
+                    "taxPayableAmount": 0,
+                    "taxIncludedAmount": 23.81,
+                    "discountedLineTotal": 500,
+                    "sellerFundedDiscountAmount": 0,
+                    "customerDiscountedLineTotal": 500,
+                    "taxableAmountBeforeDiscount": 476.19
+                },
+                "product_snapshot": {
+                    "sku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                    "slug": "bogenlite-1-compartments-wood-eyeglass-holder-stand-brown-1796808535333",
+                    "brand": "6b129c5c579d22b7bcaf2681",
+                    "image": "https://res.cloudinary.com/jklgd0r1/image/upload/v1796808480/ecommerce/uploads/product/image-1-56865216-8b1e-49cc-813b-fc5c34751e71.webp",
+                    "title": "Bogenlite 1 Compartments Wood Eyeglass Holder Stand (Brown)",
+                    "dealId": null,
+                    "gstRate": 5,
+                    "hsnCode": "4401",
+                    "storeId": null,
+                    "category": "office-study-furniture",
+                    "shipping": {
+                        "cities": [],
+                        "states": [],
+                        "regions": [],
+                        "codAvailable": true,
+                        "freeShipping": false,
+                        "allowPincodes": [
+                            "500000",
+                            "400000"
+                        ],
+                        "additionalCost": 79,
+                        "dangerousGoods": false,
+                        "handlingCharge": 0,
+                        "processingDays": 0,
+                        "shippingCharge": 79,
+                        "shippingMethod": "same_day",
+                        "estimatedDaysMax": 1,
+                        "estimatedDaysMin": 0,
+                        "requiresColdChain": false,
+                        "shippingProfileId": "8b20b9f6-fcd4-416a-a759-441bacc3acb6",
+                        "serviceabilityMode": "all_pincodes",
+                        "serviceablePincodes": [
+                            "500000",
+                            "400000"
+                        ]
+                    },
+                    "warranty": {
+                        "type": "manufacturer",
+                        "enabled": false,
+                        "periodUnit": "months",
+                        "returnPolicy": {
+                            "days": 8,
+                            "type": "standard",
+                            "eligible": true,
+                            "resolution": "refund_or_replacement",
+                            "returnable": true,
+                            "restockingFee": 0,
+                            "requiresImages": false,
+                            "shippingPaidBy": "seller",
+                            "returnWindowDays": 8,
+                            "inspectionRequired": true
+                        },
+                        "serviceableCountries": []
+                    },
+                    "dealNumber": null,
+                    "warehouseId": null,
+                    "gstInclusive": true,
+                    "returnPolicy": {
+                        "days": 8,
+                        "type": "standard",
+                        "source": "product_snapshot",
+                        "eligible": true,
+                        "resolution": "refund_or_replacement",
+                        "returnable": true,
+                        "restockingFee": 0,
+                        "requiresImages": false,
+                        "shippingPaidBy": "seller",
+                        "returnWindowDays": 8,
+                        "inspectionRequired": true
+                    },
+                    "variantTitle": "",
+                    "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "commercialPolicy": {
+                        "returnPolicy": {
+                            "days": 8,
+                            "type": "standard",
+                            "source": "product_snapshot",
+                            "eligible": true,
+                            "resolution": "refund_or_replacement",
+                            "returnable": true,
+                            "restockingFee": 0,
+                            "requiresImages": false,
+                            "shippingPaidBy": "seller",
+                            "returnWindowDays": 8,
+                            "inspectionRequired": true
+                        }
+                    }
+                },
+                "deal_id": null,
+                "deal_snapshot": {},
+                "fulfillment_snapshot": {},
+                "cancelled_quantity": 0,
+                "cancellation_status": null,
+                "cancellation_snapshot": {},
+                "organization_id": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                "store_id": null,
+                "warehouse_id": null,
+                "return_window_days": 8,
+                "return_eligible_until": null,
+                "return_policy_snapshot": {
+                    "days": 8,
+                    "type": "standard",
+                    "source": "product_snapshot",
+                    "eligible": true,
+                    "resolution": "refund_or_replacement",
+                    "returnable": true,
+                    "restockingFee": 0,
+                    "requiresImages": false,
+                    "shippingPaidBy": "seller",
+                    "returnWindowDays": 8,
+                    "inspectionRequired": true
+                },
+                "delivered_at": null,
+                "returnable": true,
+                "payout_eligible_at": null,
+                "payout_status": "pending",
+                "payout_hold_reason": null,
+                "commission_id": null,
+                "payout_id": null,
+                "effective_status": "confirmed",
+                "requestLock": null,
+                "returnable_quantity": 1,
+                "return_status": null,
+                "returnStatus": null,
+                "return_lifecycle": null,
+                "timeline": [
+                    {
+                        "id": "afbc16d1-c5db-4880-af18-53ecb3698f2f",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "from_status": null,
+                        "to_status": "pending_payment",
+                        "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                        "actor_role": "buyer",
+                        "reason": "order_created",
+                        "note": null,
+                        "metadata": {
+                            "orderNumber": "ORD-261211-6YHUMO11",
+                            "paymentStatus": "initiated"
+                        },
+                        "created_at": "2026-12-11T09:13:40.509Z",
+                        "source": "order"
+                    },
+                    {
+                        "id": "a0e93a30-e5b9-42ed-a88c-fceb0a6cad14",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "from_status": "pending_payment",
+                        "to_status": "confirmed",
+                        "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                        "actor_role": "buyer",
+                        "reason": "payment_captured",
+                        "note": null,
+                        "metadata": {
+                            "provider": "razorpay",
+                            "paymentId": "3c3cf51c-59a5-4e15-b332-02d57ecdd8e7",
+                            "providerOrderId": "order_UAgbFbKlLiUrMv",
+                            "providerPaymentId": "pay_UAgbNrZlmYAJlH",
+                            "verificationMethod": "gateway_reconciliation"
+                        },
+                        "created_at": "2026-12-11T09:14:05.456Z",
+                        "source": "order"
+                    },
+                    {
+                        "id": "3ac201b8-29e3-41ba-9435-dd7ad3307ceb",
+                        "shipment_id": "176915db-9677-4cdd-abe2-e46dfc734164",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "status": "initiated",
+                        "event_time": "2026-12-11T09:14:05.668Z",
+                        "location": null,
+                        "note": "Shipment created for order payment_captured",
+                        "source": "order_status_sync",
+                        "created_at": "2026-12-11T09:14:05.665Z",
+                        "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0:initiated"
+                    }
+                ],
+                "seller": {
+                    "name": "Vendora Solutions"
+                }
+            },
+            {
+                "id": "bac1b126-3d6c-48ed-9b99-93870633da29",
+                "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                "product_id": "6b115e50ac8fd3232357c412",
+                "variant_id": "6b1ba01b3e13337f7d336294",
+                "variant_sku": "SKU-590D971DD7D84EA585065854BDC13839",
+                "variant_title": null,
+                "attributes": {},
+                "seller_id": "6b113a059b2f5f05ae32fc73",
+                "quantity": 1,
+                "unit_price": "899.00",
+                "line_total": "899.00",
+                "created_at": "2026-12-11T09:13:40.509Z",
+                "product_title": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                "product_slug": "toonyport-girls-woven-round-neck-pink-sweater-1796300368064",
+                "product_sku": "SKU-590D971DD7D84EA585065854BDC13839",
+                "product_image": "https://res.cloudinary.com/jklgd0r1/image/upload/v1796300333/ecommerce/uploads/product/image-1-eea44c77-3d57-42be-ad36-beab228befa9.webp",
+                "brand": "6b11394ff22b8e1aa628533c",
+                "category": "fashion-kids-clothing-girls-tops",
+                "hsn_code": "4203",
+                "gst_rate": "18.00",
+                "discount_amount": "0.00",
+                "tax_amount": "137.14",
+                "tax_breakup": {
+                    "gstRate": 18,
+                    "taxMode": "igst",
+                    "taxType": "gst",
+                    "cessRate": 0,
+                    "lineTotal": 899,
+                    "productId": "6b115e50ac8fd3232357c412",
+                    "taxAmount": 137.13,
+                    "variantId": "6b1ba01b3e13337f7d336294",
+                    "cessAmount": 0.01,
+                    "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                    "gstInclusive": true,
+                    "pricingLineId": "6b115e50ac8fd3232357c412:6b1ba01b3e13337f7d336294:0",
+                    "taxableAmount": 761.86,
+                    "taxPayableAmount": 0,
+                    "taxIncludedAmount": 137.14,
+                    "discountedLineTotal": 899,
+                    "sellerFundedDiscountAmount": 0,
+                    "customerDiscountedLineTotal": 899,
+                    "taxableAmountBeforeDiscount": 761.86
+                },
+                "product_snapshot": {
+                    "sku": "SKU-590D971DD7D84EA585065854BDC13839",
+                    "slug": "toonyport-girls-woven-round-neck-pink-sweater-1796300368064",
+                    "brand": "6b11394ff22b8e1aa628533c",
+                    "image": "https://res.cloudinary.com/jklgd0r1/image/upload/v1796300333/ecommerce/uploads/product/image-1-eea44c77-3d57-42be-ad36-beab228befa9.webp",
+                    "title": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                    "dealId": null,
+                    "gstRate": 18,
+                    "hsnCode": "4203",
+                    "storeId": null,
+                    "category": "fashion-kids-clothing-girls-tops",
+                    "shipping": {
+                        "cities": [],
+                        "states": [],
+                        "regions": [],
+                        "codAvailable": true,
+                        "freeShipping": false,
+                        "allowPincodes": [
+                            "560001",
+                            "500000"
+                        ],
+                        "additionalCost": 79,
+                        "dangerousGoods": false,
+                        "handlingCharge": 0,
+                        "processingDays": 0,
+                        "shippingCharge": 79,
+                        "shippingMethod": "same_day",
+                        "estimatedDaysMax": 1,
+                        "estimatedDaysMin": 0,
+                        "requiresColdChain": false,
+                        "shippingProfileId": null,
+                        "serviceabilityMode": "allowlist",
+                        "serviceablePincodes": [
+                            "560001",
+                            "500000"
+                        ],
+                        "freeShippingMinOrder": 1999,
+                        "copiedFromShippingTemplateId": "6741684c-31f1-4567-a009-093b664dfc56",
+                        "copiedFromShippingTemplateName": "Local Same Day"
+                    },
+                    "warranty": {
+                        "type": "manufacturer",
+                        "enabled": false,
+                        "periodUnit": "months",
+                        "returnPolicy": {
+                            "days": 22,
+                            "type": "standard",
+                            "eligible": true,
+                            "resolution": "refund_or_replacement",
+                            "returnable": true,
+                            "restockingFee": 0,
+                            "requiresImages": false,
+                            "shippingPaidBy": "seller",
+                            "returnWindowDays": 22,
+                            "inspectionRequired": true
+                        },
+                        "serviceableCountries": []
+                    },
+                    "dealNumber": null,
+                    "warehouseId": null,
+                    "gstInclusive": true,
+                    "returnPolicy": {
+                        "days": 22,
+                        "type": "standard",
+                        "source": "product_snapshot",
+                        "eligible": true,
+                        "resolution": "refund_or_replacement",
+                        "returnable": true,
+                        "restockingFee": 0,
+                        "requiresImages": false,
+                        "shippingPaidBy": "seller",
+                        "returnWindowDays": 22,
+                        "inspectionRequired": true
+                    },
+                    "variantTitle": "",
+                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "commercialPolicy": {
+                        "returnPolicy": {
+                            "days": 22,
+                            "type": "standard",
+                            "source": "product_snapshot",
+                            "eligible": true,
+                            "resolution": "refund_or_replacement",
+                            "returnable": true,
+                            "restockingFee": 0,
+                            "requiresImages": false,
+                            "shippingPaidBy": "seller",
+                            "returnWindowDays": 22,
+                            "inspectionRequired": true
+                        }
+                    }
+                },
+                "deal_id": null,
+                "deal_snapshot": {},
+                "fulfillment_snapshot": {},
+                "cancelled_quantity": 0,
+                "cancellation_status": null,
+                "cancellation_snapshot": {},
+                "organization_id": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                "store_id": null,
+                "warehouse_id": null,
+                "return_window_days": 22,
+                "return_eligible_until": null,
+                "return_policy_snapshot": {
+                    "days": 22,
+                    "type": "standard",
+                    "source": "product_snapshot",
+                    "eligible": true,
+                    "resolution": "refund_or_replacement",
+                    "returnable": true,
+                    "restockingFee": 0,
+                    "requiresImages": false,
+                    "shippingPaidBy": "seller",
+                    "returnWindowDays": 22,
+                    "inspectionRequired": true
+                },
+                "delivered_at": null,
+                "returnable": true,
+                "payout_eligible_at": null,
+                "payout_status": "pending",
+                "payout_hold_reason": null,
+                "commission_id": null,
+                "payout_id": null,
+                "effective_status": "confirmed",
+                "requestLock": null,
+                "returnable_quantity": 1,
+                "return_status": null,
+                "returnStatus": null,
+                "return_lifecycle": null,
+                "timeline": [
+                    {
+                        "id": "afbc16d1-c5db-4880-af18-53ecb3698f2f",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "from_status": null,
+                        "to_status": "pending_payment",
+                        "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                        "actor_role": "buyer",
+                        "reason": "order_created",
+                        "note": null,
+                        "metadata": {
+                            "orderNumber": "ORD-261211-6YHUMO11",
+                            "paymentStatus": "initiated"
+                        },
+                        "created_at": "2026-12-11T09:13:40.509Z",
+                        "source": "order"
+                    },
+                    {
+                        "id": "a0e93a30-e5b9-42ed-a88c-fceb0a6cad14",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "from_status": "pending_payment",
+                        "to_status": "confirmed",
+                        "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                        "actor_role": "buyer",
+                        "reason": "payment_captured",
+                        "note": null,
+                        "metadata": {
+                            "provider": "razorpay",
+                            "paymentId": "3c3cf51c-59a5-4e15-b332-02d57ecdd8e7",
+                            "providerOrderId": "order_UAgbFbKlLiUrMv",
+                            "providerPaymentId": "pay_UAgbNrZlmYAJlH",
+                            "verificationMethod": "gateway_reconciliation"
+                        },
+                        "created_at": "2026-12-11T09:14:05.456Z",
+                        "source": "order"
+                    },
+                    {
+                        "id": "ce40e1c0-340b-4cd6-a396-10a827e1c6d0",
+                        "shipment_id": "3ec25479-14b9-4731-8f56-7d3899eeca03",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "status": "initiated",
+                        "event_time": "2026-12-11T09:14:05.673Z",
+                        "location": null,
+                        "note": "Shipment created for order payment_captured",
+                        "source": "order_status_sync",
+                        "created_at": "2026-12-11T09:14:05.672Z",
+                        "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6:initiated"
+                    }
+                ],
+                "seller": {
+                    "name": "Aditi Retail Solutions"
+                }
+            }
+        ],
+        "timeline": [
+            {
+                "id": "afbc16d1-c5db-4880-af18-53ecb3698f2f",
+                "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                "from_status": null,
+                "to_status": "pending_payment",
+                "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                "actor_role": "buyer",
+                "reason": "order_created",
+                "note": null,
+                "metadata": {
+                    "orderNumber": "ORD-261211-6YHUMO11",
+                    "paymentStatus": "initiated"
+                },
+                "created_at": "2026-12-11T09:13:40.509Z"
+            },
+            {
+                "id": "a0e93a30-e5b9-42ed-a88c-fceb0a6cad14",
+                "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                "from_status": "pending_payment",
+                "to_status": "confirmed",
+                "actor_id": "6b1139fc9b2f5f05ae32fc3d",
+                "actor_role": "buyer",
+                "reason": "payment_captured",
+                "note": null,
+                "metadata": {
+                    "provider": "razorpay",
+                    "paymentId": "3c3cf51c-59a5-4e15-b332-02d57ecdd8e7",
+                    "providerOrderId": "order_UAgbFbKlLiUrMv",
+                    "providerPaymentId": "pay_UAgbNrZlmYAJlH",
+                    "verificationMethod": "gateway_reconciliation"
+                },
+                "created_at": "2026-12-11T09:14:05.456Z"
+            }
+        ],
+        "notes": [],
+        "relations": {
+            "buyer": {
+                "id": "6b1139fc9b2f5f05ae32fc3d",
+                "displayName": "Hiteshvari Prajapat",
+                "fullName": "Hiteshvari Prajapat",
+                "phone": "+916269115002",
+                "firstName": "Hiteshvari",
+                "lastName": "Prajapat",
+                "businessName": null,
+                "email": "hiteshvari28@gmail.com",
+                "role": "buyer",
+                "profile": {
+                    "firstName": "Hiteshvari",
+                    "lastName": "Prajapat"
+                },
+                "accountStatus": "active",
+                "ownerSellerId": null,
+                "parentSellerId": null,
+                "sellerProfile": {
+                    "displayName": null,
+                    "businessName": null,
+                    "legalBusinessName": null,
+                    "supportEmail": null,
+                    "supportPhone": null,
+                    "kycStatus": null,
+                    "bankVerificationStatus": null,
+                    "goLiveStatus": null
+                }
+            },
+            "sellers": [
+                {
+                    "displayName": "Hiteshvari Prajapat",
+                    "businessName": "Vendora Solutions",
+                    "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                    "supportPhone": "7049890277"
+                },
+                {
+                    "displayName": "Aditi Upadhyay",
+                    "businessName": "Aditi Retail Solutions",
+                    "supportEmail": "aditiu.202@gmail.com",
+                    "supportPhone": "7879057767"
+                }
+            ],
+            "payments": [
+                {
+                    "provider": "razorpay",
+                    "status": "captured",
+                    "amount": "1653.76",
+                    "currency": "INR",
+                    "created_at": "2026-12-11T09:13:41.220Z"
+                }
+            ],
+            "invoice": {
+                "id": "8adac2ae-bed6-487e-8f0e-61285d91fe66",
+                "invoice_number": "GST-C-202612-007437",
+                "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                "buyer_id": "6b113a059b2f5f05ae32fc73",
+                "taxable_amount": "15.24",
+                "tax_amount": "2.74",
+                "cgst_amount": "0.00",
+                "sgst_amount": "0.00",
+                "igst_amount": "2.74",
+                "tcs_amount": "0.00",
+                "total_amount": "17.98",
+                "currency": "INR",
+                "tax_mode": "igst",
+                "gstin_marketplace": "03ABSCS6733Q1ZH",
+                "gstin_seller": "23AABCD3982G1ZT",
+                "place_of_supply": "Madhya Pradesh",
+                "issued_at": "2026-12-11T09:14:06.642Z",
+                "metadata": {
+                    "buyer": {
+                        "email": "hiteshvari28@gmail.com",
+                        "phone": "+916269115002",
+                        "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                        "profile": {
+                            "lastName": "Prajapat",
+                            "firstName": "Hiteshvari"
+                        },
+                        "fullName": "Hiteshvari Prajapat",
+                        "shippingAddress": {
+                            "city": "Pune",
+                            "line1": "Ram mandir",
+                            "line2": "Near Central Market",
+                            "phone": "6265095792",
+                            "state": "Andhra Pradesh",
+                            "country": "India",
+                            "fullName": "Hiteshvari Prajapat",
+                            "postalCode": "560001"
+                        }
+                    },
+                    "seller": {
+                        "email": "aditiu.202@gmail.com",
+                        "phone": "7879057767",
+                        "sellerId": "6b113a059b2f5f05ae32fc73",
+                        "gstNumber": "23AABCD3982G1ZT",
+                        "panNumber": "ALPPU9254J",
+                        "displayName": "Aditi Retail Solutions",
+                        "taxSettings": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessName": "Aditi Retail Solutions",
+                        "pickupAddress": {
+                            "city": "Indore",
+                            "line1": "Bapat Square",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "452010"
+                        },
+                        "returnAddress": null,
+                        "billingAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "businessAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "legalBusinessName": "Aditi Retail Solutions",
+                        "primaryContactName": "Aditi Upadhyay"
+                    },
+                    "amounts": {
+                        "taxMode": "igst",
+                        "taxAmount": 2.74,
+                        "cgstAmount": 0,
+                        "igstAmount": 2.74,
+                        "sgstAmount": 0,
+                        "sellerGstin": "23AABCD3982G1ZT",
+                        "totalAmount": 17.98,
+                        "taxableAmount": 15.24,
+                        "marketplaceGstin": "03ABSCS6733Q1ZH"
+                    },
+                    "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "lineItems": [
+                        {
+                            "hsnCode": "998599",
+                            "taxAmount": 2.74,
+                            "description": "Marketplace commission/service charge",
+                            "totalAmount": 17.98,
+                            "taxableAmount": 15.24
+                        }
+                    ],
+                    "generatedBy": "tax-service",
+                    "invoiceType": "platform_commission",
+                    "orderNumber": "ORD-261211-6YHUMO11",
+                    "orderStatus": "confirmed",
+                    "organization": {
+                        "pan": "ALPPU9254J",
+                        "gstin": "23AABCD3982G1ZT",
+                        "sellerId": "6b113a059b2f5f05ae32fc73",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "aditiu.202@gmail.com",
+                        "supportPhone": "7879057767",
+                        "pickupAddress": {
+                            "city": "Indore",
+                            "line1": "Bapat Square",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "452010"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Aditi Retail Solutions",
+                        "legalBusinessName": "Aditi Retail Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    },
+                    "itemReferences": [
+                        {
+                            "quantity": 1,
+                            "productId": "6b115e50ac8fd3232357c412",
+                            "productSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                            "orderItemId": "bac1b126-3d6c-48ed-9b99-93870633da29",
+                            "productTitle": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                            "commissionRate": 2,
+                            "serviceSacCode": "998599",
+                            "platformFeeAmount": 15.24,
+                            "platformFeeTaxRate": 18,
+                            "platformFeeTaxAmount": 2.74
+                        }
+                    ],
+                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "generatedByRole": "super-admin"
+                },
+                "created_at": "2026-12-11T09:14:06.642Z",
+                "updated_at": "2026-12-11T09:14:06.642Z",
+                "created_by": "tax-service",
+                "updated_by": "tax-service",
+                "invoice_type": "platform_commission",
+                "seller_id": "6b113a059b2f5f05ae32fc73",
+                "issuer_type": "platform",
+                "recipient_type": "seller",
+                "reference_type": "platform_commission",
+                "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6",
+                "parent_invoice_id": "c6768389-d676-4b19-ad2b-091304b7fdf6",
+                "organization_id": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                "organization_snapshot": {
+                    "pan": "ALPPU9254J",
+                    "gstin": "23AABCD3982G1ZT",
+                    "sellerId": "6b113a059b2f5f05ae32fc73",
+                    "kycStatus": "verified",
+                    "taxSettings": {
+                        "pan": "ALPPU9254J",
+                        "gstin": "23AABCD3982G1ZT",
+                        "state": "Madhya Pradesh"
+                    },
+                    "businessType": "individual",
+                    "goLiveStatus": "live",
+                    "supportEmail": "aditiu.202@gmail.com",
+                    "supportPhone": "7879057767",
+                    "pickupAddress": {
+                        "city": "Indore",
+                        "line1": "Bapat Square",
+                        "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                        "state": "Madhya Pradesh",
+                        "country": "India",
+                        "postalCode": "452010"
+                    },
+                    "approvalStatus": "approved",
+                    "billingAddress": {
+                        "city": "Indore",
+                        "line1": "Shop No. 12, Main Market Road",
+                        "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                        "state": "Madhya Pradesh",
+                        "country": "India",
+                        "postalCode": "500001"
+                    },
+                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "payoutSettings": {
+                        "payoutSchedule": "weekly"
+                    },
+                    "invoiceSettings": {
+                        "state": "Madhya Pradesh",
+                        "invoicePrefix": "INV"
+                    },
+                    "storeDisplayName": "Aditi Retail Solutions",
+                    "legalBusinessName": "Aditi Retail Solutions",
+                    "registrationNumber": null,
+                    "bankVerificationStatus": "verified"
+                }
+            },
+            "invoices": [
+                {
+                    "id": "8adac2ae-bed6-487e-8f0e-61285d91fe66",
+                    "invoice_number": "GST-C-202612-007437",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b113a059b2f5f05ae32fc73",
+                    "taxable_amount": "15.24",
+                    "tax_amount": "2.74",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "2.74",
+                    "tcs_amount": "0.00",
+                    "total_amount": "17.98",
+                    "currency": "INR",
+                    "tax_mode": "igst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": "23AABCD3982G1ZT",
+                    "place_of_supply": "Madhya Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.642Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "seller": {
+                            "email": "aditiu.202@gmail.com",
+                            "phone": "7879057767",
+                            "sellerId": "6b113a059b2f5f05ae32fc73",
+                            "gstNumber": "23AABCD3982G1ZT",
+                            "panNumber": "ALPPU9254J",
+                            "displayName": "Aditi Retail Solutions",
+                            "taxSettings": {
+                                "pan": "ALPPU9254J",
+                                "gstin": "23AABCD3982G1ZT",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessName": "Aditi Retail Solutions",
+                            "pickupAddress": {
+                                "city": "Indore",
+                                "line1": "Bapat Square",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "452010"
+                            },
+                            "returnAddress": null,
+                            "billingAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "businessAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "legalBusinessName": "Aditi Retail Solutions",
+                            "primaryContactName": "Aditi Upadhyay"
+                        },
+                        "amounts": {
+                            "taxMode": "igst",
+                            "taxAmount": 2.74,
+                            "cgstAmount": 0,
+                            "igstAmount": 2.74,
+                            "sgstAmount": 0,
+                            "sellerGstin": "23AABCD3982G1ZT",
+                            "totalAmount": 17.98,
+                            "taxableAmount": 15.24,
+                            "marketplaceGstin": "03ABSCS6733Q1ZH"
+                        },
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "lineItems": [
+                            {
+                                "hsnCode": "998599",
+                                "taxAmount": 2.74,
+                                "description": "Marketplace commission/service charge",
+                                "totalAmount": 17.98,
+                                "taxableAmount": 15.24
+                            }
+                        ],
+                        "generatedBy": "tax-service",
+                        "invoiceType": "platform_commission",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "orderStatus": "confirmed",
+                        "organization": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "sellerId": "6b113a059b2f5f05ae32fc73",
+                            "kycStatus": "verified",
+                            "taxSettings": {
+                                "pan": "ALPPU9254J",
+                                "gstin": "23AABCD3982G1ZT",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessType": "individual",
+                            "goLiveStatus": "live",
+                            "supportEmail": "aditiu.202@gmail.com",
+                            "supportPhone": "7879057767",
+                            "pickupAddress": {
+                                "city": "Indore",
+                                "line1": "Bapat Square",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "452010"
+                            },
+                            "approvalStatus": "approved",
+                            "billingAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "storeDisplayName": "Aditi Retail Solutions",
+                            "legalBusinessName": "Aditi Retail Solutions",
+                            "registrationNumber": null,
+                            "bankVerificationStatus": "verified"
+                        },
+                        "itemReferences": [
+                            {
+                                "quantity": 1,
+                                "productId": "6b115e50ac8fd3232357c412",
+                                "productSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                "orderItemId": "bac1b126-3d6c-48ed-9b99-93870633da29",
+                                "productTitle": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                                "commissionRate": 2,
+                                "serviceSacCode": "998599",
+                                "platformFeeAmount": 15.24,
+                                "platformFeeTaxRate": 18,
+                                "platformFeeTaxAmount": 2.74
+                            }
+                        ],
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "generatedByRole": "super-admin"
+                    },
+                    "created_at": "2026-12-11T09:14:06.642Z",
+                    "updated_at": "2026-12-11T09:14:06.642Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "platform_commission",
+                    "seller_id": "6b113a059b2f5f05ae32fc73",
+                    "issuer_type": "platform",
+                    "recipient_type": "seller",
+                    "reference_type": "platform_commission",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "parent_invoice_id": "c6768389-d676-4b19-ad2b-091304b7fdf6",
+                    "organization_id": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "organization_snapshot": {
+                        "pan": "ALPPU9254J",
+                        "gstin": "23AABCD3982G1ZT",
+                        "sellerId": "6b113a059b2f5f05ae32fc73",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "aditiu.202@gmail.com",
+                        "supportPhone": "7879057767",
+                        "pickupAddress": {
+                            "city": "Indore",
+                            "line1": "Bapat Square",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "452010"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Aditi Retail Solutions",
+                        "legalBusinessName": "Aditi Retail Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    }
+                },
+                {
+                    "id": "c6768389-d676-4b19-ad2b-091304b7fdf6",
+                    "invoice_number": "INV-202612-007438",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b1139fc9b2f5f05ae32fc3d",
+                    "taxable_amount": "761.86",
+                    "tax_amount": "137.14",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "0.00",
+                    "tcs_amount": "0.00",
+                    "total_amount": "899.00",
+                    "currency": "INR",
+                    "tax_mode": "cgst_sgst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": "23AABCD3982G1ZT",
+                    "place_of_supply": "Andhra Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.575Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "items": [
+                            {
+                                "gstRate": 18,
+                                "hsnCode": "4203",
+                                "storeId": null,
+                                "quantity": 1,
+                                "sellerId": "6b113a059b2f5f05ae32fc73",
+                                "lineTotal": 899,
+                                "productId": "6b115e50ac8fd3232357c412",
+                                "taxAmount": 137.14,
+                                "unitPrice": 899,
+                                "variantId": "6b1ba01b3e13337f7d336294",
+                                "cgstAmount": 0,
+                                "igstAmount": 0,
+                                "productSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                "sgstAmount": 0,
+                                "taxBreakup": {
+                                    "gstRate": 18,
+                                    "taxMode": "igst",
+                                    "taxType": "gst",
+                                    "cessRate": 0,
+                                    "lineTotal": 899,
+                                    "productId": "6b115e50ac8fd3232357c412",
+                                    "taxAmount": 137.13,
+                                    "variantId": "6b1ba01b3e13337f7d336294",
+                                    "cessAmount": 0.01,
+                                    "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                    "gstInclusive": true,
+                                    "pricingLineId": "6b115e50ac8fd3232357c412:6b1ba01b3e13337f7d336294:0",
+                                    "taxableAmount": 761.86,
+                                    "taxPayableAmount": 0,
+                                    "taxIncludedAmount": 137.14,
+                                    "discountedLineTotal": 899,
+                                    "sellerFundedDiscountAmount": 0,
+                                    "customerDiscountedLineTotal": 899,
+                                    "taxableAmountBeforeDiscount": 761.86
+                                },
+                                "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                "orderItemId": "bac1b126-3d6c-48ed-9b99-93870633da29",
+                                "totalAmount": 899,
+                                "warehouseId": null,
+                                "productTitle": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                                "taxableAmount": 761.86,
+                                "discountAmount": 0,
+                                "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                                "taxPayableAmount": 0,
+                                "discountFundingType": "marketplace",
+                                "customerDiscountAmount": 0,
+                                "sellerFundedDiscountAmount": 0,
+                                "marketplaceFundedDiscountAmount": 0,
+                                "paymentPartnerFundedDiscountAmount": 0
+                            }
+                        ],
+                        "seller": {
+                            "email": "aditiu.202@gmail.com",
+                            "phone": "7879057767",
+                            "sellerId": "6b113a059b2f5f05ae32fc73",
+                            "gstNumber": "23AABCD3982G1ZT",
+                            "panNumber": "ALPPU9254J",
+                            "displayName": "Aditi Retail Solutions",
+                            "taxSettings": {
+                                "pan": "ALPPU9254J",
+                                "gstin": "23AABCD3982G1ZT",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessName": "Aditi Retail Solutions",
+                            "pickupAddress": {
+                                "city": "Indore",
+                                "line1": "Bapat Square",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "452010"
+                            },
+                            "returnAddress": null,
+                            "billingAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "businessAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "legalBusinessName": "Aditi Retail Solutions",
+                            "primaryContactName": "Aditi Upadhyay"
+                        },
+                        "amounts": {
+                            "taxMode": "cgst_sgst",
+                            "taxAmount": 137.14,
+                            "cgstAmount": 0,
+                            "igstAmount": 0,
+                            "sgstAmount": 0,
+                            "placeOfSupply": "Andhra Pradesh",
+                            "taxableAmount": 761.86,
+                            "discountAmount": 0,
+                            "grossSalesAmount": 899,
+                            "taxPayableAmount": 0,
+                            "shippingTaxAmount": 0,
+                            "shippingCgstAmount": 0,
+                            "shippingIgstAmount": 0,
+                            "shippingSgstAmount": 0,
+                            "customerFinalAmount": 899,
+                            "deliveryChargeAmount": 0,
+                            "shippingTaxableAmount": 0,
+                            "customerDiscountAmount": 0,
+                            "shippingSettlementNote": "Shipping was collected separately by the platform and is settled to the seller outside this product tax invoice.",
+                            "sellerFundedDiscountAmount": 0,
+                            "thirdPartyContributionAmount": 0,
+                            "customerPaidTowardInvoiceAmount": 899,
+                            "marketplaceFundedDiscountAmount": 0,
+                            "shippingCollectedForSellerAmount": 79,
+                            "paymentPartnerFundedDiscountAmount": 0
+                        },
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "generatedBy": "tax-service",
+                        "invoiceType": "seller_customer",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "orderStatus": "confirmed",
+                        "organization": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "sellerId": "6b113a059b2f5f05ae32fc73",
+                            "kycStatus": "verified",
+                            "taxSettings": {
+                                "pan": "ALPPU9254J",
+                                "gstin": "23AABCD3982G1ZT",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessType": "individual",
+                            "goLiveStatus": "live",
+                            "supportEmail": "aditiu.202@gmail.com",
+                            "supportPhone": "7879057767",
+                            "pickupAddress": {
+                                "city": "Indore",
+                                "line1": "Bapat Square",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "452010"
+                            },
+                            "approvalStatus": "approved",
+                            "billingAddress": {
+                                "city": "Indore",
+                                "line1": "Shop No. 12, Main Market Road",
+                                "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "500001"
+                            },
+                            "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "storeDisplayName": "Aditi Retail Solutions",
+                            "legalBusinessName": "Aditi Retail Solutions",
+                            "registrationNumber": null,
+                            "bankVerificationStatus": "verified"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "generatedByRole": "super-admin",
+                        "shippingAddress": {
+                            "city": "Pune",
+                            "line1": "Ram mandir",
+                            "line2": "Near Central Market",
+                            "phone": "6265095792",
+                            "state": "Andhra Pradesh",
+                            "country": "India",
+                            "fullName": "Hiteshvari Prajapat",
+                            "postalCode": "560001"
+                        }
+                    },
+                    "created_at": "2026-12-11T09:14:06.575Z",
+                    "updated_at": "2026-12-11T09:14:06.575Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "seller_customer",
+                    "seller_id": "6b113a059b2f5f05ae32fc73",
+                    "issuer_type": "seller",
+                    "recipient_type": "buyer",
+                    "reference_type": "seller_order",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "parent_invoice_id": "153f6312-d6b7-4c3a-871e-1bf57eb6c737",
+                    "organization_id": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "organization_snapshot": {
+                        "pan": "ALPPU9254J",
+                        "gstin": "23AABCD3982G1ZT",
+                        "sellerId": "6b113a059b2f5f05ae32fc73",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "aditiu.202@gmail.com",
+                        "supportPhone": "7879057767",
+                        "pickupAddress": {
+                            "city": "Indore",
+                            "line1": "Bapat Square",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "452010"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Aditi Retail Solutions",
+                        "legalBusinessName": "Aditi Retail Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    }
+                },
+                {
+                    "id": "83c759dc-7bc5-49ae-9dbe-325b3fc5e9c5",
+                    "invoice_number": "GST-C-202612-007436",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b18fe93e3446aff42ce0400",
+                    "taxable_amount": "9.52",
+                    "tax_amount": "1.71",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "1.71",
+                    "tcs_amount": "0.00",
+                    "total_amount": "11.23",
+                    "currency": "INR",
+                    "tax_mode": "igst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": "00AAAAA0000A0Z0",
+                    "place_of_supply": "Madhya Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.508Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "seller": {
+                            "email": "hiteshvariprajapat0107@gmail.com",
+                            "phone": "7049890277",
+                            "sellerId": "6b18fe93e3446aff42ce0400",
+                            "gstNumber": "00AAAAA0000A0Z0",
+                            "panNumber": "ABCDE1584Y",
+                            "displayName": "Vendora Solutions",
+                            "taxSettings": {
+                                "pan": "ABCDE1584Y",
+                                "gstin": "00AAAAA0000A0Z0",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessName": "Vendora Solutions",
+                            "pickupAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 MC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "455454"
+                            },
+                            "returnAddress": null,
+                            "billingAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "businessAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "legalBusinessName": "Vendora Solutions",
+                            "primaryContactName": "Hiteshvari Prajapat"
+                        },
+                        "amounts": {
+                            "taxMode": "igst",
+                            "taxAmount": 1.71,
+                            "cgstAmount": 0,
+                            "igstAmount": 1.71,
+                            "sgstAmount": 0,
+                            "sellerGstin": "00AAAAA0000A0Z0",
+                            "totalAmount": 11.23,
+                            "taxableAmount": 9.52,
+                            "marketplaceGstin": "03ABSCS6733Q1ZH"
+                        },
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "lineItems": [
+                            {
+                                "hsnCode": "998599",
+                                "taxAmount": 1.71,
+                                "description": "Marketplace commission/service charge",
+                                "totalAmount": 11.23,
+                                "taxableAmount": 9.52
+                            }
+                        ],
+                        "generatedBy": "tax-service",
+                        "invoiceType": "platform_commission",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "orderStatus": "confirmed",
+                        "organization": {
+                            "pan": "ABCDE1584Y",
+                            "gstin": "00AAAAA0000A0Z0",
+                            "sellerId": "6b18fe93e3446aff42ce0400",
+                            "kycStatus": "verified",
+                            "taxSettings": {
+                                "pan": "ABCDE1584Y",
+                                "gstin": "00AAAAA0000A0Z0",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessType": "individual",
+                            "goLiveStatus": "live",
+                            "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                            "supportPhone": "7049890277",
+                            "pickupAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 MC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "455454"
+                            },
+                            "approvalStatus": "approved",
+                            "billingAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "storeDisplayName": "Vendora Solutions",
+                            "legalBusinessName": "Vendora Solutions",
+                            "registrationNumber": null,
+                            "bankVerificationStatus": "verified"
+                        },
+                        "itemReferences": [
+                            {
+                                "quantity": 1,
+                                "productId": "6b191f573ed44621b226b9c4",
+                                "productSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                "orderItemId": "af8da205-5647-4282-8712-4e3f8a95725a",
+                                "productTitle": "Bogenlite 1 Compartments Wood Eyeglass Holder Stand (Brown)",
+                                "commissionRate": 2,
+                                "serviceSacCode": "998599",
+                                "platformFeeAmount": 9.52,
+                                "platformFeeTaxRate": 18,
+                                "platformFeeTaxAmount": 1.71
+                            }
+                        ],
+                        "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                        "generatedByRole": "super-admin"
+                    },
+                    "created_at": "2026-12-11T09:14:06.508Z",
+                    "updated_at": "2026-12-11T09:14:06.508Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "platform_commission",
+                    "seller_id": "6b18fe93e3446aff42ce0400",
+                    "issuer_type": "platform",
+                    "recipient_type": "seller",
+                    "reference_type": "platform_commission",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "parent_invoice_id": "36d36891-980b-4fca-8e46-0d36017a0610",
+                    "organization_id": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "organization_snapshot": {
+                        "pan": "ABCDE1584Y",
+                        "gstin": "00AAAAA0000A0Z0",
+                        "sellerId": "6b18fe93e3446aff42ce0400",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ABCDE1584Y",
+                            "gstin": "00AAAAA0000A0Z0",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                        "supportPhone": "7049890277",
+                        "pickupAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 MC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "455454"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 KC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "454545"
+                        },
+                        "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Vendora Solutions",
+                        "legalBusinessName": "Vendora Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    }
+                },
+                {
+                    "id": "36d36891-980b-4fca-8e46-0d36017a0610",
+                    "invoice_number": "INV-202612-007437",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b1139fc9b2f5f05ae32fc3d",
+                    "taxable_amount": "476.19",
+                    "tax_amount": "23.81",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "0.00",
+                    "tcs_amount": "0.00",
+                    "total_amount": "500.00",
+                    "currency": "INR",
+                    "tax_mode": "cgst_sgst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": "00AAAAA0000A0Z0",
+                    "place_of_supply": "Andhra Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.423Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "items": [
+                            {
+                                "gstRate": 5,
+                                "hsnCode": "4401",
+                                "storeId": null,
+                                "quantity": 1,
+                                "sellerId": "6b18fe93e3446aff42ce0400",
+                                "lineTotal": 500,
+                                "productId": "6b191f573ed44621b226b9c4",
+                                "taxAmount": 23.81,
+                                "unitPrice": 500,
+                                "variantId": "6b1b9c213e13337f7d33269c",
+                                "cgstAmount": 0,
+                                "igstAmount": 0,
+                                "productSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                "sgstAmount": 0,
+                                "taxBreakup": {
+                                    "gstRate": 5,
+                                    "taxMode": "igst",
+                                    "taxType": "gst",
+                                    "cessRate": 0,
+                                    "lineTotal": 500,
+                                    "productId": "6b191f573ed44621b226b9c4",
+                                    "taxAmount": 23.81,
+                                    "variantId": "6b1b9c213e13337f7d33269c",
+                                    "cessAmount": 0,
+                                    "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                    "gstInclusive": true,
+                                    "pricingLineId": "6b191f573ed44621b226b9c4:6b1b9c213e13337f7d33269c:1",
+                                    "taxableAmount": 476.19,
+                                    "taxPayableAmount": 0,
+                                    "taxIncludedAmount": 23.81,
+                                    "discountedLineTotal": 500,
+                                    "sellerFundedDiscountAmount": 0,
+                                    "customerDiscountedLineTotal": 500,
+                                    "taxableAmountBeforeDiscount": 476.19
+                                },
+                                "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                "orderItemId": "af8da205-5647-4282-8712-4e3f8a95725a",
+                                "totalAmount": 500,
+                                "warehouseId": null,
+                                "productTitle": "Bogenlite 1 Compartments Wood Eyeglass Holder Stand (Brown)",
+                                "taxableAmount": 476.19,
+                                "discountAmount": 0,
+                                "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                                "taxPayableAmount": 0,
+                                "discountFundingType": "marketplace",
+                                "customerDiscountAmount": 0,
+                                "sellerFundedDiscountAmount": 0,
+                                "marketplaceFundedDiscountAmount": 0,
+                                "paymentPartnerFundedDiscountAmount": 0
+                            }
+                        ],
+                        "seller": {
+                            "email": "hiteshvariprajapat0107@gmail.com",
+                            "phone": "7049890277",
+                            "sellerId": "6b18fe93e3446aff42ce0400",
+                            "gstNumber": "00AAAAA0000A0Z0",
+                            "panNumber": "ABCDE1584Y",
+                            "displayName": "Vendora Solutions",
+                            "taxSettings": {
+                                "pan": "ABCDE1584Y",
+                                "gstin": "00AAAAA0000A0Z0",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessName": "Vendora Solutions",
+                            "pickupAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 MC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "455454"
+                            },
+                            "returnAddress": null,
+                            "billingAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "businessAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "legalBusinessName": "Vendora Solutions",
+                            "primaryContactName": "Hiteshvari Prajapat"
+                        },
+                        "amounts": {
+                            "taxMode": "cgst_sgst",
+                            "taxAmount": 23.81,
+                            "cgstAmount": 0,
+                            "igstAmount": 0,
+                            "sgstAmount": 0,
+                            "placeOfSupply": "Andhra Pradesh",
+                            "taxableAmount": 476.19,
+                            "discountAmount": 0,
+                            "grossSalesAmount": 500,
+                            "taxPayableAmount": 0,
+                            "shippingTaxAmount": 0,
+                            "shippingCgstAmount": 0,
+                            "shippingIgstAmount": 0,
+                            "shippingSgstAmount": 0,
+                            "customerFinalAmount": 500,
+                            "deliveryChargeAmount": 0,
+                            "shippingTaxableAmount": 0,
+                            "customerDiscountAmount": 0,
+                            "shippingSettlementNote": "Shipping was collected separately by the platform and is settled to the seller outside this product tax invoice.",
+                            "sellerFundedDiscountAmount": 0,
+                            "thirdPartyContributionAmount": 0,
+                            "customerPaidTowardInvoiceAmount": 500,
+                            "marketplaceFundedDiscountAmount": 0,
+                            "shippingCollectedForSellerAmount": 79,
+                            "paymentPartnerFundedDiscountAmount": 0
+                        },
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "generatedBy": "tax-service",
+                        "invoiceType": "seller_customer",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "orderStatus": "confirmed",
+                        "organization": {
+                            "pan": "ABCDE1584Y",
+                            "gstin": "00AAAAA0000A0Z0",
+                            "sellerId": "6b18fe93e3446aff42ce0400",
+                            "kycStatus": "verified",
+                            "taxSettings": {
+                                "pan": "ABCDE1584Y",
+                                "gstin": "00AAAAA0000A0Z0",
+                                "state": "Madhya Pradesh"
+                            },
+                            "businessType": "individual",
+                            "goLiveStatus": "live",
+                            "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                            "supportPhone": "7049890277",
+                            "pickupAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 MC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "455454"
+                            },
+                            "approvalStatus": "approved",
+                            "billingAddress": {
+                                "city": "iNDORE",
+                                "line1": "228 KC Ratials",
+                                "line2": "Behind of bombay hospital near medanta garden indore",
+                                "state": "Madhya Pradesh",
+                                "country": "India",
+                                "postalCode": "454545"
+                            },
+                            "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                            "payoutSettings": {
+                                "payoutSchedule": "weekly"
+                            },
+                            "invoiceSettings": {
+                                "state": "Madhya Pradesh",
+                                "invoicePrefix": "INV"
+                            },
+                            "storeDisplayName": "Vendora Solutions",
+                            "legalBusinessName": "Vendora Solutions",
+                            "registrationNumber": null,
+                            "bankVerificationStatus": "verified"
+                        },
+                        "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                        "generatedByRole": "super-admin",
+                        "shippingAddress": {
+                            "city": "Pune",
+                            "line1": "Ram mandir",
+                            "line2": "Near Central Market",
+                            "phone": "6265095792",
+                            "state": "Andhra Pradesh",
+                            "country": "India",
+                            "fullName": "Hiteshvari Prajapat",
+                            "postalCode": "560001"
+                        }
+                    },
+                    "created_at": "2026-12-11T09:14:06.423Z",
+                    "updated_at": "2026-12-11T09:14:06.423Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "seller_customer",
+                    "seller_id": "6b18fe93e3446aff42ce0400",
+                    "issuer_type": "seller",
+                    "recipient_type": "buyer",
+                    "reference_type": "seller_order",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "parent_invoice_id": "153f6312-d6b7-4c3a-871e-1bf57eb6c737",
+                    "organization_id": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "organization_snapshot": {
+                        "pan": "ABCDE1584Y",
+                        "gstin": "00AAAAA0000A0Z0",
+                        "sellerId": "6b18fe93e3446aff42ce0400",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ABCDE1584Y",
+                            "gstin": "00AAAAA0000A0Z0",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                        "supportPhone": "7049890277",
+                        "pickupAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 MC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "455454"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 KC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "454545"
+                        },
+                        "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Vendora Solutions",
+                        "legalBusinessName": "Vendora Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    }
+                },
+                {
+                    "id": "1986042a-643f-4d4b-9c99-8f906cf8185f",
+                    "invoice_number": "GST-F-202612-004001",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b1139fc9b2f5f05ae32fc3d",
+                    "taxable_amount": "82.00",
+                    "tax_amount": "14.76",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "14.76",
+                    "tcs_amount": "0.00",
+                    "total_amount": "96.76",
+                    "currency": "INR",
+                    "tax_mode": "igst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": null,
+                    "place_of_supply": "Andhra Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.313Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "amounts": {
+                            "taxAmount": 14.76,
+                            "totalAmount": 96.76,
+                            "taxableAmount": 82,
+                            "taxPayableAmount": 14.76,
+                            "platformFeeTaxRate": 18,
+                            "customerPlatformFeeSacCode": "998599"
+                        },
+                        "lineItems": [
+                            {
+                                "hsnCode": "998599",
+                                "quantity": 1,
+                                "taxAmount": 14.76,
+                                "description": "Marketplace customer platform service fee",
+                                "totalAmount": 96.76,
+                                "taxableAmount": 82
+                            }
+                        ],
+                        "generatedBy": "tax-service",
+                        "invoiceType": "platform_customer_fee",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "generatedByRole": "super-admin",
+                        "shippingAddress": {
+                            "city": "Pune",
+                            "line1": "Ram mandir",
+                            "line2": "Near Central Market",
+                            "phone": "6265095792",
+                            "state": "Andhra Pradesh",
+                            "country": "India",
+                            "fullName": "Hiteshvari Prajapat",
+                            "postalCode": "560001"
+                        }
+                    },
+                    "created_at": "2026-12-11T09:14:06.313Z",
+                    "updated_at": "2026-12-11T09:14:06.313Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "platform_customer_fee",
+                    "seller_id": null,
+                    "issuer_type": "platform",
+                    "recipient_type": "buyer",
+                    "reference_type": "platform_customer_fee",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "parent_invoice_id": "153f6312-d6b7-4c3a-871e-1bf57eb6c737",
+                    "organization_id": null,
+                    "organization_snapshot": {}
+                },
+                {
+                    "id": "153f6312-d6b7-4c3a-871e-1bf57eb6c737",
+                    "invoice_number": "GST-202612-004012",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "buyer_id": "6b1139fc9b2f5f05ae32fc3d",
+                    "taxable_amount": "1238.05",
+                    "tax_amount": "160.95",
+                    "cgst_amount": "0.00",
+                    "sgst_amount": "0.00",
+                    "igst_amount": "160.94",
+                    "tcs_amount": "0.00",
+                    "total_amount": "1653.76",
+                    "currency": "INR",
+                    "tax_mode": "igst",
+                    "gstin_marketplace": "03ABSCS6733Q1ZH",
+                    "gstin_seller": null,
+                    "place_of_supply": "Andhra Pradesh",
+                    "issued_at": "2026-12-11T09:14:06.242Z",
+                    "metadata": {
+                        "buyer": {
+                            "email": "hiteshvari28@gmail.com",
+                            "phone": "+916269115002",
+                            "buyerId": "6b1139fc9b2f5f05ae32fc3d",
+                            "profile": {
+                                "lastName": "Prajapat",
+                                "firstName": "Hiteshvari"
+                            },
+                            "fullName": "Hiteshvari Prajapat",
+                            "shippingAddress": {
+                                "city": "Pune",
+                                "line1": "Ram mandir",
+                                "line2": "Near Central Market",
+                                "phone": "6265095792",
+                                "state": "Andhra Pradesh",
+                                "country": "India",
+                                "fullName": "Hiteshvari Prajapat",
+                                "postalCode": "560001"
+                            }
+                        },
+                        "items": [
+                            {
+                                "gstRate": 5,
+                                "hsnCode": "4401",
+                                "storeId": null,
+                                "quantity": 1,
+                                "sellerId": "6b18fe93e3446aff42ce0400",
+                                "lineTotal": 500,
+                                "productId": "6b191f573ed44621b226b9c4",
+                                "taxAmount": 23.81,
+                                "unitPrice": 500,
+                                "variantId": "6b1b9c213e13337f7d33269c",
+                                "cgstAmount": 0,
+                                "igstAmount": 0,
+                                "productSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                "sgstAmount": 0,
+                                "taxBreakup": {
+                                    "gstRate": 5,
+                                    "taxMode": "igst",
+                                    "taxType": "gst",
+                                    "cessRate": 0,
+                                    "lineTotal": 500,
+                                    "productId": "6b191f573ed44621b226b9c4",
+                                    "taxAmount": 23.81,
+                                    "variantId": "6b1b9c213e13337f7d33269c",
+                                    "cessAmount": 0,
+                                    "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                    "gstInclusive": true,
+                                    "pricingLineId": "6b191f573ed44621b226b9c4:6b1b9c213e13337f7d33269c:1",
+                                    "taxableAmount": 476.19,
+                                    "taxPayableAmount": 0,
+                                    "taxIncludedAmount": 23.81,
+                                    "discountedLineTotal": 500,
+                                    "sellerFundedDiscountAmount": 0,
+                                    "customerDiscountedLineTotal": 500,
+                                    "taxableAmountBeforeDiscount": 476.19
+                                },
+                                "variantSku": "SKU-5F457A6F064B45F191A025CEA8B38238",
+                                "orderItemId": "af8da205-5647-4282-8712-4e3f8a95725a",
+                                "totalAmount": 500,
+                                "warehouseId": null,
+                                "productTitle": "Bogenlite 1 Compartments Wood Eyeglass Holder Stand (Brown)",
+                                "taxableAmount": 476.19,
+                                "discountAmount": 0,
+                                "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                                "taxPayableAmount": 0,
+                                "discountFundingType": "marketplace",
+                                "customerDiscountAmount": 0,
+                                "sellerFundedDiscountAmount": 0,
+                                "marketplaceFundedDiscountAmount": 0,
+                                "paymentPartnerFundedDiscountAmount": 0
+                            },
+                            {
+                                "gstRate": 18,
+                                "hsnCode": "4203",
+                                "storeId": null,
+                                "quantity": 1,
+                                "sellerId": "6b113a059b2f5f05ae32fc73",
+                                "lineTotal": 899,
+                                "productId": "6b115e50ac8fd3232357c412",
+                                "taxAmount": 137.14,
+                                "unitPrice": 899,
+                                "variantId": "6b1ba01b3e13337f7d336294",
+                                "cgstAmount": 0,
+                                "igstAmount": 0,
+                                "productSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                "sgstAmount": 0,
+                                "taxBreakup": {
+                                    "gstRate": 18,
+                                    "taxMode": "igst",
+                                    "taxType": "gst",
+                                    "cessRate": 0,
+                                    "lineTotal": 899,
+                                    "productId": "6b115e50ac8fd3232357c412",
+                                    "taxAmount": 137.13,
+                                    "variantId": "6b1ba01b3e13337f7d336294",
+                                    "cessAmount": 0.01,
+                                    "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                    "gstInclusive": true,
+                                    "pricingLineId": "6b115e50ac8fd3232357c412:6b1ba01b3e13337f7d336294:0",
+                                    "taxableAmount": 761.86,
+                                    "taxPayableAmount": 0,
+                                    "taxIncludedAmount": 137.14,
+                                    "discountedLineTotal": 899,
+                                    "sellerFundedDiscountAmount": 0,
+                                    "customerDiscountedLineTotal": 899,
+                                    "taxableAmountBeforeDiscount": 761.86
+                                },
+                                "variantSku": "SKU-590D971DD7D84EA585065854BDC13839",
+                                "orderItemId": "bac1b126-3d6c-48ed-9b99-93870633da29",
+                                "totalAmount": 899,
+                                "warehouseId": null,
+                                "productTitle": "TOONYPORT Girls Woven Round Neck Pink Sweater",
+                                "taxableAmount": 761.86,
+                                "discountAmount": 0,
+                                "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                                "taxPayableAmount": 0,
+                                "discountFundingType": "marketplace",
+                                "customerDiscountAmount": 0,
+                                "sellerFundedDiscountAmount": 0,
+                                "marketplaceFundedDiscountAmount": 0,
+                                "paymentPartnerFundedDiscountAmount": 0
+                            }
+                        ],
+                        "amounts": {
+                            "discountAmount": 0,
+                            "codChargeAmount": 0,
+                            "grossSalesAmount": 1399,
+                            "finalPayableAmount": 1653.76,
+                            "discountFundingType": "marketplace",
+                            "deliveryChargeAmount": 158,
+                            "productTaxableAmount": 1238.05,
+                            "shippingChargeAmount": 158,
+                            "walletDiscountAmount": 0,
+                            "sellerPlatformFeeAmount": 24.76,
+                            "customerPlatformFeeAmount": 82,
+                            "sellerOrganizationDetails": [
+                                {
+                                    "pan": "ABCDE1584Y",
+                                    "gstin": "00AAAAA0000A0Z0",
+                                    "sellerId": "6b18fe93e3446aff42ce0400",
+                                    "kycStatus": "verified",
+                                    "taxSettings": {
+                                        "pan": "ABCDE1584Y",
+                                        "gstin": "00AAAAA0000A0Z0",
+                                        "state": "Madhya Pradesh"
+                                    },
+                                    "businessType": "individual",
+                                    "goLiveStatus": "live",
+                                    "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                                    "supportPhone": "7049890277",
+                                    "pickupAddress": {
+                                        "city": "iNDORE",
+                                        "line1": "228 MC Ratials",
+                                        "line2": "Behind of bombay hospital near medanta garden indore",
+                                        "state": "Madhya Pradesh",
+                                        "country": "India",
+                                        "postalCode": "455454"
+                                    },
+                                    "approvalStatus": "approved",
+                                    "billingAddress": {
+                                        "city": "iNDORE",
+                                        "line1": "228 KC Ratials",
+                                        "line2": "Behind of bombay hospital near medanta garden indore",
+                                        "state": "Madhya Pradesh",
+                                        "country": "India",
+                                        "postalCode": "454545"
+                                    },
+                                    "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                                    "payoutSettings": {
+                                        "payoutSchedule": "weekly"
+                                    },
+                                    "invoiceSettings": {
+                                        "state": "Madhya Pradesh",
+                                        "invoicePrefix": "INV"
+                                    },
+                                    "storeDisplayName": "Vendora Solutions",
+                                    "legalBusinessName": "Vendora Solutions",
+                                    "registrationNumber": null,
+                                    "bankVerificationStatus": "verified"
+                                },
+                                {
+                                    "pan": "ALPPU9254J",
+                                    "gstin": "23AABCD3982G1ZT",
+                                    "sellerId": "6b113a059b2f5f05ae32fc73",
+                                    "kycStatus": "verified",
+                                    "taxSettings": {
+                                        "pan": "ALPPU9254J",
+                                        "gstin": "23AABCD3982G1ZT",
+                                        "state": "Madhya Pradesh"
+                                    },
+                                    "businessType": "individual",
+                                    "goLiveStatus": "live",
+                                    "supportEmail": "aditiu.202@gmail.com",
+                                    "supportPhone": "7879057767",
+                                    "pickupAddress": {
+                                        "city": "Indore",
+                                        "line1": "Bapat Square",
+                                        "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                        "state": "Madhya Pradesh",
+                                        "country": "India",
+                                        "postalCode": "452010"
+                                    },
+                                    "approvalStatus": "approved",
+                                    "billingAddress": {
+                                        "city": "Indore",
+                                        "line1": "Shop No. 12, Main Market Road",
+                                        "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                                        "state": "Madhya Pradesh",
+                                        "country": "India",
+                                        "postalCode": "500001"
+                                    },
+                                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                                    "payoutSettings": {
+                                        "payoutSchedule": "weekly"
+                                    },
+                                    "invoiceSettings": {
+                                        "state": "Madhya Pradesh",
+                                        "invoicePrefix": "INV"
+                                    },
+                                    "storeDisplayName": "Aditi Retail Solutions",
+                                    "legalBusinessName": "Aditi Retail Solutions",
+                                    "registrationNumber": null,
+                                    "bankVerificationStatus": "verified"
+                                }
+                            ],
+                            "sellerFundedDiscountAmount": 0,
+                            "customerPlatformFeeTaxAmount": 14.76,
+                            "marketplaceFundedDiscountAmount": 0,
+                            "paymentPartnerFundedDiscountAmount": 0
+                        },
+                        "generatedBy": "tax-service",
+                        "invoiceType": "order_customer",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "orderStatus": "confirmed",
+                        "generatedByRole": "super-admin",
+                        "shippingAddress": {
+                            "city": "Pune",
+                            "line1": "Ram mandir",
+                            "line2": "Near Central Market",
+                            "phone": "6265095792",
+                            "state": "Andhra Pradesh",
+                            "country": "India",
+                            "fullName": "Hiteshvari Prajapat",
+                            "postalCode": "560001"
+                        }
+                    },
+                    "created_at": "2026-12-11T09:14:06.242Z",
+                    "updated_at": "2026-12-11T09:14:06.242Z",
+                    "created_by": "tax-service",
+                    "updated_by": "tax-service",
+                    "invoice_type": "order_customer",
+                    "seller_id": null,
+                    "issuer_type": "platform",
+                    "recipient_type": "buyer",
+                    "reference_type": "order",
+                    "reference_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "parent_invoice_id": null,
+                    "organization_id": null,
+                    "organization_snapshot": {}
+                }
+            ],
+            "shipments": [
+                {
+                    "id": "3ec25479-14b9-4731-8f56-7d3899eeca03",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "seller_id": "6b113a059b2f5f05ae32fc73",
+                    "organization_id": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "provider": "manual",
+                    "courier_name": "manual",
+                    "awb_number": null,
+                    "tracking_number": null,
+                    "status": "initiated",
+                    "shipping_mode": "standard",
+                    "cod": false,
+                    "package_snapshot": {},
+                    "pickup_address_snapshot": {},
+                    "ship_to_snapshot": {
+                        "city": "Pune",
+                        "line1": "Ram mandir",
+                        "line2": "Near Central Market",
+                        "phone": "6265095792",
+                        "state": "Andhra Pradesh",
+                        "country": "India",
+                        "fullName": "Hiteshvari Prajapat",
+                        "postalCode": "560001"
+                    },
+                    "rate_snapshot": {},
+                    "label_data": {
+                        "type": "packing_box_label",
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "barcodeValue": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6"
+                    },
+                    "manifest_id": null,
+                    "delivery_exception": null,
+                    "expected_delivery_at": null,
+                    "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "created_at": "2026-12-11T09:14:05.673Z",
+                    "updated_at": "2026-12-11T09:14:05.673Z",
+                    "deal_id": null,
+                    "fulfillment_model": null,
+                    "shipment_type": "forward",
+                    "direction": "forward",
+                    "return_id": null,
+                    "tracking_url": null,
+                    "shipped_at": null,
+                    "delivered_at": null,
+                    "order_number": "ORD-261211-6YHUMO11",
+                    "buyer": {
+                        "id": "6b1139fc9b2f5f05ae32fc3d",
+                        "displayName": "Hiteshvari Prajapat",
+                        "fullName": "Hiteshvari Prajapat",
+                        "phone": "+916269115002",
+                        "firstName": "Hiteshvari",
+                        "lastName": "Prajapat",
+                        "businessName": null,
+                        "email": "hiteshvari28@gmail.com",
+                        "role": "buyer",
+                        "profile": {
+                            "firstName": "Hiteshvari",
+                            "lastName": "Prajapat"
+                        },
+                        "accountStatus": "active",
+                        "ownerSellerId": null,
+                        "parentSellerId": null,
+                        "sellerProfile": {
+                            "displayName": null,
+                            "businessName": null,
+                            "legalBusinessName": null,
+                            "supportEmail": null,
+                            "supportPhone": null,
+                            "kycStatus": null,
+                            "bankVerificationStatus": null,
+                            "goLiveStatus": null
+                        }
+                    },
+                    "seller": {
+                        "displayName": "Aditi Upadhyay",
+                        "businessName": "Aditi Retail Solutions",
+                        "supportEmail": "aditiu.202@gmail.com",
+                        "supportPhone": "7879057767"
+                    },
+                    "trackingEvents": [
+                        {
+                            "id": "ce40e1c0-340b-4cd6-a396-10a827e1c6d0",
+                            "shipment_id": "3ec25479-14b9-4731-8f56-7d3899eeca03",
+                            "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                            "status": "initiated",
+                            "event_time": "2026-12-11T09:14:05.673Z",
+                            "location": null,
+                            "note": "Shipment created for order payment_captured",
+                            "source": "order_status_sync",
+                            "created_at": "2026-12-11T09:14:05.672Z",
+                            "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6:initiated"
+                        }
+                    ],
+                    "sellerId": "6b113a059b2f5f05ae32fc73",
+                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "orderItemIds": [
+                        "bac1b126-3d6c-48ed-9b99-93870633da29"
+                    ]
+                },
+                {
+                    "id": "176915db-9677-4cdd-abe2-e46dfc734164",
+                    "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                    "seller_id": "6b18fe93e3446aff42ce0400",
+                    "organization_id": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "provider": "manual",
+                    "courier_name": "manual",
+                    "awb_number": null,
+                    "tracking_number": null,
+                    "status": "initiated",
+                    "shipping_mode": "standard",
+                    "cod": false,
+                    "package_snapshot": {},
+                    "pickup_address_snapshot": {},
+                    "ship_to_snapshot": {
+                        "city": "Pune",
+                        "line1": "Ram mandir",
+                        "line2": "Near Central Market",
+                        "phone": "6265095792",
+                        "state": "Andhra Pradesh",
+                        "country": "India",
+                        "fullName": "Hiteshvari Prajapat",
+                        "postalCode": "560001"
+                    },
+                    "rate_snapshot": {},
+                    "label_data": {
+                        "type": "packing_box_label",
+                        "orderId": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "orderNumber": "ORD-261211-6YHUMO11",
+                        "barcodeValue": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0"
+                    },
+                    "manifest_id": null,
+                    "delivery_exception": null,
+                    "expected_delivery_at": null,
+                    "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "created_at": "2026-12-11T09:14:05.668Z",
+                    "updated_at": "2026-12-11T09:14:05.668Z",
+                    "deal_id": null,
+                    "fulfillment_model": null,
+                    "shipment_type": "forward",
+                    "direction": "forward",
+                    "return_id": null,
+                    "tracking_url": null,
+                    "shipped_at": null,
+                    "delivered_at": null,
+                    "order_number": "ORD-261211-6YHUMO11",
+                    "buyer": {
+                        "id": "6b1139fc9b2f5f05ae32fc3d",
+                        "displayName": "Hiteshvari Prajapat",
+                        "fullName": "Hiteshvari Prajapat",
+                        "phone": "+916269115002",
+                        "firstName": "Hiteshvari",
+                        "lastName": "Prajapat",
+                        "businessName": null,
+                        "email": "hiteshvari28@gmail.com",
+                        "role": "buyer",
+                        "profile": {
+                            "firstName": "Hiteshvari",
+                            "lastName": "Prajapat"
+                        },
+                        "accountStatus": "active",
+                        "ownerSellerId": null,
+                        "parentSellerId": null,
+                        "sellerProfile": {
+                            "displayName": null,
+                            "businessName": null,
+                            "legalBusinessName": null,
+                            "supportEmail": null,
+                            "supportPhone": null,
+                            "kycStatus": null,
+                            "bankVerificationStatus": null,
+                            "goLiveStatus": null
+                        }
+                    },
+                    "seller": {
+                        "displayName": "Hiteshvari Prajapat",
+                        "businessName": "Vendora Solutions",
+                        "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                        "supportPhone": "7049890277"
+                    },
+                    "trackingEvents": [
+                        {
+                            "id": "3ac201b8-29e3-41ba-9435-dd7ad3307ceb",
+                            "shipment_id": "176915db-9677-4cdd-abe2-e46dfc734164",
+                            "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                            "status": "initiated",
+                            "event_time": "2026-12-11T09:14:05.668Z",
+                            "location": null,
+                            "note": "Shipment created for order payment_captured",
+                            "source": "order_status_sync",
+                            "created_at": "2026-12-11T09:14:05.665Z",
+                            "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0:initiated"
+                        }
+                    ],
+                    "sellerId": "6b18fe93e3446aff42ce0400",
+                    "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "orderItemIds": [
+                        "af8da205-5647-4282-8712-4e3f8a95725a"
+                    ]
+                }
+            ],
+            "sellerFulfillmentGroups": [
+                {
+                    "sellerId": "6b18fe93e3446aff42ce0400",
+                    "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                    "sellerName": "Vendora Solutions",
+                    "organizationSnapshot": {
+                        "pan": "ABCDE1584Y",
+                        "gstin": "00AAAAA0000A0Z0",
+                        "sellerId": "6b18fe93e3446aff42ce0400",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ABCDE1584Y",
+                            "gstin": "00AAAAA0000A0Z0",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "hiteshvariprajapat0107@gmail.com",
+                        "supportPhone": "7049890277",
+                        "pickupAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 MC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "455454"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "iNDORE",
+                            "line1": "228 KC Ratials",
+                            "line2": "Behind of bombay hospital near medanta garden indore",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "454545"
+                        },
+                        "organizationId": "9340f952-863b-4f65-8d66-a72d2ecbd5c0",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Vendora Solutions",
+                        "legalBusinessName": "Vendora Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    },
+                    "itemIds": [
+                        "af8da205-5647-4282-8712-4e3f8a95725a"
+                    ],
+                    "orderItemIds": [
+                        "af8da205-5647-4282-8712-4e3f8a95725a"
+                    ],
+                    "shipmentIds": [
+                        "176915db-9677-4cdd-abe2-e46dfc734164"
+                    ],
+                    "itemCount": 1,
+                    "quantity": 1,
+                    "deliveryStatus": "initiated",
+                    "shipmentStatus": "initiated",
+                    "expectedDeliveryAt": null,
+                    "latestTrackingEvent": {
+                        "id": "3ac201b8-29e3-41ba-9435-dd7ad3307ceb",
+                        "shipment_id": "176915db-9677-4cdd-abe2-e46dfc734164",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "status": "initiated",
+                        "event_time": "2026-12-11T09:14:05.668Z",
+                        "location": null,
+                        "note": "Shipment created for order payment_captured",
+                        "source": "order_status_sync",
+                        "created_at": "2026-12-11T09:14:05.665Z",
+                        "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b18fe93e3446aff42ce0400:9340f952-863b-4f65-8d66-a72d2ecbd5c0:initiated"
+                    },
+                    "returnLifecycle": {
+                        "status": null,
+                        "paymentStatus": "captured",
+                        "refundedAmount": 0,
+                        "returnedQuantity": 0,
+                        "openReturnCount": 0,
+                        "completedReturnCount": 0,
+                        "returnIds": [],
+                        "updatedAt": null
+                    }
+                },
+                {
+                    "sellerId": "6b113a059b2f5f05ae32fc73",
+                    "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                    "sellerName": "Aditi Retail Solutions",
+                    "organizationSnapshot": {
+                        "pan": "ALPPU9254J",
+                        "gstin": "23AABCD3982G1ZT",
+                        "sellerId": "6b113a059b2f5f05ae32fc73",
+                        "kycStatus": "verified",
+                        "taxSettings": {
+                            "pan": "ALPPU9254J",
+                            "gstin": "23AABCD3982G1ZT",
+                            "state": "Madhya Pradesh"
+                        },
+                        "businessType": "individual",
+                        "goLiveStatus": "live",
+                        "supportEmail": "aditiu.202@gmail.com",
+                        "supportPhone": "7879057767",
+                        "pickupAddress": {
+                            "city": "Indore",
+                            "line1": "Bapat Square",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "452010"
+                        },
+                        "approvalStatus": "approved",
+                        "billingAddress": {
+                            "city": "Indore",
+                            "line1": "Shop No. 12, Main Market Road",
+                            "line2": "Pandit Dindayal Upadhyay Nagar, Sukhliya",
+                            "state": "Madhya Pradesh",
+                            "country": "India",
+                            "postalCode": "500001"
+                        },
+                        "organizationId": "30e7c343-8a4c-480a-87fb-35593cea85e6",
+                        "payoutSettings": {
+                            "payoutSchedule": "weekly"
+                        },
+                        "invoiceSettings": {
+                            "state": "Madhya Pradesh",
+                            "invoicePrefix": "INV"
+                        },
+                        "storeDisplayName": "Aditi Retail Solutions",
+                        "legalBusinessName": "Aditi Retail Solutions",
+                        "registrationNumber": null,
+                        "bankVerificationStatus": "verified"
+                    },
+                    "itemIds": [
+                        "bac1b126-3d6c-48ed-9b99-93870633da29"
+                    ],
+                    "orderItemIds": [
+                        "bac1b126-3d6c-48ed-9b99-93870633da29"
+                    ],
+                    "shipmentIds": [
+                        "3ec25479-14b9-4731-8f56-7d3899eeca03"
+                    ],
+                    "itemCount": 1,
+                    "quantity": 1,
+                    "deliveryStatus": "initiated",
+                    "shipmentStatus": "initiated",
+                    "expectedDeliveryAt": null,
+                    "latestTrackingEvent": {
+                        "id": "ce40e1c0-340b-4cd6-a396-10a827e1c6d0",
+                        "shipment_id": "3ec25479-14b9-4731-8f56-7d3899eeca03",
+                        "order_id": "eb6b991a-f42c-4ac6-9d0f-c485fe2f236a",
+                        "status": "initiated",
+                        "event_time": "2026-12-11T09:14:05.673Z",
+                        "location": null,
+                        "note": "Shipment created for order payment_captured",
+                        "source": "order_status_sync",
+                        "created_at": "2026-12-11T09:14:05.672Z",
+                        "idempotency_key": "order-shipment:eb6b991a-f42c-4ac6-9d0f-c485fe2f236a:6b113a059b2f5f05ae32fc73:30e7c343-8a4c-480a-87fb-35593cea85e6:initiated"
+                    },
+                    "returnLifecycle": {
+                        "status": null,
+                        "paymentStatus": "captured",
+                        "refundedAmount": 0,
+                        "returnedQuantity": 0,
+                        "openReturnCount": 0,
+                        "completedReturnCount": 0,
+                        "returnIds": [],
+                        "updatedAt": null
+                    }
+                }
+            ],
+            "cancellations": [],
+            "returns": []
+        },
+        "display_status": "confirmed",
+        "shipment_status": "initiated",
+        "shipmentStatus": "initiated"
+    },
+    "message": "Order details fetched successfully"
+}

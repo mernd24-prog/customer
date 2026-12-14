@@ -330,11 +330,25 @@ export const normalizeOrderSearchText = (value = "") =>
     .replace(/[^a-z0-9]+/g, "");
 export const getOrderRelations = (order) => order?.relations || {};
 export const getPaymentMethod = (order) => {
-  const payment = getOrderRelations(order).payments?.[0];
+  const relatedPayments = getOrderRelations(order).payments;
+  const orderPayments = order?.payments;
+  const payments = Array.isArray(relatedPayments) && relatedPayments.length > 0
+    ? relatedPayments
+    : Array.isArray(orderPayments) && orderPayments.length > 0
+      ? orderPayments
+      : [];
+  const payment = payments.find((record) =>
+    record?.provider || record?.method || record?.payment_method || record?.paymentMethod,
+  );
   return (
     payment?.provider ||
+    payment?.method ||
+    payment?.payment_method ||
+    payment?.paymentMethod ||
     order?.payment_provider ||
     order?.paymentProvider ||
+    order?.payment_method ||
+    order?.paymentMethod ||
     "N/A"
   );
 };

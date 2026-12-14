@@ -25,6 +25,7 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
     confirmClassName = "",
     maxWidth = "max-w-md",
     modalClassName = "",
+    dense = false,
   }) {
     const { present, exiting } = useAnimatedPresence(open);
 
@@ -38,9 +39,9 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
         exiting={exiting}
         onClose={onCancel}
         maxWidth={`w-[calc(100vw-24px)] ${maxWidth}`}
-        className={`max-h-[calc(100dvh-24px)] overflow-y-auto ${modalClassName}`}
+        className={`${dense ? "max-h-[calc(100dvh-16px)]" : "max-h-[calc(100dvh-24px)]"} overflow-y-auto ${modalClassName}`}
       >
-        <div className="px-4 py-5 sm:px-6 sm:py-6">
+        <div className={dense ? "px-3 py-3 sm:px-5 sm:py-5" : "px-4 py-5 sm:px-6 sm:py-6"}>
           <div className="flex min-w-0 items-start gap-3 sm:gap-4">
             {Boolean(imageUrl) && (
               <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden shadow-sm sm:h-16 sm:w-16">
@@ -59,7 +60,7 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 {Icon && (
                   <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${iconBgClassName}`}
+                    className={`flex ${dense ? "size-9 sm:size-10" : "size-10"} shrink-0 items-center justify-center rounded-lg ${iconBgClassName}`}
                   >
                     <Icon
                       size={iconSize}
@@ -70,13 +71,13 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
                   </span>
                 )}
 
-                <h2 className="min-w-0 break-words text-[16px] font-bold leading-tight text-[#1B1D60] sm:text-[20px]">
+                <h2 className={`min-w-0 break-words font-bold leading-tight text-[#1B1D60] ${dense ? "text-[15px] sm:text-[20px]" : "text-[16px] sm:text-[20px]"}`}>
                   {title}
                 </h2>
               </div>
 
               {description && (
-                <div className="mt-2.5 whitespace-pre-line break-words text-[13px] leading-[1.5] text-[#1B1D60] sm:mt-3 sm:text-[15px]">
+                <div className={`whitespace-pre-line break-words leading-[1.45] text-[#1B1D60] ${dense ? "mt-2 text-xs sm:mt-3 sm:text-[15px]" : "mt-2.5 text-[13px] sm:mt-3 sm:text-[15px]"}`}>
                   {description}
                 </div>
               )}
@@ -84,12 +85,12 @@ import { useAnimatedPresence } from "../../../hooks/useAnimatedPresence";
           </div>
 
           {children && (
-            <div className="mt-4 min-w-0">
+            <div className={`${dense ? "mt-3 sm:mt-4" : "mt-4"} min-w-0`}>
               {children}
             </div>
           )}
 
-          <div className=" mt-5 flex flex-col-reverse gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+          <div className={`flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end ${dense ? "mt-3 gap-2 sm:mt-5 sm:gap-3" : "mt-5 gap-2.5 sm:mt-6 sm:gap-3"}`}>
             {cancelLabel && (
               <GoldOutlineButton
                  size="sm"

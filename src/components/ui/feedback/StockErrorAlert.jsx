@@ -1,4 +1,5 @@
 import { GoldOutlineButton } from "../button/buttonSpecialized";
+import { DynamicButton } from "../button/button";
 
 export default function StockErrorAlert({
   title,
@@ -62,13 +63,13 @@ export default function StockErrorAlert({
                         </span>
                       )}
                       {onItemClick ? (
-                        <button
-                          type="button"
+                        <DynamicButton
+                          variant="link"
                           onClick={() => onItemClick(item)}
-                          className="block min-w-0 max-w-full flex-1 truncate text-left font-semibold text-[#1B1D60] hover:text-red-700 hover:underline focus-visible:outline-none focus-visible:underline"
+                          className="block min-w-0 max-w-full flex-1 truncate !text-left !font-semibold !text-red-700 hover:!text-red-700 focus-visible:outline-none focus-visible:underline"
                         >
                           {itemName}
-                        </button>
+                        </DynamicButton>
                       ) : (
                         <span className="block min-w-0 max-w-full flex-1 truncate font-semibold text-[#1B1D60]">
                           {itemName}

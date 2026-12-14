@@ -28,6 +28,70 @@ export function OrderTimeline({
   formatMoney,
   isCodOrder,
 }) {
+  const shipmentFailure = useMemo(() => {
+    const failedStatuses = new Set([
+      "failed",
+      "delivery_failed",
+      "failed_delivery",
+      "shipment_failed",
+      "undeliverable",
+    ]);
+    const failureEvent = (events || []).find((event) =>
+      failedStatuses.has(
+        String(event?.status || event?.to_status || event?.toStatus || "")
+          .trim()
+          .toLowerCase(),
+      ),
+    );
+    const shipmentStatus = String(
+      shipment?.status || shipment?.shipmentStatus || shipment?.deliveryStatus || "",
+    ).toLowerCase();
+    const itemFailed = (group?.items || []).some((item) =>
+      failedStatuses.has(
+        String(item?.delivery_status || item?.deliveryStatus || item?.effective_status || "").toLowerCase(),
+      ),
+    );
+    if (!failureEvent && !failedStatuses.has(shipmentStatus) && !itemFailed) return null;
+
+    const explicitSellerNote =
+      failureEvent?.sellerNote ||
+      failureEvent?.seller_note ||
+      failureEvent?.metadata?.sellerNote ||
+      failureEvent?.metadata?.seller_note ||
+      (String(failureEvent?.source || "").toLowerCase() === "seller_panel"
+        ? failureEvent?.note || failureEvent?.location
+        : "") ||
+      shipment?.sellerNote ||
+      shipment?.seller_note ||
+      shipment?.metadata?.sellerNote ||
+      shipment?.metadata?.seller_note ||
+      (group?.items || []).map((item) => item?.sellerNote || item?.seller_note).find(Boolean);
+    const rawReason =
+      explicitSellerNote ||
+      failureEvent?.metadata?.failureReason ||
+      failureEvent?.metadata?.reason ||
+      failureEvent?.failureReason ||
+      failureEvent?.failure_reason ||
+      failureEvent?.reason ||
+      failureEvent?.note ||
+      failureEvent?.location ||
+      shipment?.failureReason ||
+      shipment?.failure_reason ||
+      shipment?.failureNote ||
+      shipment?.failure_note ||
+      shipment?.reason ||
+      (group?.items || []).map((item) => item?.failureReason || item?.failure_reason || item?.delivery_note || item?.deliveryNote).find(Boolean) ||
+      "";
+    const reason = String(rawReason).trim();
+    return {
+      time: failureEvent?.event_time || failureEvent?.created_at || null,
+      label: explicitSellerNote ? "Seller note" : "Delivery update",
+      reason: reason
+        ? reason
+        : "The delivery could not be completed. Contact support for the latest update.",
+    };
+  }, [events, group, shipment]);
+
   const stepsToRender = useMemo(() => {
     if (isCancelled || isReturned) {
       if (isCancelled) {
@@ -180,14 +244,31 @@ export function OrderTimeline({
   }
 
   // Regular order tracking timeline
+  const regularSteps = shipmentFailure
+    ? [
+        ...TIMELINE_STEPS.filter(
+          (step) => currentRank >= STATUS_RANK[step.status],
+        ),
+        { status: "delivery_failed", label: "Delivery Failed" },
+      ]
+    : TIMELINE_STEPS;
+
   return (
+    <div className="min-w-0">
     <div className="flex min-w-0 flex-col md:flex-row md:items-start md:justify-center">
-      {TIMELINE_STEPS.map((step, stepIndex) => {
+      {regularSteps.map((step, stepIndex) => {
+        const isFailureStep = step.status === "delivery_failed";
         const stepRank = STATUS_RANK[step.status];
-        const isCompleted = currentRank >= stepRank;
+        const isCompleted = isFailureStep || currentRank >= stepRank;
 
         const matchingEvent = isCompleted
-          ? events?.find(
+          ? isFailureStep
+            ? events?.find((event) =>
+                ["failed", "delivery_failed", "failed_delivery", "shipment_failed", "undeliverable"].includes(
+                  String(event?.status || event?.to_status || event?.toStatus || "").toLowerCase(),
+                ),
+              )
+            : events?.find(
               (e) =>
                 e.status === step.status ||
                 e.to_status === step.status ||
@@ -236,19 +317,24 @@ export function OrderTimeline({
         const showExpected =
           !isCompleted && isExpectedDelivery && expectedDelivery;
 
-        const isNextStepCompleted =
-          stepIndex < TIMELINE_STEPS.length - 1 &&
-          currentRank >=
-            STATUS_RANK[TIMELINE_STEPS[stepIndex + 1].status];
+        const nextStep = regularSteps[stepIndex + 1];
+        const isNextFailed = nextStep?.status === "delivery_failed";
+        const isNextStepCompleted = Boolean(
+          nextStep &&
+            (nextStep.status === "delivery_failed" ||
+              currentRank >= STATUS_RANK[nextStep.status]),
+        );
 
-        const isLast = stepIndex === TIMELINE_STEPS.length - 1;
+        const isLast = stepIndex === regularSteps.length - 1;
         const lineDelay = `${stepIndex * 0.35}s`;
         const ballDelay = `${stepIndex * 0.35}s`;
 
         const isCurrentActive =
           isCompleted && (!isNextStepCompleted || isLast);
 
-        let fallbackTime = shipment?.updated_at;
+        let fallbackTime = isFailureStep
+          ? shipmentFailure?.time
+          : shipment?.updated_at;
 
         if (step.status === "confirmed") {
           fallbackTime =
@@ -271,19 +357,23 @@ export function OrderTimeline({
 
             {!isLast && isCompleted && isNextStepCompleted && (
               <span
-                className="absolute left-[7px] top-[10px] bottom-[-14px] z-0 w-[2px] origin-top animate-timeline-line bg-[#26A541] md:bottom-auto md:left-1/2 md:right-[-50%] md:top-[7px] md:h-[2px] md:w-auto md:origin-left"
+                className={`absolute left-[7px] top-[10px] bottom-[-14px] z-0 w-[2px] origin-top animate-timeline-line md:bottom-auto md:left-1/2 md:right-[-50%] md:top-[7px] md:h-[2px] md:w-auto md:origin-left ${isNextFailed ? "bg-red-500" : "bg-[#26A541]"}`}
                 style={{ animationDelay: lineDelay }}
               />
             )}
 
             {isCompleted ? (
               <span
-                className={`absolute left-0 top-0.5 z-10 flex h-4 w-4 items-center justify-center rounded-full animate-ball-fill-green ${
-                  isCurrentActive ? "animate-timeline-pulse" : ""
+                className={`absolute left-0 top-0.5 z-10 flex h-4 w-4 items-center justify-center rounded-full ${isFailureStep ? "bg-red-600 text-white" : "animate-ball-fill-green"} ${
+                  isFailureStep
+                    ? "animate-timeline-pulse-red"
+                    : isCurrentActive
+                      ? "animate-timeline-pulse"
+                      : ""
                 } md:left-1/2 md:top-0 md:-translate-x-1/2`}
                 style={{ animationDelay: ballDelay }}
               >
-                <Check className="h-2.5 w-2.5 stroke-[3] text-current" />
+                {isFailureStep ? <AlertTriangle className="h-2.5 w-2.5 stroke-[3] text-current" /> : <Check className="h-2.5 w-2.5 stroke-[3] text-current" />}
               </span>
             ) : (
               <span className="absolute left-0 top-0.5 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-[#D7D7D7] bg-[#F5F5F5] md:left-1/2 md:top-0 md:-translate-x-1/2">
@@ -294,7 +384,7 @@ export function OrderTimeline({
             <div className="min-w-0 md:px-2">
               <p
                 className={`text-sm font-semibold md:text-center ${
-                  isCompleted ? "text-[#2E2E2E]" : "text-[#6F7480]"
+                  isFailureStep ? "text-red-700" : isCompleted ? "text-[#2E2E2E]" : "text-[#6F7480]"
                 }`}
               >
                 {isReplacement && !stepsToRender
@@ -302,7 +392,9 @@ export function OrderTimeline({
                   : step.label}
               </p>
 
-              {isCompleted ? (
+              {isFailureStep ? (
+                finalDisplayTime && <p className="mt-1 text-xs font-medium text-red-700 md:text-center">{finalDisplayTime}</p>
+              ) : isCompleted ? (
                 finalDisplayTime ? (
                   <p className="mt-1 text-xs font-medium text-[#1B1D60] md:text-center">
                     {finalDisplayTime}
@@ -317,6 +409,16 @@ export function OrderTimeline({
           </div>
         );
       })}
+    </div>
+    {shipmentFailure && (
+      <div className="mt-4 flex min-w-0 items-start gap-2.5 rounded-lg border border-red-200 bg-white px-3 py-2.5 text-left sm:gap-3 sm:px-4 sm:py-3">
+        <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-red-800">{shipmentFailure.label}</p>
+          <p className="mt-1 whitespace-pre-line break-words text-xs leading-5 text-[#5E6472]">{shipmentFailure.reason}</p>
+        </div>
+      </div>
+    )}
     </div>
   );
 }

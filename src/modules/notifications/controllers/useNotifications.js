@@ -160,6 +160,29 @@ export function useNotifications({ defaultPageSize = 6 } = {}) {
     dispatch(persistNotificationRead(notif.id || notif._id));
 
     const payload = notif.payload || {};
+    const notificationText = [
+      payload.eventName,
+      payload.templateKey,
+      notif.title,
+      notif.subject,
+      notif.template,
+      notif.message,
+      notif.body,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    const isSignInSecurityAlert =
+      /(sign[ -]?in|login|new device|new location)/i.test(notificationText) &&
+      /(review|security|account|device|sign[ -]?in|login)/i.test(notificationText);
+
+    // Security alerts should take customers directly to account security,
+    // even when older notification records have no action URL.
+    if (isSignInSecurityAlert) {
+      navigate("/account/security");
+      return;
+    }
+
     const supportUrl = String(
       notif.actionUrl || payload.url || payload.viewUrl || "",
     );

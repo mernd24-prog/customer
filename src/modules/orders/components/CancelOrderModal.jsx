@@ -10,13 +10,17 @@ import {
   getOrderItemColor,
   getOrderItemId,
   getItemLineTotal,
+  getPaymentMethod,
 } from "../../../utils/pages/orderUtils";
 import { Ban } from "lucide-react";
-import { formatMoney } from "../../../utils/ecommerce";
+import { calculateEstimatedRefundBreakup } from "../../../utils/pages/returnUtils";
+import OrderRequestItemCard from "./OrderRequestItemCard";
+import OrderRefundBreakdown from "./OrderRefundBreakdown";
 
 export default function CancelOrderModal({
   open,
   state,
+  order,
   orderId,
   selectedOrderItem,
   items,
@@ -33,16 +37,100 @@ export default function CancelOrderModal({
   handleCancelOrder,
   currency,
 }) {
-  const selectedItems = selectedOrderItem ? [selectedOrderItem] : items;
+  const visibleItems = selectedOrderItem ? [selectedOrderItem] : items;
 
   const hasSelectedQuantity = Object.values(cancelItems).some(
     (quantity) => Number(quantity) > 0,
   );
-
+  const getPendingCancellationQuantity = (itemId) =>
+    cancellations
+      .filter((request) =>
+        !["completed", "failed", "rejected"].includes(
+          String(request.status || "").toLowerCase(),
+        ),
+      )
+      .flatMap((request) => request.items || [])
+      .filter((entry) =>
+        String(entry.orderItemId || entry.order_item_id || "") === String(itemId),
+      )
+      .reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
+  const fullCancellation =
+    items.length > 0 &&
+    items.every((item) => {
+      const itemId = String(getOrderItemId(item));
+      const selectedQuantity = Number(cancelItems[itemId] || 0);
+      const cancelledQuantity = Number(
+        item.cancelled_quantity || item.cancelledQuantity || 0,
+      );
+      const pendingQuantity = getPendingCancellationQuantity(itemId);
+      return selectedQuantity >= Math.max(
+        0,
+        Number(item.quantity || 0) - cancelledQuantity - pendingQuantity,
+      );
+    });
+  let estimatedRefund = 0;
+  let estimatedPaid = 0;
+  const estimateDetails = new Map();
+  visibleItems.forEach((item) => {
+    const itemId = String(getOrderItemId(item));
+    const quantity = Number(cancelItems[itemId] || 0);
+    if (quantity <= 0) return;
+    const estimate = calculateEstimatedRefundBreakup(order, item, quantity, {
+      action: "cancellation",
+      fullCancellation,
+    });
+    estimatedRefund += estimate.total;
+    estimatedPaid += estimate.paidTotal;
+    estimate.rows.forEach((row) => {
+      const key = row.label;
+      const current = estimateDetails.get(key) || { ...row, value: 0 };
+      current.value += Number(row.value || 0);
+      estimateDetails.set(key, current);
+    });
+  });
+  const paymentRecords =
+    Array.isArray(order?.relations?.payments) && order.relations.payments.length
+      ? order.relations.payments
+      : order?.payments;
+  const hasPaymentRecords = Array.isArray(paymentRecords) && paymentRecords.length > 0;
+  const paymentWasCollected = hasPaymentRecords && paymentRecords.some((payment) =>
+    ["captured", "paid", "succeeded", "completed", "settled"].includes(
+      String(payment.status || "").toLowerCase(),
+    ),
+  );
+  const paymentNotCollected =
+    (getPaymentMethod(order) === "cod" && !paymentWasCollected) ||
+    (hasPaymentRecords && !paymentWasCollected);
+  const amountDueOnDelivery = estimatedPaid;
+  if (paymentNotCollected) {
+    estimatedRefund = 0;
+    estimatedPaid = 0;
+    estimateDetails.clear();
+  }
+  const isUnpaidCod = paymentNotCollected && getPaymentMethod(order) === "cod";
+  const refundDetails = isUnpaidCod
+    ? [
+        { label: "Payment method", valueText: "Cash on Delivery", tone: "neutral" },
+        { label: "Due on delivery", value: amountDueOnDelivery, status: "Cancelled", tone: "credit" },
+      ]
+    : [...estimateDetails.values()].map((row) => {
+        const isItem = row.label === "Product amount paid by you";
+        const refunded = row.tone === "credit";
+        return {
+          label: isItem
+            ? "Item price"
+            : row.label.startsWith("Shipping")
+              ? "Shipping"
+              : "Platform fee + GST",
+          value: row.value,
+          status: refunded ? "Refunded" : row.tone === "pending" ? "Pending review" : "Not refunded",
+          tone: refunded ? "credit" : row.tone === "pending" ? "pending" : "danger",
+        };
+      });
   return (
     <ConfirmModal
       open={open}
-      title="Cancel order?"
+      title={selectedOrderItem ? "Cancel item?" : "Cancel order?"}
       icon={Ban}
       iconBgClassName="bg-red-50"
       iconClassName="text-red-600"
@@ -50,10 +138,10 @@ export default function CancelOrderModal({
       description={
         <span>
           {selectedOrderItem
-            ? "You can cancel this item before it is shipped. No cancellation is processed before approval."
-            : "You can cancel items before they are shipped. No cancellation is processed before approval."}
-          <span className="mt-1 block text-xs">
-            Read our{" "}
+            ? "You can cancel this item before it is shipped."
+            : "You can cancel items before they are shipped."}
+            <span className="mt-1 block text-xs">
+              Read our{" "}
             <Link
               to="/refund-policy"
               target="_blank"
@@ -62,7 +150,7 @@ export default function CancelOrderModal({
             >
               Cancellation Policy
             </Link>
-          </span>
+            </span>
         </span>
       }
       confirmLabel={
@@ -76,28 +164,17 @@ export default function CancelOrderModal({
         if (!state.loading) setCancelModalOpen(false);
       }}
       onConfirm={handleCancelOrder}
+      maxWidth="max-w-xl"
+      dense
     >
-      <div className="grid min-h-0 gap-4">
+      <div className="grid min-h-0 gap-3 sm:gap-4">
         {/* Scrollable content keeps the modal actions accessible. */}
-        <div className="grid min-h-0 max-h-[45dvh] gap-3 overflow-y-auto overscroll-contain pr-1 sm:max-h-[34dvh]">
-          <div className="grid gap-2 rounded-lg border border-[#E7D9B8] bg-[#FFFDF9] p-2.5 sm:p-3">
-            {selectedItems.map((item) => {
+        <div className="grid min-h-0 max-h-[28dvh] gap-2.5 overflow-y-auto overscroll-contain pr-1 sm:max-h-[34dvh] sm:gap-3">
+          <div className="grid gap-1.5 rounded-lg border border-[#E7D9B8] bg-[#FFFDF9] p-2 sm:gap-2 sm:p-3">
+            {visibleItems.map((item) => {
               const itemId = String(getOrderItemId(item));
 
-              const pendingQuantity = cancellations
-                .filter(
-                  (request) =>
-                    !["completed", "failed", "rejected"].includes(
-                      String(request.status || "").toLowerCase(),
-                    ),
-                )
-                .flatMap((request) => request.items || [])
-                .filter(
-                  (entry) =>
-                    String(entry.orderItemId || entry.order_item_id || "") ===
-                    itemId,
-                )
-                .reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
+              const pendingQuantity = getPendingCancellationQuantity(itemId);
 
               const remaining = item.requestLock ? 0 : Math.max(
                 Number(item.quantity || 0) -
@@ -116,70 +193,50 @@ export default function CancelOrderModal({
               const imgSrc = getItemImage(item);
               const color = getOrderItemColor(item);
               const price = getItemLineTotal(item);
+              const sellerName =
+                item.sellerName ||
+                item.seller_name ||
+                item.seller?.businessName ||
+                item.seller?.displayName ||
+                "";
 
+              const control = !selectedOrderItem ? (
+                <DynamicInput
+                  unwrapped
+                  variant="uiCheckbox"
+                  type="checkbox"
+                  checked={selected}
+                  disabled={remaining <= 0 || state.loading}
+                  aria-label={`Select ${getProductTitle(item)} for cancellation`}
+                  inputClassName="h-4 w-4 shrink-0 accent-[#CE9F2D]"
+                  onChange={(event) =>
+                    setCancelItems((current) => {
+                      const next = { ...current };
+                      if (event.target.checked) next[itemId] = remaining;
+                      else delete next[itemId];
+                      return next;
+                    })
+                  }
+                />
+              ) : null;
               return (
-                <div
+                <OrderRequestItemCard
                   key={itemId}
-                  className="  flex min-w-0 items-center gap-2 rounded-lg bg-white p-1 sm:gap-2.5"
-                >
-                  {item.requestLock && <p className="text-xs text-amber-800">{item.requestLock.message}</p>}
-                  {!selectedOrderItem && (
-                    <DynamicInput
-                      unwrapped
-                      variant="uiCheckbox"
-                      type="checkbox"
-                      checked={selected}
-                      disabled={remaining <= 0 || state.loading}
-                      aria-label={`Select ${getProductTitle(item)} for cancellation`}
-                      inputClassName="h-4 w-4 shrink-0 accent-[#CE9F2D]"
-                      onChange={(event) =>
-                        setCancelItems((current) => {
-                          const next = { ...current };
-
-                          if (event.target.checked) {
-                            next[itemId] = remaining;
-                          } else {
-                            delete next[itemId];
-                          }
-
-                          return next;
-                        })
-                      }
-                    />
+                  image={imgSrc}
+                  title={getProductTitle(item)}
+                  price={price}
+                  currency={currency}
+                  quantity={Number(cancelItems[itemId] || 0)}
+                  control={control}
+                  meta={(
+                    <>
+                      {item.requestLock?.message && <p className="text-[11px] text-amber-800">{item.requestLock.message}</p>}
+                      {/* {color && color !== "N/A" && <p className="text-[11px] leading-4 text-[#5F6078]">Color: {color}</p>} */}
+                      {sellerName && <p className="text-[11px] leading-4 text-[#5F6078]">Sold by {sellerName}</p>}
+                      {remaining <= 0 && <p className="text-[11px] text-gray-500">No cancellable quantity remaining</p>}
+                    </>
                   )}
-
-                  {imgSrc && (
-                    <img
-                      src={imgSrc}
-                      alt={getProductTitle(item)}
-                      className="h-10 w-10 shrink-0 rounded-lg object-cover sm:h-12 sm:w-12"
-                    />
-                  )}
-
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 break-words text-xs font-bold leading-4 text-[#1B1D60] sm:text-sm sm:leading-5">
-                      {getProductTitle(item)}
-                    </p>
-
-                    {color && color !== "N/A" && (
-                      <p className="truncate text-[11px] leading-4 text-[#5F6078] sm:text-xs">
-                        Color: {color}
-                      </p>
-                    )}
-
-                    {price > 0 && (
-                      <p className="mt-0.5 text-xs font-bold leading-4 text-[#1B1D60] sm:text-sm">
-                        {formatMoney(price, currency)}
-                      </p>
-                    )}
-
-                    {remaining <= 0 && (
-                      <p className="mt-0.5 text-xs text-gray-500">
-                        No cancellable quantity remaining
-                      </p>
-                    )}
-                  </div>
-                </div>
+                />
               );
             })}
           </div>
@@ -196,7 +253,7 @@ export default function CancelOrderModal({
             htmlFor="cancel-reason"
             className="text-sm font-bold text-[#1B1D60]"
           >
-            Reason for cancellation
+            Reason for cancellation <span className="text-red-500">*</span>
           </label>
 
           <CustomDropdown
@@ -215,16 +272,15 @@ export default function CancelOrderModal({
               if (cancelReasonError) setCancelReasonError(false);
             }}
             placeholder="Select reason"
-            buttonClassName="h-11 rounded-lg border-[#e4ca8e] text-sm font-medium text-[#1B1D60]"
+            buttonClassName="h-10 rounded-lg border-[#e4ca8e] text-xs font-medium text-[#1B1D60] sm:h-11 sm:text-sm"
           />
         </div>
-
-        <div className="grid min-w-0 gap-1.5">
+          <div className="grid min-w-0 gap-1.5">
           <label
             htmlFor="cancel-additional-details"
             className="text-sm font-bold text-[#1B1D60]"
           >
-            Additional details
+            Additional details <span className="font-medium text-[#6F7480]">(Optional)</span>
           </label>
 
           <DynamicInput
@@ -241,18 +297,32 @@ export default function CancelOrderModal({
               if (cancelReasonError) setCancelReasonError(false);
             }}
             maxLength={500}
-            rows={3}
-            placeholder="Tell us why you are cancelling *"
+            rows={2}
+            placeholder="Share any extra context for our team..."
           />
 
-          {(cancelReasonError ||
-            (cancelReason.trim().length > 0 &&
-              cancelReason.trim().length < 10)) && (
+          {cancelReasonError && (
             <p className="text-xs font-semibold text-red-600">
-              Please enter at least 10 characters.
+              Please check your cancellation details.
             </p>
           )}
         </div>
+        {hasSelectedQuantity && (
+          <OrderRefundBreakdown
+            title="You’ll get back"
+            amount={estimatedRefund}
+            currency={currency}
+            amountClassName="text-[#16803C]"
+            paidAmount={estimatedPaid}
+            paidLabel={isUnpaidCod ? "Paid so far" : "Paid"}
+            details={refundDetails}
+            note={paymentNotCollected
+              ? isUnpaidCod
+                ? "You haven’t paid yet, so no refund is needed."
+                : "No payment was collected, so no refund is due."
+              : "Final refund amount is confirmed after review."}
+          />
+        )}
       </div>
     </ConfirmModal>
   );

@@ -25,6 +25,7 @@ import {
   isProductInStock,
   getProductPrice,
   getAvailabilityCounts,
+  buildRatingCountMap,
   calculateAbsolutePriceLimits,
   sortProducts,
 } from "../../../utils/ecommerce";
@@ -126,6 +127,7 @@ export default function useCategory() {
     () => getAvailabilityCounts(products, productFacets),
     [products, productFacets],
   );
+  const ratingCounts = useMemo(() => buildRatingCountMap(products), [products]);
 
   const attributesContextKey = useMemo(() => {
     const p = new URLSearchParams(searchParams);
@@ -240,6 +242,10 @@ export default function useCategory() {
         brand: searchParams.get("brand") || undefined,
         minPrice: searchParams.get("minPrice") || undefined,
         maxPrice: searchParams.get("maxPrice") || undefined,
+        rating: searchParams.get("rating") || undefined,
+        featured: searchParams.get("featured") || undefined,
+        bestSeller: searchParams.get("bestSeller") || undefined,
+        newArrival: searchParams.get("newArrival") || undefined,
         sort: searchParams.get("sort") || undefined,
         inStock: searchParams.get("inStock") || undefined,
         outOfStock: searchParams.get("outOfStock") || undefined,
@@ -338,6 +344,10 @@ export default function useCategory() {
       "brand",
       "minPrice",
       "maxPrice",
+      "rating",
+      "featured",
+      "bestSeller",
+      "newArrival",
       "inStock",
       "outOfStock",
       "sort",
@@ -561,14 +571,14 @@ export default function useCategory() {
       categoryOptions: [],
       brandOptions: visibleBrandOptions,
       collectionOptions: [],
-      productFacets: {},
+      productFacets,
       attributeFacets,
       availabilityCounts,
       absolutePriceLimits: {
         min: absolutePriceLimits.min ?? 0,
         max: absolutePriceLimits.max ?? 150000,
       },
-      effectiveRatingCounts: {},
+      effectiveRatingCounts: ratingCounts,
       searchParams,
       updateParam,
       updateParams,
@@ -580,6 +590,7 @@ export default function useCategory() {
     filterableAttributes,
     attributeCountMaps,
     availabilityCounts,
+    ratingCounts,
     absolutePriceLimits,
     searchParams,
     updateParam,

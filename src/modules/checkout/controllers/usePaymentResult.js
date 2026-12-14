@@ -79,15 +79,14 @@ export default function usePaymentResult() {
   }, [currentUser?._id, currentUser?.id, dispatch, userState.loading]);
 
   const handleViewOrder = () => {
-    if (orderId) {
-      dispatch(fetchOrderById({ orderId }))
-        .unwrap()
-        .finally(() => {
-          navigate(getOpaqueOrderPath(orderId));
-        });
-    } else {
+    if (!orderId) {
       navigate("/orders");
+      return;
     }
+    dispatch(fetchOrderById({ orderId }))
+      .unwrap()
+      .catch(() => null)
+      .finally(() => navigate(getOpaqueOrderPath(orderId)));
   };
 
   return {

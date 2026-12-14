@@ -18,6 +18,7 @@ export function useOrderCancel({
   const [cancelReasonCode, setCancelReasonCode] = useState("changed_mind");
   const [cancelReasonError, setCancelReasonError] = useState(false);
   const [cancelItems, setCancelItems] = useState({});
+  const [cancelTargetItem, setCancelTargetItem] = useState(null);
   const cancelRequestKey = useRef(null);
 
   const pendingCancellationQuantity = (itemId) =>
@@ -36,39 +37,29 @@ export function useOrderCancel({
       )
       .reduce((sum, item) => sum + Number(item.quantity || 0), 0);
 
-  const hasCancellableQuantity = useMemo(() => {
-    if (selectedOrderItem) {
-      if (selectedOrderItem.requestLock) return false;
-      const itemId = String(getOrderItemId(selectedOrderItem));
-      const quantity =
-        Number(selectedOrderItem.quantity || 0) -
-        Number(
-          selectedOrderItem.cancelled_quantity ||
-            selectedOrderItem.cancelledQuantity ||
-            0,
-        ) -
-        pendingCancellationQuantity(itemId);
-      return quantity > 0;
-    }
-    return items.some((item) => {
-      if (item.requestLock) return false;
-      const quantity =
-        Number(item.quantity || 0) -
-        Number(item.cancelled_quantity || 0) -
-        pendingCancellationQuantity(item.id || item._id);
-      return quantity > 0;
-    });
-  }, [selectedOrderItem, items, pendingCancellationQuantity]);
+  const getCancellableQuantity = (item) => {
+    if (!item || item.requestLock) return 0;
+    const itemId = String(getOrderItemId(item));
+    return Math.max(
+      0,
+      Number(item.quantity || 0) -
+        Number(item.cancelled_quantity || item.cancelledQuantity || 0) -
+        pendingCancellationQuantity(itemId),
+    );
+  };
+
+  const hasCancellableQuantity = useMemo(
+    () => selectedOrderItem
+      ? getCancellableQuantity(selectedOrderItem) > 0
+      : items.some((item) => getCancellableQuantity(item) > 0),
+    [selectedOrderItem, items, cancellations],
+  );
 
   const handleCancelOrder = async () => {
     if (loading) return;
     const selectedItems = Object.entries(cancelItems)
       .filter(([itemId, quantity]) => Number(quantity) > 0 && !items.find((item) => String(getOrderItemId(item)) === itemId)?.requestLock)
       .map(([orderItemId]) => ({ orderItemId }));
-    if (cancelReason.trim().length < 10) {
-      setCancelReasonError(true);
-      return;
-    }
     setCancelReasonError(false);
     if (!selectedItems.length) return;
     const result = await run(
@@ -88,44 +79,28 @@ export function useOrderCancel({
     setCancelReason("");
     setCancelReasonError(false);
     setCancelItems({});
+    setCancelTargetItem(null);
     cancelRequestKey.current = null;
     dispatch(fetchOrderById({ orderId }));
   };
 
-  const openCancellation = () => {
+  const openCancellation = (itemOverride) => {
+    const targetItem = itemOverride || selectedOrderItem || null;
     setCancelReasonError(false);
     cancelRequestKey.current = `customer:${orderId}:${
       globalThis.crypto?.randomUUID?.() ||
       `${Date.now()}-${Math.random().toString(36).slice(2)}`
     }`;
-    if (selectedOrderItem) {
-      if (selectedOrderItem.requestLock) return;
-      const itemId = String(getOrderItemId(selectedOrderItem));
-      const quantity =
-        Number(selectedOrderItem.quantity || 0) -
-        Number(
-          selectedOrderItem.cancelled_quantity ||
-            selectedOrderItem.cancelledQuantity ||
-            0,
-        ) -
-        pendingCancellationQuantity(itemId);
-      setCancelItems(quantity > 0 ? { [itemId]: quantity } : {});
+    setCancelTargetItem(targetItem);
+    if (!targetItem) {
+      setCancelItems({});
       setCancelModalOpen(true);
       return;
     }
-    setCancelItems(
-      Object.fromEntries(
-        items
-          .filter((item) => !item.requestLock)
-          .map((item) => [
-            String(item.id || item._id),
-            Number(item.quantity || 0) -
-              Number(item.cancelled_quantity || 0) -
-              pendingCancellationQuantity(item.id || item._id),
-          ])
-          .filter(([itemId, quantity]) => itemId && quantity > 0),
-      ),
-    );
+    if (targetItem.requestLock) return;
+    const itemId = String(getOrderItemId(targetItem));
+    const quantity = getCancellableQuantity(targetItem);
+    setCancelItems(quantity > 0 ? { [itemId]: quantity } : {});
     setCancelModalOpen(true);
   };
 
@@ -140,8 +115,10 @@ export function useOrderCancel({
     setCancelReasonCode,
     cancelItems,
     setCancelItems,
+    cancelTargetItem,
     handleCancelOrder,
     openCancellation,
     hasCancellableQuantity,
+    getCancellableQuantity,
   };
 }

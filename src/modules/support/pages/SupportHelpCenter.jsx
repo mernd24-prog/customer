@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
+  PackageX,
   Phone,
   Mail,
   Ticket,
 } from "lucide-react";
 import { useSelector } from "react-redux";
-import { EmptyState } from "../../../components/ui";
 
 import CustomDropdown from "../../../components/ui/CustomDropdown";
 import Seo from "../../../components/ui/Seo";
@@ -23,7 +23,6 @@ import { SkeletonLoader } from "../../../components/ui/skeleton";
 import { useCmsRecord } from "../../../hooks/useCmsRecord";
 import { useAuthModal } from "../../auth/context/AuthModalContext";
 import FAQContentSection from "../../../components/faq/FAQContentSection";
-import { cn } from "../../../utils/common";
 import { GoldOutlineButton } from "../../../components/ui/button/buttonSpecialized";
 
 import {
@@ -106,14 +105,69 @@ export default function SupportHelpCenter() {
   const pageDescription =
     supportPage?.description || supportPage?.excerpt || "";
 
-  const topics = useMemo(() => normalizeHelpTopics(supportPage), [supportPage]);
+  const topics = useMemo(() => {
+    const helpTopics = normalizeHelpTopics(supportPage)
+      .filter((topic) => topic.title?.trim().toLowerCase() !== "rewards help")
+      .map((topic) =>
+        /product\s+issues?/i.test(topic.title || "")
+          ? { ...topic, quickAction: "product-issue-ticket" }
+          : topic,
+      );
+    const hasProductIssues = helpTopics.some((topic) =>
+      /product\s+issues?/i.test(topic.title || ""),
+    );
+
+    return hasProductIssues
+      ? helpTopics
+      : [
+          ...helpTopics,
+          {
+            title: "Product Issues",
+            path: "#product-issues",
+            quickAction: "product-issue-ticket",
+          },
+        ];
+  }, [supportPage]);
+
+  const handleQuickAction = (event, topic) => {
+    if (topic.quickAction !== "product-issue-ticket") return;
+    event.preventDefault();
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    handleOpenRaiseTicketModal({ category: "PRODUCT_ISSUE" });
+  };
+
+  const handleRaiseTicket = () => {
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    handleOpenRaiseTicketModal();
+  };
 
   const contactItems = useMemo(
-    () => normalizeContactSupport(supportPage, { Phone, Mail, Ticket }),
+    () => {
+      const items = normalizeContactSupport(supportPage, { Phone, Mail, Ticket });
+      const hasRaiseTicket = items.some((item) =>
+        `${item.title || ""} ${item.path || ""} ${item.description || ""}`
+          .toLowerCase()
+          .includes("ticket"),
+      );
+      return hasRaiseTicket
+        ? items
+        : [
+            ...items,
+            {
+              icon: Ticket,
+              title: "Raise a Ticket",
+              description: "Submit a ticket and we will get back",
+            },
+          ];
+    },
     [supportPage],
   );
-
-  // Normalize FAQ data into the structure expected by FAQContentSection.
   const faqCmsData = faqCmsPage || FALLBACK_CMS_DATA?.faq;
 
   const faqs = useMemo(() => {
@@ -210,15 +264,20 @@ export default function SupportHelpCenter() {
                 <Link
                   key={`${topic.title}-${index}`}
                   to={topic.path || "/contact-us"}
+                  onClick={(event) => handleQuickAction(event, topic)}
                   className="group flex w-full min-w-0 items-center gap-2.5 rounded-lg border border-[#E5E8F0] bg-white p-2.5 transition-colors duration-200 hover:border-[#D4A12F] hover:bg-[#FFFAEF]"
                 >
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF5DF]">
-                    <img
-                      loading="lazy"
-                      src={topic.image}
-                      alt=""
-                      className="size-6 object-contain"
-                    />
+                    {topic.quickAction === "product-issue-ticket" ? (
+                      <PackageX className="size-6 text-[#3E4093]" />
+                    ) : (
+                      <img
+                        loading="lazy"
+                        src={topic.image}
+                        alt=""
+                        className="size-6 object-contain"
+                      />
+                    )}
                   </span>
 
                   <span className="min-w-0 flex-1">
@@ -255,22 +314,29 @@ export default function SupportHelpCenter() {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-x-3 gap-y-5 px-5 py-5 lg:grid-cols-5">
+                  <div
+                    className={`grid grid-cols-3 gap-x-3 gap-y-5 px-5 py-5 ${quickActions.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}
+                  >
                     {quickActions.map((topic, index) => (
                       <Link
                         key={`${topic.title}-${index}`}
                         to={topic.path || "/contact-us"}
+                        onClick={(event) => handleQuickAction(event, topic)}
                         className="group flex min-w-0 flex-col items-center text-center"
                       >
                         <div className="flex h-[64px] w-[64px] items-center justify-center overflow-hidden rounded-full bg-[#F5C72E] transition-transform duration-200 ">
-                          <img
-                            loading="lazy"
-                            width="400"
-                            height="400"
-                            src={topic.image}
-                            alt={topic.title}
-                            className="h-[40px] w-[40px] object-contain"
-                          />
+                          {topic.quickAction === "product-issue-ticket" ? (
+                            <PackageX className="size-10 text-[#3E4093]" aria-hidden="true" />
+                          ) : (
+                            <img
+                              loading="lazy"
+                              width="400"
+                              height="400"
+                              src={topic.image}
+                              alt={topic.title}
+                              className="h-[40px] w-[40px] object-contain"
+                            />
+                          )}
                         </div>
 
                         <span className="mt-2 max-w-[90px] text-sm font-semibold leading-[15px] text-[#2E2E2E]">
@@ -347,27 +413,23 @@ export default function SupportHelpCenter() {
                       pathLower.includes("ticket") ||
                       item.description?.toLowerCase().includes("ticket");
 
-                    if (isTicket) {
-                      return {
-                        ...item,
-                        onClick: () => {
-                          if (!user) {
-                            openAuthModal();
-                          } else {
-                            handleOpenRaiseTicketModal();
+                      return isTicket
+                        ? {
+                            ...item,
+                            onClick: handleRaiseTicket,
                           }
-                        },
-                      };
-                    }
-
-                    return item;
-                  })}
+                        : item;
+                    })}
                   headerStyle="colored"
                 />
               )}
 
-              {/* Recent Tickets */}
-              <section className="overflow-hidden rounded-lg border border-[#E7D9B8] bg-white shadow-sm">
+              {/* Recent Tickets appear only when a signed-in customer has tickets. */}
+              {isSignedIn &&
+                !supportLoading &&
+                !supportError &&
+                supportQueries.length > 0 && (
+                <section className="overflow-hidden rounded-lg border border-[#E7D9B8] bg-white shadow-sm">
                 <div className="flex items-center justify-between gap-3 rounded-t-lg bg-[#F7EED8] px-5 py-4">
                   <h2 className="text-lg font-bold text-[#2E2E2E]">
                     Recent Tickets
@@ -387,65 +449,7 @@ export default function SupportHelpCenter() {
                 </div>
 
                 <div className="custom-scrollbar max-h-[225px] space-y-2 overflow-y-auto bg-[#FCFAF5] px-2.5 py-2.5">
-                  {supportLoading && (
-                    <div className="py-5">
-                      <SkeletonLoader
-                        count={3}
-                        layout={[
-                          {
-                            type: "box",
-                            width: "100%",
-                            height: "24px",
-                          },
-                          {
-                            type: "box",
-                            width: "60%",
-                            height: "16px",
-                            className: "mt-2",
-                          },
-                        ]}
-                        wrapperClass="mb-4"
-                      />
-                    </div>
-                  )}
-
-                  {!supportLoading && supportError && (
-                    <p className="py-5 text-sm font-medium text-[#CB4335]">
-                      {supportError}
-                    </p>
-                  )}
-
-                  {!supportLoading &&
-                    !supportError &&
-                    supportQueries.length === 0 && (
-                      <EmptyState
-                        title={
-                          isSignedIn
-                            ? "No Tickets Yet"
-                            : "Login to View Your Tickets"
-                        }
-                        description={
-                          isSignedIn
-                            ? "Your support requests will appear here."
-                            : "Sign in to track your support requests."
-                        }
-                        actionLabel={!isSignedIn ? "Login Now" : undefined}
-                        onAction={!isSignedIn ? openAuthModal : undefined}
-                        buttonSize="sm"
-                        buttonClassName="!h-8 !px-4 !text-xs"
-                        className={cn(
-                          "[&>*:first-child]:hidden",
-                          "!min-h-0 !px-1 !py-1",
-                          "!rounded-none !border-0 !bg-transparent",
-                          "[&>h2]:!mt-0",
-                          "[&>p]:!mt-0",
-                          "[&>div]:!mt-2",
-                        )}
-                      />
-                    )}
-                  {!supportLoading &&
-                    !supportError &&
-                    supportQueries.slice(0, 2).map((ticket) => (
+                  {supportQueries.slice(0, 2).map((ticket) => (
                       <Link
                         key={ticket.id}
                         to={`/support/tickets/${encodeURIComponent(ticket.id)}`}
@@ -464,7 +468,7 @@ export default function SupportHelpCenter() {
                           <SupportStatusBadge status={ticket.status} />
                         </div>
                       </Link>
-                    ))}
+                  ))}
                 </div>
                 {supportQueries.length > 2 && (
                   <div className="flex justify-center border-t border-[#E7D9B8] bg-white px-2 py-2">
@@ -476,7 +480,8 @@ export default function SupportHelpCenter() {
                     </GoldOutlineButton>
                   </div>
                 )}
-              </section>
+                </section>
+              )}
             </div>
           }
         />
