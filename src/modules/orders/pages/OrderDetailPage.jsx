@@ -26,7 +26,7 @@ import {
 import { formatMoney } from "../../../utils/ecommerce";
 import { PageContainer } from "../../../components/ui/layout";
 import { useSearchParams } from "react-router-dom";
-import { getItemDiscountAmount } from "../../../utils/pages/returnUtils";
+import { buildItemPaymentSummaries } from "../utils/itemPaymentSummary";
 export default function OrderDetailPage({ orderId }) {
   const [searchParams] = useSearchParams();
   const {
@@ -90,70 +90,15 @@ export default function OrderDetailPage({ orderId }) {
       searchParams.get("orderItemId"),
   );
   const itemPaymentSummary = selectedOrderItem
-    ? (() => {
-        const itemSubtotal = Number(getItemLineTotal(selectedOrderItem) || 0);
-        const orderSubtotal = Number(subtotal || 0);
-        const proportion = orderSubtotal > 0 ? itemSubtotal / orderSubtotal : 0;
-        const knownItemDiscounts = items.reduce(
-          (total, item) => total + getItemDiscountAmount(item),
-          0,
-        );
-        const orderLevelDiscount = Math.max(
-          0,
-          Number(discount || 0) - knownItemDiscounts,
-        );
-        const itemDiscount =
-          getItemDiscountAmount(selectedOrderItem) +
-          orderLevelDiscount * proportion;
-        const shippingConfig =
-          selectedOrderItem.product_snapshot?.shipping ||
-          selectedOrderItem.productSnapshot?.shipping;
-        const configuredShipping = Number(shippingConfig?.shippingCharge);
-        const itemShipping = shippingConfig?.freeShipping
-          ? 0
-          : Number.isFinite(configuredShipping)
-            ? configuredShipping
-            : Number(shipping || 0) * proportion;
-        const roundMoney = (value) => Number(Number(value || 0).toFixed(2));
-        const itemDiscountAmount = roundMoney(itemDiscount);
-        const itemWalletDiscount = roundMoney(Number(walletDiscount || 0) * proportion);
-        const itemPlatformFee = roundMoney(
-          Number(customerPlatformFeeBase || 0) * proportion,
-        );
-        const itemPlatformFeeTax = roundMoney(
-          Number(customerPlatformFeeTax || 0) * proportion,
-        );
-        const itemTaxPayable = roundMoney(
-          Number(order?.summary?.taxPayableAmount || 0) * proportion,
-        );
-        const itemCodCharge = roundMoney(
-          Number(order?.summary?.codChargeAmount || 0) * proportion,
-        );
-        return {
-          subtotal: itemSubtotal,
-          discount: itemDiscountAmount,
-          walletDiscount: itemWalletDiscount,
-          shipping: roundMoney(itemShipping),
-          platformFee: itemPlatformFee,
-          platformFeeTax: itemPlatformFeeTax,
-          sellerFundedDiscount:
-            Number(pricingSummary.sellerFundedDiscountAmount || 0) * proportion,
-          marketplaceFundedDiscount:
-            Number(pricingSummary.marketplaceFundedDiscountAmount || 0) * proportion,
-          paymentPartnerFundedDiscount:
-            Number(pricingSummary.paymentPartnerFundedDiscountAmount || 0) * proportion,
-          amount: roundMoney(
-            itemSubtotal -
-              itemDiscountAmount -
-              itemWalletDiscount +
-              itemShipping +
-              itemPlatformFee +
-              itemPlatformFeeTax +
-              itemTaxPayable +
-              itemCodCharge,
-          ),
-        };
-      })()
+    ? buildItemPaymentSummaries(items, {
+        ...pricingSummary,
+        subtotal, discount, walletDiscount, shipping,
+        shippingGroups: order?.metadata?.deliveryCharge?.sellers,
+        platformFee: customerPlatformFeeBase,
+        platformFeeTax: customerPlatformFeeTax,
+        taxPayable: order?.summary?.taxPayableAmount ?? pricingSummary.taxPayableAmount,
+        codCharge: order?.cod_charge_amount ?? order?.summary?.codChargeAmount ?? pricingSummary.codChargeAmount,
+      }).get(String(getOrderItemId(selectedOrderItem)))
     : null;
   return (
     <>
@@ -231,6 +176,11 @@ export default function OrderDetailPage({ orderId }) {
                       </section>
                     ) : <OrderPaymentSummary
                       variant="order"
+                      itemSummary={Boolean(itemPaymentSummary)}
+                      selectedItemId={selectedOrderItem ? getOrderItemId(selectedOrderItem) : undefined}
+                      returns={visibleReturns}
+                      taxPayable={itemPaymentSummary?.taxPayable}
+                      codCharge={itemPaymentSummary?.codCharge}
                       cancellations={visibleCancellations}
                       subtotal={itemPaymentSummary?.subtotal ?? subtotal}
                       discount={itemPaymentSummary?.discount ?? discount}

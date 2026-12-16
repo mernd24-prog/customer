@@ -91,6 +91,7 @@ export function makeThunk(type, config) {
         url,
         data,
         params,
+        dedupe: config.dedupe === true,
         cache: config.cache || arg?.cache,
         cacheTtl: config.cacheTtl || arg?.cacheTtl,
         cacheKey:

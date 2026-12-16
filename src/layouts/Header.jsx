@@ -394,18 +394,18 @@ export const Navbar = ({ icons: propIcons }) => {
                 />
 
                 <source
-                  srcSet="/image/png/logo-small.webp 1x, /image/png/logo.webp 2x"
+                  srcSet="/image/png/logo-small.svg 1x, /image/png/logo.webp 2x"
                   type="image/webp"
                 />
 
                 <img
                   loading="lazy"
-                  src="/image/png/logo-small.webp"
+                  src="/image/png/logo-small.svg"
                   alt="Sam Global"
                   width="130"
                   height="72"
                   fetchpriority="high"
-                  className="h-auto w-[74px] object-contain min-[375px]:w-[86px] min-[425px]:w-[98px] sm:w-[120px] md:w-[120px] lg:w-[120px] xl:w-[130px]"
+                  className="h-auto w-[74px] object-contain min-[375px]:w-[86px] min-[425px]:w-[98px] sm:w-[100px] md:w-[100px] lg:w-[100px] xl:w-[100px]"
                 />
               </picture>
             </Link>
@@ -814,7 +814,7 @@ export const CategoryBar = ({
           style={{
             top: `var(${HEADER_HEIGHT_VAR}, 0px)`,
           }}
-          className="fixed left-0 z-40 w-full border-b border-[var(--customer-border)] bg-white"
+          className="fixed left-0 z-40 w-full border-b border-[var(--customer-border)] customer-category-surface"
         >
           <div className="customer-container relative mx-auto w-full">
             <div className="hide-scrollbar w-full overflow-x-auto">
@@ -834,7 +834,7 @@ export const CategoryBar = ({
     }
 
     return (
-      <header className="relative left-1/2 right-1/2 mb-8 -ml-[50vw] -mr-[50vw] flex min-h-[85px] w-screen items-stretch border-b border-[#EAD8B5] bg-[#FFF8ED] sm:min-h-[112px] lg:min-h-[140px]">
+      <header className="relative left-1/2 right-1/2 mb-8 -ml-[50vw] -mr-[50vw] flex min-h-[85px] w-screen items-stretch border-b border-[#EAD8B5] customer-category-surface sm:min-h-[112px] lg:min-h-[140px]">
         <div className="customer-container relative z-20 mx-auto flex w-full items-stretch px-2 sm:px-4">
           <div className="hide-scrollbar flex w-full items-stretch overflow-x-auto">
             <div className="mx-auto flex w-full min-w-max items-stretch justify-between gap-1 py-3 sm:gap-1.5 sm:pb-2.5 sm:pt-4 lg:gap-2.5 lg:pb-3 lg:pt-4.5">
@@ -873,7 +873,7 @@ export const CategoryBar = ({
         style={{
           top: `var(${HEADER_HEIGHT_VAR}, 0px)`,
         }}
-        className="fixed left-0 z-40 w-full border-b border-[var(--customer-border)] bg-white"
+        className="fixed left-0 z-40 w-full border-b border-[var(--customer-border)] customer-category-surface"
       >
         <div className="customer-container relative mx-auto w-full">
           <div className="hide-scrollbar w-full overflow-x-auto">
@@ -949,7 +949,7 @@ export const CategoryBar = ({
   return (
     <header
       ref={categoryBarRef}
-      className="relative left-1/2 right-1/2 mb-8 flex min-h-[85px] w-screen -ml-[50vw] -mr-[50vw] items-stretch border-b border-[#EAD8B5] bg-[#FFF8ED] sm:min-h-[112px] lg:min-h-[140px]"
+      className="relative left-1/2 right-1/2 mb-8 flex min-h-[85px] w-screen -ml-[50vw] -mr-[50vw] items-stretch border-b border-[#EAD8B5] customer-category-surface sm:min-h-[112px] lg:min-h-[140px]"
     >
       <div className="customer-container relative z-20 mx-auto flex w-full items-stretch px-2 sm:px-4">
         <div className="hide-scrollbar flex w-full items-stretch overflow-x-auto">
@@ -1048,7 +1048,7 @@ export const CategoryBar = ({
         style={{
           top: `var(${HEADER_HEIGHT_VAR}, 0px)`,
         }}
-        className={`fixed left-0 z-40 !block w-full bg-white shadow-[0_8px_18px_rgba(17,24,39,0.08)] transition-all duration-300 ease-in-out ${
+        className={`fixed left-0 z-40 !block w-full customer-category-surface shadow-[0_8px_18px_rgba(17,24,39,0.08)] transition-all duration-300 ease-in-out ${
           isPinned
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"

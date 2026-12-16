@@ -1,3 +1,4 @@
+import { stableRequestKey } from "../../../utils/requests/inFlight";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -713,6 +714,11 @@ export default function useCheckout() {
     () => getClientDeliverabilityBlockers(items, quoteShippingAddress),
     [items, quoteShippingAddress],
   );
+  const serviceabilityKey = stableRequestKey([
+    quoteShippingAddress?.postalCode, quoteShippingAddress?.state, quoteShippingAddress?.city,
+    items.map(item => [item._safeId || getProductId(getCartItemProduct(item)),
+      (item._resolvedProduct || getCartItemProduct(item))?.shipping]),
+  ]);
   useEffect(() => {
     const pincode = normalizePincode(quoteShippingAddress?.postalCode);
     if (!/^\d{6}$/.test(pincode) || !items.length) {
@@ -813,7 +819,7 @@ export default function useCheckout() {
     return () => {
       active = false;
     };
-  }, [dispatch, items, quoteShippingAddress?.postalCode]);
+  }, [dispatch, serviceabilityKey]);
 
   const deliverabilityBlockers = useMemo(() => {
     const byLine = new Map();
@@ -875,6 +881,7 @@ export default function useCheckout() {
     total,
   ]);
 
+  const quotePayloadKey = stableRequestKey(quotePayload);
   const prevQuotePayloadRef = useRef(quotePayload);
 
   useEffect(() => {
@@ -930,6 +937,8 @@ export default function useCheckout() {
       }
     }
     prevQuotePayloadRef.current = quotePayload;
+    // Block submission during the debounce window as well as the request.
+    setQuoteLoading(true);
 
     let active = true;
     const timer = window.setTimeout(() => {
@@ -996,7 +1005,7 @@ export default function useCheckout() {
       active = false;
       window.clearTimeout(timer);
     };
-  }, [dispatch, quotePayload, deliverabilityError, deliveryCheckLoading]);
+  }, [dispatch, quotePayloadKey, deliverabilityError, deliveryCheckLoading]);
 
   const checkoutActionLoading =
     (orderState.loading && !quoteLoading) || submittingOrder;

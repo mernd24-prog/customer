@@ -68,7 +68,7 @@ export default function PromoCampaignCarousel({
 
   return (
     <section
-      className={`full-banner relative w-full overflow-hidden bg-transparent sm:bg-[linear-gradient(135deg,_#FFF4D6_0%,_#FAF6EE_50%,_#F2EADC_100%)] ${className}`}
+      className={`full-banner relative w-full overflow-hidden bg-transparent sm:bg-[image:var(--customer-promo-gradient)] ${className}`}
     >
       <div className="relative z-10 customer-container ">
         <div className="group/carousel relative">

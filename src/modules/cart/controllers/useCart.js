@@ -23,7 +23,6 @@ import {
 import {
   calcMRPSubtotal,
   calcSellingSubtotal,
-  calcShippingTotal,
   calcTotalSavings,
 } from "../../../utils/ecommerce/money";
 import {
@@ -159,15 +158,8 @@ export default function useCart() {
 
   const mrpSubtotal = calcMRPSubtotal(selectedItems);
   const sellingSubtotal = calcSellingSubtotal(selectedItems);
-  const shippingTotal = 0;
   const productSavings = calcTotalSavings(selectedItems);
-  const extraCoupon = 0;
-  const extraWallet = 0;
-  const extraTaxPayable = 0;
-  const totalBeforeTax =
-    sellingSubtotal + shippingTotal - extraCoupon - extraWallet;
-  const totalPayable = Math.max(0, totalBeforeTax + extraTaxPayable);
-  const totalSavings = productSavings + extraCoupon + extraWallet;
+  const totalSavings = productSavings;
 
   useEffect(() => {
     const currentItemIds = normalizeCartItemIds(
@@ -306,8 +298,13 @@ export default function useCart() {
     scheduleCartUpdate();
   };
 
-  const handleRemove = (id) => {
-    const updated = rawItems.filter((ci) => cartLineKey(ci) !== id);
+  const handleRemoveMany = (ids) => {
+    clearTimeout(updateTimerRef.current);
+    const removed = new Set(ids);
+    const updated = rawItems.filter((ci) => !removed.has(cartLineKey(ci))).map(ci => {
+      const quantity = localQuantities[cartLineKey(ci)];
+      return quantity == null ? ci : { ...ci, quantity };
+    });
 
     if (!currentUser) {
       const nextCart = normalizeCartPayloadForWrite({
@@ -330,6 +327,8 @@ export default function useCart() {
       "Item removed",
     ).catch(() => {}); // useToastThunk already displays the action error.
   };
+
+  const handleRemove = (id) => handleRemoveMany([id]);
 
   const handleSelectItem = (id, selected) => {
     const normalizedId = normalizeCartItemId(id);
@@ -493,15 +492,12 @@ export default function useCart() {
     handleIncrease,
     handleDecrease,
     handleRemove,
+    handleRemoveMany,
     handleSaveForLater,
     handleBuyNow,
     mrpSubtotal,
     sellingSubtotal,
     productSavings,
-    extraCoupon,
-    extraWallet,
-    shippingTotal,
-    totalPayable,
     totalSavings,
     savedForLaterItems,
     wishlist,

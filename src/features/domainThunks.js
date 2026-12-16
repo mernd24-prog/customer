@@ -103,7 +103,7 @@ export const authThunks = {
 };
 
 export const userThunks = {
-  fetchMe: makeThunk("user/fetchMe", { url: endpoints.users.me }),
+  fetchMe: makeThunk("user/fetchMe", { url: endpoints.users.me, dedupe: true }),
   updateMe: makeThunk("user/updateMe", {
     method: "patch",
     url: endpoints.users.me,
@@ -233,7 +233,7 @@ export const productThunks = {
 };
 
 export const cartThunks = {
-  fetchCart: makeThunk("cart/fetchCart", { url: endpoints.carts.me }),
+  fetchCart: makeThunk("cart/fetchCart", { url: endpoints.carts.me, dedupe: true }),
   updateCart: makeThunk("cart/updateCart", {
     method: "put",
     url: endpoints.carts.me,
@@ -243,6 +243,7 @@ export const cartThunks = {
 
 export const orderThunks = {
   quoteOrder: makeThunk("order/quoteOrder", {
+    dedupe: true,
     method: "post",
     url: endpoints.orders.quote,
     data: body,
@@ -301,6 +302,7 @@ export const paymentThunks = {
 
 export const deliveryThunks = {
   checkServiceability: makeThunk("delivery/checkServiceability", {
+    dedupe: true,
     url: endpoints.delivery.serviceability,
     params: q,
   }),

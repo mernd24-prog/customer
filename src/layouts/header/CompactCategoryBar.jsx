@@ -19,7 +19,7 @@ export function CompactCategoryBar({
       ref={categoryBarRef}
       aria-label="Category Navigation"
       style={{ top: `var(${HEADER_HEIGHT_VAR}, 0px)` }}
-      className="fixed left-0 z-40 w-full bg-white/95 backdrop-blur !block"
+      className="fixed left-0 z-40 w-full customer-category-surface backdrop-blur !block"
     >
       <div className="relative w-full">
         <div className="customer-container hide-scrollbar flex h-[44px] items-center justify-start gap-5 overflow-x-auto whitespace-nowrap sm:gap-7 lg:h-[46px]">

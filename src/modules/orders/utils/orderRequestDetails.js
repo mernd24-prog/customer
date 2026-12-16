@@ -13,6 +13,8 @@ export const requestItemRefundAmount = (record = {}, entry = {}, type = 'return'
   const total = requestAmount(record.refundAmount, record.refund_amount, record.refund?.amount, record.refundBreakup?.totalRefundAmount);
   const own = requestAmount(entry.refundAmount, entry.refund_amount);
   if (type !== 'cancellation') return own ?? (entries.length === 1 ? total : null);
+  const allocation = requestAmount(record.metadata?.itemRefundAllocations?.[requestItemId(entry)]?.amount);
+  if (allocation !== null) return allocation;
   if (total === null || !entries.length) return own;
   const index = entries.indexOf(entry) >= 0 ? entries.indexOf(entry) : entries.findIndex(item => requestItemId(item) === requestItemId(entry));
   if (index < 0) return own;

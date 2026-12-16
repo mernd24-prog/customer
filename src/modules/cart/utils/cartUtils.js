@@ -159,6 +159,7 @@ export function adaptItemForCard(item, fullProduct = null) {
     attributes,
     stockMessage,
     increaseDisabled: outOfStock || stockLimitReached || maxOrderLimitReached,
+    _resolvedProduct: product,
     _raw: item,
   };
 }

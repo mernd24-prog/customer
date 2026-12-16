@@ -1,5 +1,7 @@
+import OrderGroupCard from "../components/OrderGroupCard";
+import { groupOrderEntries } from "../utils/orderGroups";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import {
   Truck,
   CheckCircle2,
@@ -24,7 +26,6 @@ import { useOrderList } from "../controllers/useOrderList";
 import { ReviewModal } from "../components/OrderItemReview";
 import OrderItemSummaryCard from "../components/OrderItemSummaryCard";
 
-import { getOpaqueOrderPath } from "../../../utils/routeTokens";
 import { getReviewProductId, getReviewOrderItemId } from "../utils/orderItems";
 
 import {
@@ -243,19 +244,19 @@ export default function OrderListPage({ returnOnly = false }) {
                       options={[
                         {
                           value: 10,
-                          label: "10 per page",
+                          label: "10 orders per page",
                         },
                         {
                           value: 20,
-                          label: "20 per page",
+                          label: "20 orders per page",
                         },
                         {
                           value: 30,
-                          label: "30 per page",
+                          label: "30 orders per page",
                         },
                         {
                           value: 40,
-                          label: "40 per page",
+                          label: "40 orders per page",
                         },
                       ]}
                       value={pageSize}
@@ -340,21 +341,25 @@ export default function OrderListPage({ returnOnly = false }) {
               }}
             >
               <div className="flex flex-col gap-3">
-                {orderItemsList.map((entry) => {
-                  const order = entry?.order;
-                  const item = entry?.item || entry;
-                  return (
-                    <OrderItemSummaryCard
-                      key={`${getOrderId(order)}:${getOrderItemId(item)}`}
-                      order={order}
-                      item={item}
-                      status={entry?.itemStatus}
-                      returns={entry?.returns}
-                      locallyReviewedProducts={locallyReviewedProducts}
-                      onReviewClick={handleReviewClick}
-                    />
-                  );
-                })}
+                {groupOrderEntries(orderItemsList).map(({ key, order, entries }) => (
+                  <OrderGroupCard key={key} order={order} visibleItemCount={entries.length}>
+                    {entries.map((entry) => {
+                      const item = entry?.item || entry;
+                      return (
+                        <OrderItemSummaryCard
+                          key={`${key}:${getOrderItemId(item)}`}
+                          grouped
+                          order={entry.order}
+                          item={item}
+                          status={entry.itemStatus}
+                          returns={entry.returns}
+                          locallyReviewedProducts={locallyReviewedProducts}
+                          onReviewClick={handleReviewClick}
+                        />
+                      );
+                    })}
+                  </OrderGroupCard>
+                ))}
               </div>
 
               {orderItemsList.length > 0 && (

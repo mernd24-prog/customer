@@ -1,3 +1,4 @@
+import OrderRequestRefundSummary from "./OrderRequestRefundSummary";
 import DetailSectionCard from "../../../components/ui/layout/DetailSectionCard";
 import { formatMoney } from "../../../utils/ecommerce/money";
 import ShowMoreText from "../../../utils/showMore";
@@ -130,11 +131,19 @@ function OrderPaymentSummary({
   shipping,
   shippingLoading = false,
   shippingUnavailable = false,
+  shippingMessage,
+  platformFeeMessage,
+  showPlatformFee = false,
+  amountLabel,
   customerPlatformFee,
   customerPlatformFeeTax,
   customerAmount,
   paymentMethod,
   cancellations = [],
+  returns = [],
+  itemSummary = false,
+  selectedItemId,
+  codCharge,
   tax,
   taxBreakup,
   taxIncluded,
@@ -142,6 +151,7 @@ function OrderPaymentSummary({
   shippingAddress,
 
   // Cart Props
+  cartItemsContent,
   mrpSubtotal,
   productDiscount,
   couponDiscount,
@@ -172,7 +182,7 @@ function OrderPaymentSummary({
 
   return (
     <DetailSectionCard
-      title={title}
+      title={itemSummary ? "Item Payment Summary" : title}
       className="h-full w-full"
       borderClassName="border-[#CE9F2D66]"
       bodyClassName="flex flex-col px-3 py-4 text-sm sm:px-5 sm:py-5"
@@ -207,7 +217,8 @@ function OrderPaymentSummary({
         </>
       )}
 
-      {variant === "cart" && asNumber?.(mrpSubtotal) > 0 && (
+      {variant === "cart" && cartItemsContent}
+      {variant === "cart" && !cartItemsContent && asNumber?.(mrpSubtotal) > 0 && (
         <div>
           <SummaryRow
             label={`MRP (${itemCount || 0} ${
@@ -220,7 +231,7 @@ function OrderPaymentSummary({
 
       {variant === "cart" && subtotal !== undefined && (
         <div className="border-t border-[#04258626] pt-2">
-          <SummaryRow label="Price" value={formatMoney(subtotal, currency)} />
+          <SummaryRow label={variant === "cart" && cartItemsContent ? "Product subtotal" : "Price"} value={formatMoney(subtotal, currency)} />
         </div>
       )}
 
@@ -238,7 +249,7 @@ function OrderPaymentSummary({
         </div>
       )}
       {/* Product Discount */}
-      {variant === "cart" && asNumber?.(productDiscount) > 0 && (
+      {variant === "cart" && !cartItemsContent && asNumber?.(productDiscount) > 0 && (
         <div className="border-t  border-[#04258626] pt-2">
           <SummaryRow
             label="Product Discount"
@@ -318,12 +329,15 @@ function OrderPaymentSummary({
       )}
 
       {/* Shipping */}
-      {variant !== "cart" && (
+      {(variant !== "cart" || shippingMessage !== undefined) && (!itemSummary || asNumber?.(shipping) > 0) && (
         <div className="border-t border-[#04258626] pt-2">
           <SummaryRow
             label="Shipping (Collected for Seller)"
+            valueClassName={shippingMessage ? "max-w-[58%] whitespace-normal break-words text-xs" : ""}
             value={
-              shippingUnavailable
+              shippingMessage
+                ? shippingMessage
+                : shippingUnavailable
                 ? "Unavailable"
                 : shippingLoading
                 ? (
@@ -344,7 +358,12 @@ function OrderPaymentSummary({
         </div>
       )}
 
-      {asNumber?.(customerPlatformFee) > 0 && (
+      {platformFeeMessage && (
+        <div className="border-t border-[#04258626] pt-2">
+          <SummaryRow label="Platform fee" value={platformFeeMessage} valueClassName="max-w-[58%] whitespace-normal break-words text-xs" />
+        </div>
+      )}
+      {(asNumber?.(customerPlatformFee) > 0 || (showPlatformFee && !platformFeeMessage)) && (
         <div className="border-t border-[#04258626] pt-2">
           <SummaryRow
             label={
@@ -377,45 +396,35 @@ function OrderPaymentSummary({
         </div>
       )}
 
+      {(itemSummary || variant === "cart") && asNumber?.(taxPayable) > 0 && (
+        <div className="border-t border-[#04258626] pt-2">
+          <SummaryRow label="Product GST added" value={formatMoney(taxPayable, currency)} />
+        </div>
+      )}
+      {itemSummary && asNumber?.(codCharge) > 0 && (
+        <div className="border-t border-[#04258626] pt-2">
+          <SummaryRow label="COD charge" value={formatMoney(codCharge, currency)} />
+        </div>
+      )}
+
       {/* Total */}
       <div className="border-t border-dashed border-[#04258626] pt-2">
         <SummaryRow
           label={
-            variant === "checkout"
+            amountLabel || (variant === "checkout"
               ? "Total Payable"
               : variant === "cart"
                 ? "Total Amount"
-                : "Order Amount"
+                : itemSummary ? "Original Item Total" : "Order Amount")
           }
           value={formatMoney(customerAmount || 0, currency)}
         />
       </div>
 
-      {variant === "order" && cancellations.map((cancellation) => {
-        const status = cancellation.refund_status || cancellation.refundStatus;
-        const amount = Number(cancellation.refund_amount ?? cancellation.refundAmount ?? 0);
-        if (!status || status === "not_required" || amount <= 0 ||
-          ["rejected", "cancelled"].includes(cancellation.status)) return null;
-        const metadata = cancellation.metadata || {};
-        const fee = Number(metadata.platformFeeRefundAmount || 0);
-        const label = status === "completed" ? "Cancellation Refund Completed"
-          : status === "failed" ? "Cancellation Refund Failed"
-          : status === "manual_review" ? "Cancellation Refund Under Review"
-          : "Cancellation Refund Pending";
-        return (
-          <div key={cancellation.id} className="border-t border-[#04258626] pt-2">
-            <SummaryRow label={label} value={formatMoney(amount, currency)} />
-            {fee > 0 && (
-              <p className="mt-1 text-xs leading-5 text-[#65718b]">
-                Includes {formatMoney(fee, currency)} in platform fees (including applicable GST).
-              </p>
-            )}
-            <p className="mt-1 text-xs leading-5 text-[#65718b]">
-              Order Amount shows the original purchase total.
-            </p>
-          </div>
-        );
-      })}
+      {variant === "order" && (
+        <OrderRequestRefundSummary cancellations={cancellations} returns={returns}
+          selectedItemId={selectedItemId} currency={currency} />
+      )}
 
       {variant === "checkout" && visiblePaymentMethods.length > 0 && (
         <div className="pt-4">

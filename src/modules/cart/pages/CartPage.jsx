@@ -1,3 +1,4 @@
+import { getCartPricingPresentation } from "../utils/cartPricingPresentation";
 import { useEffect, useRef, useState } from "react";
 import Seo from "../../../components/ui/Seo";
 import ApiState from "../../../components/ui/ApiState";
@@ -10,14 +11,15 @@ import ProductCard from "../../products/components/ProductCard";
 import Breadcrumbs from "../../common/components/Breadcrumbs";
 import { ConfirmModal } from "../../../components/ui";
 import GuestOtpAuthModal from "../../../components/ui/overlay/GuestOtpAuthModal";
-import OrderPaymentSummary from "../../orders/components/OrderPaymentSummary";
+import CartPaymentSummary from "../components/CartPaymentSummary";
+import useCartPricing from "../controllers/useCartPricing";
+import { getCartItemIssue } from "../utils/cartValidation";
 import { DynamicButton } from "../../../components/ui/button";
 import { PillButton } from "../../../components/ui/button/buttonSpecialized";
 import { DynamicInput } from "../../../components/ui/input";
 
 import { ArrowRight, CircleAlert, X } from "lucide-react";
 import { CART_PAGE_SKELETON } from "../../../components/ui/skeleton/layouts";
-import { formatMoney, toNum } from "../../../utils/ecommerce/money";
 import { PageContainer } from "../../../components/ui/layout";
 import {
   normalizeCartItemId,
@@ -58,15 +60,12 @@ export default function CartPage() {
     handleIncrease,
     handleDecrease,
     handleRemove,
+    handleRemoveMany,
     handleSaveForLater,
     handleBuyNow,
     mrpSubtotal,
     sellingSubtotal,
     productSavings,
-    extraCoupon,
-    extraWallet,
-    shippingTotal,
-    totalPayable,
     totalSavings,
     savedForLaterItems,
     wishlist,
@@ -86,12 +85,9 @@ export default function CartPage() {
     tokenStorage.getAccessToken() || tokenStorage.getRefreshToken(),
   );
 
-  const stockBlockedItems = selectedItems.filter((item) => {
-    if (item?.stock === null || item?.stock === undefined) return false;
-    const stock = Number(item.stock);
-    const quantity = Math.max(1, Number(item?.quantity || 1));
-    return Number.isFinite(stock) && (stock <= 0 || quantity > stock);
-  });
+  const pricing = useCartPricing(selectedItems, currentUser);
+  const pricingPresentation = getCartPricingPresentation(selectedItems, pricing);
+  const stockBlockedItems = selectedItems.filter(item => getCartItemIssue(item));
   const checkoutBlockedByStock = stockBlockedItems.length > 0;
   const checkoutButtonText = !selectedItems.length
     ? "Select products to checkout"
@@ -99,25 +95,28 @@ export default function CartPage() {
       ? "Review unavailable items"
       : "Proceed to Checkout";
 
-  const getStockIssueLabel = (item) => {
-    const stock = Number(item?.stock);
-    const quantity = Math.max(1, Number(item?.quantity || 1));
-
-    if (Number.isFinite(stock) && stock <= 0) return "Out of stock";
-    if (Number.isFinite(stock) && quantity > stock) {
-      return `Only ${stock} ${stock === 1 ? "unit" : "units"} available`;
-    }
-
-    return "Unavailable";
-  };
+  const getStockIssueLabel = (item) => getCartItemIssue(item) || "Unavailable";
 
   const removeOutOfStockItems = () => {
-    if (!stockBlockedItems.length) return;
-
-    stockBlockedItems.forEach((item) => {
-      if (item?.id) handleRemove(item.id);
-    });
+    if (stockBlockedItems.length) handleRemoveMany(stockBlockedItems.map(item => item.id));
   };
+
+  const handleCheckout = (reviewAddress = false) => {
+    if (!selectedItems.length || checkoutBlockedByStock || pricing.loading ||
+        ((pricing.error || pricing.deliveryError) && reviewAddress !== true)) return;
+    window.sessionStorage.removeItem(BUY_NOW_STORAGE_KEY);
+    window.sessionStorage.setItem(SELECTED_CHECKOUT_STORAGE_KEY, JSON.stringify(selectedItemIds));
+    if (!currentUser) { setShowGuestOtpModal(true); return; }
+    navigate("/checkout");
+  };
+  const paymentSummary = <CartPaymentSummary
+    pricing={pricing} presentation={pricingPresentation} selectedItems={selectedItems}
+    mrpSubtotal={mrpSubtotal} sellingSubtotal={sellingSubtotal}
+    productSavings={productSavings} totalSavings={totalSavings}
+    checkoutButtonText={checkoutButtonText}
+    disabled={!selectedItems.length || checkoutBlockedByStock}
+    onCheckout={handleCheckout}
+  />;
 
   const highlightUnavailableItem = (item) => {
     const itemId = normalizeCartItemId(item);
@@ -315,42 +314,7 @@ export default function CartPage() {
                   )}
                   {hasCartItems && (
                     <div className="block pt-0.5 lg:hidden">
-                      <OrderPaymentSummary
-                        variant="cart"
-                        mrpSubtotal={mrpSubtotal}
-                        subtotal={sellingSubtotal}
-                        productDiscount={productSavings}
-                        couponDiscount={extraCoupon}
-                        walletDiscount={extraWallet}
-                        shipping={shippingTotal}
-                        customerAmount={totalPayable}
-                        totalSavings={totalSavings}
-                        itemCount={selectedItemCount}
-                        currency="INR"
-                        title="Order Summary"
-                        formatMoney={formatMoney}
-                        asNumber={toNum}
-                        buttonText={checkoutButtonText}
-                        disabled={
-                          !selectedItems.length || checkoutBlockedByStock
-                        }
-                        onCheckout={() => {
-                          if (!selectedItems.length || checkoutBlockedByStock)
-                            return;
-
-                          window.sessionStorage.removeItem(BUY_NOW_STORAGE_KEY);
-                          window.sessionStorage.setItem(
-                            SELECTED_CHECKOUT_STORAGE_KEY,
-                            JSON.stringify(selectedItemIds),
-                          );
-
-                          if (!currentUser) {
-                            setShowGuestOtpModal(true);
-                            return;
-                          }
-                          navigate("/checkout");
-                        }}
-                      />
+                      {paymentSummary}
                     </div>
                   )}
 
@@ -370,40 +334,7 @@ export default function CartPage() {
               sidebarContent={
                 hasCartItems && (
                   <div className="hidden w-full min-w-0 lg:block">
-                    <OrderPaymentSummary
-                      variant="cart"
-                      mrpSubtotal={mrpSubtotal}
-                      subtotal={sellingSubtotal}
-                      productDiscount={productSavings}
-                      couponDiscount={extraCoupon}
-                      walletDiscount={extraWallet}
-                      shipping={shippingTotal}
-                      customerAmount={totalPayable}
-                      totalSavings={totalSavings}
-                      itemCount={selectedItemCount}
-                      currency="INR"
-                      title="Order Summary"
-                      formatMoney={formatMoney}
-                      asNumber={toNum}
-                      buttonText={checkoutButtonText}
-                      disabled={!selectedItems.length || checkoutBlockedByStock}
-                      onCheckout={() => {
-                        if (!selectedItems.length || checkoutBlockedByStock)
-                          return;
-
-                        window.sessionStorage.removeItem(BUY_NOW_STORAGE_KEY);
-                        window.sessionStorage.setItem(
-                          SELECTED_CHECKOUT_STORAGE_KEY,
-                          JSON.stringify(selectedItemIds),
-                        );
-
-                        if (!currentUser) {
-                          setShowGuestOtpModal(true);
-                          return;
-                        }
-                        navigate("/checkout");
-                      }}
-                    />
+                    {paymentSummary}
                   </div>
                 )
               }

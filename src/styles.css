@@ -1033,3 +1033,12 @@ body { font-size: var(--ui-body); line-height: var(--ui-leading); }
 .animate-chat-glow-vibrate {
   animation: chatVibrateGlow 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
+
+/* One promotional gradient for the full-width header and campaign section. */
+:root {
+  --customer-promo-gradient: linear-gradient(135deg, #fff4d6 0%, #faf6ee 50%, #f2eadc 100%);
+}
+.customer-category-surface {
+  background-color: #faf6ee;
+  background-image: var(--customer-promo-gradient);
+}

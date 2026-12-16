@@ -1,3 +1,4 @@
+import { createInFlightDeduper, stableRequestKey } from "../utils/requests/inFlight";
 import axios from "axios";
 import { endpoints } from "./endpoints";
 import { normalizeApiError, normalizeApiResponse } from "./normalizeApiError";
@@ -35,6 +36,7 @@ const api = axios.create({
   },
 });
 
+const shareInFlightRequest = createInFlightDeduper();
 let refreshPromise = null;
 const pendingCachedGetRequests = new Map();
 let serviceUnavailable = false;
@@ -276,6 +278,7 @@ export async function apiRequest({
   cache = false,
   cacheTtl,
   cacheKey,
+  dedupe = false,
 }) {
   const normalizedMethod = method.toLowerCase();
   const shouldCache = cache && normalizedMethod === "get";
@@ -295,7 +298,7 @@ export async function apiRequest({
     if (pending) return pending;
   }
 
-  const requestPromise = (async () => {
+  const execute = async () => {
     const response = await requestWithReadRetry({
       method,
       url,
@@ -313,7 +316,11 @@ export async function apiRequest({
     }
 
     return result;
-  })();
+  };
+  // Opt in only for reads and non-mutating pricing quotes, scoped to session.
+  const requestPromise = dedupe
+    ? shareInFlightRequest(stableRequestKey([tokenStorage.getAccessToken() || 'guest', normalizedMethod, url, params, data]), execute)
+    : execute();
 
   if (shouldCache) {
     pendingCachedGetRequests.set(resolvedCacheKey, requestPromise);

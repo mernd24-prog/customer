@@ -197,7 +197,7 @@ export const CategoryBar = ({
         <nav
           aria-label="Category Navigation Loading"
           style={{ top: `var(${HEADER_HEIGHT_VAR}, 0px)` }}
-          className="fixed left-0 z-40 w-full bg-white border-b border-[var(--customer-border)]"
+          className="fixed left-0 z-40 w-full customer-category-surface border-b border-[var(--customer-border)]"
         >
           <div className="customer-container mx-auto w-full relative">
             <div className="w-full overflow-x-auto hide-scrollbar">
@@ -217,7 +217,7 @@ export const CategoryBar = ({
     }
 
     return (
-      <header className="relative left-1/2 mb-8 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-[#FFF8ED] border-b border-[#EAD8B5] flex items-stretch min-h-[85px] sm:min-h-[112px] lg:min-h-[140px]">
+      <header className="relative left-1/2 mb-8 right-1/2 -ml-[50vw] -mr-[50vw] w-screen customer-category-surface border-b border-[#EAD8B5] flex items-stretch min-h-[85px] sm:min-h-[112px] lg:min-h-[140px]">
         <div className="customer-container mx-auto w-full relative z-20 flex items-stretch px-2 sm:px-4">
           <div className="w-full overflow-x-auto hide-scrollbar flex items-stretch">
             <div className="mx-auto flex w-full min-w-max xl:min-w-0 items-stretch justify-between gap-1 sm:gap-1.5 lg:gap-2.5 py-3 sm:pt-4 sm:pb-2.5 lg:pt-4.5 lg:pb-3">
@@ -260,7 +260,7 @@ export const CategoryBar = ({
   return (
     <header
       ref={categoryBarRef}
-      className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-[#FFF8ED] border-b border-[#EAD8B5] flex items-stretch min-h-[85px] sm:min-h-[112px] lg:min-h-[150px]"
+      className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen customer-category-surface border-b border-[#EAD8B5] flex items-stretch min-h-[85px] sm:min-h-[112px] lg:min-h-[150px]"
     >
       <div className="customer-container mx-auto w-full relative z-20 flex items-stretch px-2 sm:px-4">
         <div className="w-full overflow-x-auto hide-scrollbar flex items-stretch">
@@ -347,7 +347,7 @@ export const CategoryBar = ({
         style={{ top: `var(${HEADER_HEIGHT_VAR}, 0px)` }}
         className={`fixed left-0 z-40 w-full
     border-0
-    bg-white
+    customer-category-surface
     shadow-none
     transition-all duration-300 ease-out
     will-change-transform

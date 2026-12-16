@@ -1,3 +1,4 @@
+import { groupOrderEntries } from "../utils/orderGroups";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -1467,8 +1468,11 @@ export function useOrderList({
     returnOnly,
   ]);
 
-  const totalOrders =
-    filteredOrderItems.length;
+  const filteredOrderGroups = useMemo(
+    () => groupOrderEntries(filteredOrderItems),
+    [filteredOrderItems],
+  );
+  const totalOrders = filteredOrderGroups.length;
 
   const totalPages = Math.max(
     1,
@@ -1503,12 +1507,9 @@ export function useOrderList({
       const endIndex =
         startIndex + pageSize;
 
-      return filteredOrderItems.slice(
-        startIndex,
-        endIndex,
-      );
+      return filteredOrderGroups.slice(startIndex, endIndex).flatMap(group => group.entries);
     }, [
-      filteredOrderItems,
+      filteredOrderGroups,
       currentPage,
       pageSize,
     ]);

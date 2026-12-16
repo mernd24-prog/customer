@@ -28,6 +28,7 @@ import {
 export default function OrderItemSummaryCard({
   order,
   item,
+  grouped = false,
   onReviewClick,
   status: suppliedStatus,
   returns = [],
@@ -157,7 +158,7 @@ export default function OrderItemSummaryCard({
                 : "Your order is being processed.";
 
   return (
-     <article className="group relative overflow-hidden border-b border-[#E5E1DA] bg-white lg:rounded-lg lg:border lg:border-[#E4CA8E]"> 
+     <article className={`group relative overflow-hidden bg-white ${grouped ? '' : 'border-b border-[#E5E1DA] lg:rounded-lg lg:border lg:border-[#E4CA8E]'}`}> 
 
      
 <div className="lg:hidden">
