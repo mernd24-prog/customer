@@ -454,7 +454,7 @@ export default function ProductCard({
             )}
 
             <h3
-              className="mt-1 line-clamp-2 text-sm font-semibold text-[var(--customer-ink)] sm:text-base"
+              className="mt-1 line-clamp-2 capitalize text-sm font-semibold text-[var(--customer-ink)] sm:text-base"
               title={title}
             >
               {title}
@@ -674,7 +674,7 @@ export default function ProductCard({
           </div>
 
           <h3
-            className="mt-1 truncate text-sm sm:text-sm font-medium text-[#171A3A] transition-colors"
+            className="mt-1 truncate capitalize text-sm sm:text-sm font-medium text-[#171A3A] transition-colors"
             title={title}
           >
             {title}

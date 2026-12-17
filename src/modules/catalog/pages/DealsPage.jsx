@@ -68,7 +68,7 @@ export default function DealsPage() {
       pageTitle={dealTitle}
       seoDescription={dealDescription}
       topContent={
-        <div className="relative full-banner mt-4 overflow-hidden bg-[#1B1D60]">
+        <div className="relative full-banner overflow-hidden bg-[#1B1D60]">
           <div className="h-[320px]">
             <div className="relative flex h-full items-center">
               <div className="customer-container w-full">

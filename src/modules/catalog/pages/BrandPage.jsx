@@ -76,7 +76,7 @@ export default function BrandPage() {
       resultsId="brand-results"
       pageTitle={`${brandName} Products`}
       topContent={
-        <div className=" relative full-banner mt-4 overflow-hidden bg-[#1B1D60]">
+        <div className="relative full-banner overflow-hidden bg-[#1B1D60]">
           <div className="grid h-[180px] gap-0 sm:h-[220px] md:h-[240px] lg:grid-cols-[52%_48%]">
             <div className="relative lg:hidden h-full">
               <div className="absolute inset-0 bg-black/30" />

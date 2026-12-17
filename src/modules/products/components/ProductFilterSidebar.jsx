@@ -108,7 +108,7 @@ export function FilterSection({
         <div className="flex w-full items-center justify-between gap-2">
           <DynamicButton
             onClick={() => setOpen((value) => !value)}
-            className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left font-dm-sans text-[15px] font-semibold leading-none tracking-[-0.01em] text-[#1B1D60] transition-colors duration-200 sm:text-[16px]"
+            className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left font-dm-sans text-[15px] font-semibold leading-none tracking-[-0.01em] text-[#CE9F2D] transition-colors duration-200 hover:text-[#B8860B] sm:text-[16px]"
           >
             <span className="  items-center justify-center flex min-h-[20px] truncate uppercase">{title}</span>
             <ChevronDown
@@ -948,7 +948,7 @@ export default function ProductFilterSidebar({
 >
       <div className="w-full shrink-0 shadow-none">
         <div className="flex items-center justify-between gap-3 border-b border-[#EEDFB9] px-4 py-3 sm:px-4 sm:py-2.5">
-          <h3 className="text-[15px] font-semibold normal-case tracking-[-0.01em] text-[#1B1D60]  sm:text-[20px]">Filters</h3>
+          <h3 className="text-[15px] font-semibold normal-case tracking-[-0.01em] text-[#CE9F2D]  sm:text-[20px]">Filters</h3>
 
           {onClearAll && (
             <DynamicButton
