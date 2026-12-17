@@ -176,7 +176,7 @@ export default function CartItemCard({
           {/* Product title */}
           {productPath ? (
             <Link to={productPath} className="block w-full min-w-0">
-              <h3 className="w-full truncate whitespace-nowrap text-[13px] font-bold leading-[19px] text-[#2D2D2D] transition hover:text-[#1B1D60] sm:line-clamp-2 sm:whitespace-normal sm:break-words sm:text-base sm:leading-6">
+              <h3 className="w-full capitalize truncate whitespace-nowrap text-[13px] font-bold leading-[19px] text-[#2D2D2D] transition hover:text-[#1B1D60] sm:line-clamp-2 sm:whitespace-normal sm:break-words sm:text-base sm:leading-6">
                 {item?.title}
               </h3>
             </Link>

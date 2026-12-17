@@ -32,21 +32,27 @@ export default function DiscountsSection({
       title="Discounts"
       headerClassName="!min-h-[36px] !px-3 !py-1.5 sm:!min-h-[50px] sm:!px-5 sm:!py-3"
     >
-      <div className="flex flex-col gap-3 px-2 py-2.5 sm:gap-4 sm:px-5 sm:py-5 lg:flex-row lg:gap-6 lg:px-6 lg:py-6">
-        <div className="flex-1">
+      <div className="p-4 sm:p-5">
+        <div className="min-w-0 w-full md:w-1/2">
           <FormField
             id="couponCode"
-            label="Coupon or Influencer Code"
-            placeholder="Enter Coupon or Influencer Code"
+            label="Coupon Code"
+            placeholder="Enter your code"
+            fieldClassName="block min-w-0 w-full"
+            className="w-full"
             registration={register("couponCode")}
             error={errors.couponCode}
             maxLength={30}
             loading={isCouponLoading}
             reserveErrorSpace={false}
+            aria-describedby="checkout-coupon-hint"
           />
+          <p id="checkout-coupon-hint" className="mt-2 text-xs leading-5 text-[var(--customer-muted)]" role="status" aria-live="polite">
+            {isCouponLoading ? "Checking your code…" : "Valid codes are applied automatically to your order."}
+          </p>
         </div>
 
-        <div className="flex-1">
+        {/* <div className="flex-1">
           <div className="grid gap-1 text-sm lg:gap-1.5 lg:text-base font-medium text-[var(--customer-ink)]">
             <span>Pay from Wallet</span>
             <label
@@ -86,7 +92,7 @@ export default function DiscountsSection({
             type="hidden"
             registration={register("walletAmount")}
           />
-        </div>
+        </div> */}
       </div>
     </DetailSectionCard>
   );

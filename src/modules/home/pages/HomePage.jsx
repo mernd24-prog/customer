@@ -9,6 +9,8 @@ import {
 import { fetchProducts } from "../../../modules/products/slices/productSlice";
 import { tokenStorage } from "../../../api/tokenStorage";
 import HomeCategoryGrid from "../../../components/home/HomeCategoryGrid";
+import HomeCategorySpotlights from "../../../components/home/HomeCategorySpotlights";
+import HomeNewArrivals from "../../../components/home/HomeNewArrivals";
 import Banner from "../../../layouts/HeroBanner";
 import { CategoryBar } from "../../../layouts/Header";
 import LazySection from "../../../components/ui/LazySection";
@@ -59,8 +61,7 @@ export function HomePage() {
       dispatch(fetchProducts({ limit: 18, page: 1, sort: "newest" }))
         .unwrap()
         .then((result) => {
-          const data = result?.data || {};
-          const list = getProductListFromResponse(data);
+          const list = getProductListFromResponse(result);
           setHomeProducts(list);
         })
         .catch(() => {})
@@ -71,13 +72,13 @@ export function HomePage() {
   }, [dispatch]);
 
   // Featured: top-rated from newest products; fall back to trending
- const featuredProducts = useMemo(() => {
-  const pool = products.length ? products : trendingProducts;
+  const featuredProducts = useMemo(() => {
+    const pool = products.length ? products : trendingProducts;
 
-  return pool
-    .filter((product) => product?.metadata?.featured === true)
-    .slice(0, 5);
-}, [products, trendingProducts]);
+    return pool
+      .filter((product) => product?.metadata?.featured === true)
+      .slice(0, 5);
+  }, [products, trendingProducts]);
 
   return (
     <AppErrorBoundary>
@@ -88,21 +89,15 @@ export function HomePage() {
       <Banner />
       <CategoryBar loading={!categoryRequestComplete && !categories.length} />
 
-      {categories.length > 0 && (
+      {/* {categories.length > 0 && (
         <HomeCategoryGrid
           categories={categories}
           loading={!categoryRequestComplete && !categories.length}
           title="Time for a Spring Refresh"
           subtitle=""
         />
-      )} 
-{/*        
-   <LazySection minHeight="280px">
-         <FeaturedCollectionsSection />
-       </LazySection> */}
-       <LazySection minHeight="380px">
-        <PromoCampaignCarousel data={promoCampaignPage} />
-      </LazySection> 
+      )} */}
+      <HomeCategorySpotlights categories={apiCategories} />
 
       <LazySection minHeight="150px">
         <ShoppingMadeEasyBanner data={shoppingBannerPage} />
@@ -119,27 +114,15 @@ export function HomePage() {
           />
         </LazySection>
       )}
+      <HomeNewArrivals
+        products={homeProducts}
+        categories={apiCategories}
+        loading={homeLoading}
+      />
 
-      {/* <LazySection minHeight="500px">
-        <section className="">
-          <ShowcaseSection
-            title="New Arrivals"
-            subtitle="Newly added products with trend-driven rankings"
-            headerbgColor="bg-white"
-            bodybgColor="bg-white"
-            gridClassName="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-9 xl:grid-cols-3"
-            items={newArrivalItems.length ? newArrivalItems : undefined}
-            CardComponent={NewArrivalCard}
-            skeletonVariant="new-arrivals"
-            skeletonCount={3}
-            className="mt-8"
-            actionLabel="View Shop"
-            actionHref="/products"
-            loading={loading}
-          />
-        </section>
-      </LazySection> */}
-
+      <LazySection minHeight="380px">
+        <PromoCampaignCarousel data={promoCampaignPage} />
+      </LazySection>
       {(products.length > 0 || trendingProducts.length > 0) && (
         <LazySection minHeight="400px">
           <div className="">
