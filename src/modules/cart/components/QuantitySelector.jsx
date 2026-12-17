@@ -16,7 +16,7 @@ export default function QuantitySelector({
   const atMax = max != null && quantity >= max;
   const disableIncrease = disabled || increaseDisabled || atMax;
   const message = String(increaseDisabledLabel || "").trim();
-  const isMaximumMessage = /^max\b/i.test(message);
+  const isErrorMessage = /^max\b|out\s+of\s+stock/i.test(message);
 
   return (
     <div
@@ -77,7 +77,7 @@ export default function QuantitySelector({
       {message && (
         <p
           className={`mt-1 text-center text-xs font-semibold leading-4 ${
-            isMaximumMessage ? "text-red-600" : "text-amber-600"
+            isErrorMessage ? "text-red-600" : "text-amber-600"
           }`}
         >
           {message}
