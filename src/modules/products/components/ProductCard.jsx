@@ -545,6 +545,11 @@ export default function ProductCard({
             {dealBadge}
           </span>
         )}
+        {!isInStock && (
+          <span className="whitespace-nowrap rounded bg-red-600 px-1 py-0.5 text-[9px] font-bold uppercase leading-none tracking-normal text-white shadow-xs sm:px-2 sm:text-xs sm:tracking-wide">
+            Out of Stock
+          </span>
+        )}
       </div>
       <Link
         to={to}

@@ -15,7 +15,6 @@ export default function CartItemCharges({ item, share, loading, issue, hasAddres
       : loading ? <p role="status" className="mt-2 flex items-center gap-1.5 text-xs text-[#65718b]"><Loader2 size={13} className="animate-spin" aria-hidden="true" />Checking charges…</p>
       : share ? <div className="mt-2 grid gap-1 text-xs text-[#65718b]">
         <div className="flex justify-between gap-3"><span>Shipping</span><span className="shrink-0 font-medium text-[#1B1D60]">{share.shipping > 0 ? formatMoney(share.shipping, 'INR') : 'No charge allocated'}</span></div>
-        {(share.platformFee > 0 || share.platformFeeTax > 0) && <div className="flex justify-between gap-3"><span>Platform fee{share.platformFeeTax > 0 ? ' (incl. GST)' : ''}</span><span className="shrink-0 font-medium text-[#1B1D60]">{formatMoney(share.platformFee + share.platformFeeTax, 'INR')}</span></div>}
       </div> : <p className="mt-2 text-xs leading-5 text-[#65718b]">{hasAddress ? 'Charges pending item validation' : 'Charges calculated at checkout'}</p>}
   </div>;
 }
