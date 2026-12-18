@@ -1,3 +1,4 @@
+import { getSharedShippingLines } from '../../checkout/utils/shippingBreakdown';
 import CartItemCharges from "./CartItemCharges";
 import { getCartItemIssue } from "../utils/cartValidation";
 import OrderPaymentSummary from '../../orders/components/OrderPaymentSummary';
@@ -8,7 +9,7 @@ export default function CartPaymentSummary({ pricing, presentation, selectedItem
   const { quote, amounts, loading, error, deliveryError, hasAddress, destination } = pricing;
   const quoteReady = Boolean(quote);
   const subtotal = quoteReady ? amounts.quoteSubtotal : sellingSubtotal;
-  const { shares, unallocatedShipping } = presentation;
+  const { shares, shippingLines = [] } = presentation;
   const pricingMessage = !selectedItems.length ? 'Select products to calculate charges'
     : !hasAddress ? 'Calculated at checkout after adding a delivery address'
     : error || deliveryError ? 'Unavailable — review the message below'
@@ -29,6 +30,7 @@ export default function CartPaymentSummary({ pricing, presentation, selectedItem
       productDiscount={quoteReady ? Math.max(0, mrpSubtotal - subtotal) : productSavings}
       discount={quoteReady ? amounts.quoteDiscount : 0}
       shipping={quoteReady ? amounts.quoteShipping : 0}
+      shippingBreakdown={getSharedShippingLines(shippingLines)}
       shippingMessage={pricingMessage}
       platformFeeMessage={!quoteReady ? pricingMessage : ''}
       showPlatformFee={quoteReady}
@@ -50,7 +52,7 @@ export default function CartPaymentSummary({ pricing, presentation, selectedItem
           <p className="mt-1 text-xs leading-5 text-[#65718b]">Final charges and payment options are confirmed at checkout.</p>
         </div>
       </div>
-      {unallocatedShipping > 0 && <p className="mt-2 border-t border-[#E7D9B8] pt-2 text-xs text-[#65718b]">Shared delivery charge: <span className="font-semibold text-[#1B1D60]">{formatMoney(unallocatedShipping, 'INR')}</span></p>}
+
     </div>
     {(error || deliveryError) && <div role="alert" className="rounded-lg border border-[#E4CA8E] bg-[#FFF9EB] p-3 sm:p-4">
       <div className="flex items-start gap-2.5">

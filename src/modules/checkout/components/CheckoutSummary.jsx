@@ -1,3 +1,4 @@
+import { getShippingBreakdown } from '../utils/shippingBreakdown';
 import { getQuotePricing } from "../utils/quotePricing";
 import { Banknote, Building2, CreditCard, Smartphone } from "lucide-react";
 
@@ -93,6 +94,7 @@ export default function CheckoutSummary({
         discount={quoteDiscount}
         walletDiscount={quoteWallet}
         shipping={quoteShipping}
+        shippingBreakdown={getShippingBreakdown(quote)}
         shippingLoading={!hasQuoteShipping && !shippingUnavailable}
         shippingUnavailable={shippingUnavailable}
         customerPlatformFee={customerPlatformFee}

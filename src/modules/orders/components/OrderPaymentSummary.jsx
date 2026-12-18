@@ -1,3 +1,4 @@
+import ShippingChargeBreakdown from '../../checkout/components/ShippingChargeBreakdown';
 import OrderRequestRefundSummary from "./OrderRequestRefundSummary";
 import DetailSectionCard from "../../../components/ui/layout/DetailSectionCard";
 import { formatMoney } from "../../../utils/ecommerce/money";
@@ -132,6 +133,7 @@ function OrderPaymentSummary({
   shippingLoading = false,
   shippingUnavailable = false,
   shippingMessage,
+  shippingBreakdown = [],
   platformFeeMessage,
   showPlatformFee = false,
   amountLabel,
@@ -355,6 +357,7 @@ function OrderPaymentSummary({
                   : formatMoney(shipping || 0, currency)
             }
           />
+          {!shippingMessage && !shippingLoading && !shippingUnavailable && <ShippingChargeBreakdown lines={shippingBreakdown} currency={currency} />}
         </div>
       )}
 

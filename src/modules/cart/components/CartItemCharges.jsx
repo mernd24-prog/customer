@@ -1,3 +1,4 @@
+import ShippingChargeBreakdown from '../../checkout/components/ShippingChargeBreakdown';
 import { Loader2, CircleAlert } from 'lucide-react';
 import { formatMoney } from '../../../utils/ecommerce/money';
 
@@ -13,8 +14,6 @@ export default function CartItemCharges({ item, share, loading, issue, hasAddres
     </div>
     {issue ? <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-[#8B5E23]"><CircleAlert size={13} className="mt-1 shrink-0" aria-hidden="true" />{issue}</p>
       : loading ? <p role="status" className="mt-2 flex items-center gap-1.5 text-xs text-[#65718b]"><Loader2 size={13} className="animate-spin" aria-hidden="true" />Checking charges…</p>
-      : share ? <div className="mt-2 grid gap-1 text-xs text-[#65718b]">
-        <div className="flex justify-between gap-3"><span>Shipping</span><span className="shrink-0 font-medium text-[#1B1D60]">{share.shipping > 0 ? formatMoney(share.shipping, 'INR') : 'No charge allocated'}</span></div>
-      </div> : <p className="mt-2 text-xs leading-5 text-[#65718b]">{hasAddress ? 'Charges pending item validation' : 'Charges calculated at checkout'}</p>}
+      : share ? <ShippingChargeBreakdown compact lines={share.shippingLines || []} /> : <p className="mt-2 text-xs leading-5 text-[#65718b]">{hasAddress ? 'Charges pending item validation' : 'Charges calculated at checkout'}</p>}
   </div>;
 }
