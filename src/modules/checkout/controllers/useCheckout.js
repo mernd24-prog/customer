@@ -108,6 +108,43 @@ import {
   openRazorpayCheckout,
 } from "../utils/checkoutUtils";
 
+const CHECKOUT_COUPON_STORAGE_KEY = "sam_global_checkout_coupon";
+
+const readStoredCheckoutCoupon = () => {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const stored = window.sessionStorage.getItem(CHECKOUT_COUPON_STORAGE_KEY);
+    const parsed = stored ? JSON.parse(stored) : null;
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+const storeCheckoutCoupon = (fingerprint, code) => {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.sessionStorage.setItem(
+      CHECKOUT_COUPON_STORAGE_KEY,
+      JSON.stringify({ fingerprint, code }),
+    );
+  } catch {
+    // Checkout can continue if session storage is unavailable.
+  }
+};
+
+const clearStoredCheckoutCoupon = () => {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.sessionStorage.removeItem(CHECKOUT_COUPON_STORAGE_KEY);
+  } catch {
+    // Checkout can continue if session storage is unavailable.
+  }
+};
+
 export default function useCheckout() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -369,43 +406,6 @@ export default function useCheckout() {
   const selectedState = watch("state");
   const selectedCity = watch("city");
   const watchedPostalCode = watch("postalCode");
-  const watchedCouponCode = watch("couponCode");
-  const [debouncedCouponCode, setDebouncedCouponCode] = useState("");
-  const [isCouponDebouncing, setIsCouponDebouncing] = useState(false);
-
-  useEffect(() => {
-    const rawValue = (watchedCouponCode || "").trim();
-
-    if (rawValue.length > 30) {
-      setValue("couponCode", rawValue.slice(0, 30), { shouldValidate: true });
-      return;
-    }
-
-    if (!rawValue) {
-      clearErrors("couponCode");
-      setIsCouponDebouncing(false);
-      setDebouncedCouponCode("");
-      return;
-    }
-
-    setIsCouponDebouncing(true);
-
-    const timer = setTimeout(() => {
-      setIsCouponDebouncing(false);
-      if (rawValue.length > 0 && rawValue.length < 3) {
-        setError("couponCode", {
-          type: "manual",
-          message: "Code must be at least 3 characters",
-        });
-        setDebouncedCouponCode("");
-      } else if (rawValue.length <= 30) {
-        clearErrors("couponCode");
-        setDebouncedCouponCode(rawValue);
-      }
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, [watchedCouponCode, setError, clearErrors, setValue]);
 
   const watchedWalletAmount = watch("walletAmount");
   const watchedFullName = watch("fullName");
@@ -663,6 +663,95 @@ export default function useCheckout() {
     () => getCheckoutIdempotencyBaseKey(checkoutFingerprint),
     [checkoutFingerprint],
   );
+  const [storedCouponAtStart] = useState(readStoredCheckoutCoupon);
+  const [couponCodeInput, setCouponCodeInput] = useState(
+    () => String(storedCouponAtStart?.code || ""),
+  );
+  const [appliedCouponCode, setAppliedCouponCode] = useState(
+    () => String(storedCouponAtStart?.code || ""),
+  );
+  const [couponError, setCouponError] = useState("");
+  const [isCouponApplying, setIsCouponApplying] = useState(false);
+  const [couponApplyVersion, setCouponApplyVersion] = useState(0);
+
+  useEffect(() => {
+    if (!orderItems.length) return;
+
+    const storedCoupon = readStoredCheckoutCoupon();
+    if (!storedCoupon) return;
+
+    if (storedCoupon.fingerprint !== checkoutFingerprint) {
+      clearStoredCheckoutCoupon();
+      setCouponCodeInput("");
+      setAppliedCouponCode("");
+      setCouponError("");
+      return;
+    }
+
+    const validation = couponCodeField.safeParse(storedCoupon.code);
+    if (!validation.success || !validation.data) {
+      clearStoredCheckoutCoupon();
+      setCouponCodeInput("");
+      setAppliedCouponCode("");
+      return;
+    }
+
+    const restoredCode = validation.data;
+    setCouponCodeInput(restoredCode);
+    setAppliedCouponCode(restoredCode);
+  }, [checkoutFingerprint, orderItems.length]);
+
+  const handleCouponCodeChange = useCallback((value) => {
+    setCouponCodeInput(String(value || "").slice(0, 30));
+    setCouponError("");
+  }, []);
+
+  const applyCoupon = useCallback(() => {
+    const rawCode = couponCodeInput.trim();
+
+    if (!rawCode) {
+      if (!appliedCouponCode) {
+        setCouponError("Enter a coupon code.");
+        return;
+      }
+
+      clearStoredCheckoutCoupon();
+      setCouponError("");
+      setQuoteError("");
+      setAppliedCouponCode("");
+      setIsCouponApplying(true);
+      setCouponApplyVersion((version) => version + 1);
+      return;
+    }
+
+    if (!orderItems.length) {
+      setCouponError("Please wait for your order items to load, then try again.");
+      return;
+    }
+
+    const validation = couponCodeField.safeParse(rawCode);
+    if (!validation.success) {
+      setCouponError(
+        validation.error.issues[0]?.message || "Enter a valid coupon code.",
+      );
+      return;
+    }
+
+    const normalizedCode = validation.data || "";
+    storeCheckoutCoupon(checkoutFingerprint, normalizedCode);
+    setCouponCodeInput(normalizedCode);
+    setCouponError("");
+    setQuoteError("");
+    setAppliedCouponCode(normalizedCode);
+    setIsCouponApplying(true);
+    setCouponApplyVersion((version) => version + 1);
+  }, [
+    appliedCouponCode,
+    checkoutFingerprint,
+    couponCodeInput,
+    orderItems.length,
+  ]);
+
   const paymentSellerContext = useMemo(() => {
     const sellerOrderAmounts = {};
     let productCodDisabled = false;
@@ -697,7 +786,7 @@ export default function useCheckout() {
     if (!quoteShippingAddress || !orderItems.length) return null;
     return {
       currency: "INR",
-      couponCode: debouncedCouponCode || undefined,
+      couponCode: appliedCouponCode || undefined,
       walletAmount: Number(watchedWalletAmount || 0),
       paymentProvider,
       shippingAddress: quoteShippingAddress,
@@ -707,7 +796,7 @@ export default function useCheckout() {
     orderItems,
     paymentProvider,
     quoteShippingAddress,
-    debouncedCouponCode,
+    appliedCouponCode,
     watchedWalletAmount,
   ]);
   const clientDeliverabilityBlockers = useMemo(
@@ -881,7 +970,7 @@ export default function useCheckout() {
     total,
   ]);
 
-  const quotePayloadKey = stableRequestKey(quotePayload);
+  const quotePayloadKey = stableRequestKey([quotePayload, couponApplyVersion]);
   const prevQuotePayloadRef = useRef(quotePayload);
 
   useEffect(() => {
@@ -889,6 +978,7 @@ export default function useCheckout() {
       setQuoteData(null);
       setQuoteError("");
       setQuoteLoading(false);
+      setIsCouponApplying(false);
       return undefined;
     }
 
@@ -901,6 +991,7 @@ export default function useCheckout() {
       setQuoteData(null);
       setQuoteError(deliverabilityError);
       setQuoteLoading(false);
+      setIsCouponApplying(false);
       return undefined;
     }
 
@@ -950,6 +1041,7 @@ export default function useCheckout() {
         .then((result) => {
           if (active) {
             setQuoteData(result.data || null);
+            if (quotePayload.couponCode) setCouponError("");
             notify.success({
               title: successTitle,
               message: successMessage,
@@ -982,10 +1074,7 @@ export default function useCheckout() {
             // A coupon validation failure does not invalidate the last valid
             // delivery quote. Keep shipping and fee rows visible while the
             // coupon error is shown.
-            setError("couponCode", {
-              type: "manual",
-              message: rawMsg || "Invalid coupon or influencer code",
-            });
+            setCouponError(rawMsg || "Invalid coupon or influencer code");
           } else {
             setQuoteData(null);
           }
@@ -997,7 +1086,10 @@ export default function useCheckout() {
           });
         })
         .finally(() => {
-          if (active) setQuoteLoading(false);
+          if (active) {
+            setQuoteLoading(false);
+            setIsCouponApplying(false);
+          }
         });
     }, 450);
 
@@ -1021,7 +1113,7 @@ export default function useCheckout() {
       state: values.state,
       postalCode: values.postalCode,
       country: values.country,
-      couponCode: values.couponCode,
+      couponCode: appliedCouponCode,
       walletAmount: values.walletAmount,
     });
 
@@ -1181,6 +1273,7 @@ export default function useCheckout() {
 
     const completeCheckout = (orderId) => {
       setCompletedCheckout(orderId);
+      clearStoredCheckoutCoupon();
       if (isBuyNowCheckout) {
         window.sessionStorage.removeItem(BUY_NOW_STORAGE_KEY);
       }
@@ -1263,7 +1356,7 @@ export default function useCheckout() {
         return;
       }
 
-      if (quoteLoading) {
+      if (quoteLoading || isCouponApplying) {
         setError("root", {
           type: "manual",
           message: "Please wait while we check delivery and shipping charges.",
@@ -1286,12 +1379,12 @@ export default function useCheckout() {
         dispatch,
         createOrder({
           currency: "INR",
-          couponCode: values.couponCode || undefined,
+          couponCode: appliedCouponCode || undefined,
           walletAmount,
           paymentProvider,
           idempotencyKey: createCheckoutPricingKey({
             baseKey: checkoutIdempotencyBaseKey,
-            couponCode: values.couponCode,
+            couponCode: appliedCouponCode,
             walletAmount,
             paymentProvider,
             payableAmount: quotePayableAmount,
@@ -1464,8 +1557,8 @@ export default function useCheckout() {
             : error?.message ||
               error?.error?.message ||
               "Unable to place the order";
-        if (values.couponCode) {
-          setError("couponCode", { type: "manual", message });
+        if (appliedCouponCode) {
+          setCouponError(message);
         }
         setError("root", { type: "manual", message });
       }
@@ -1543,7 +1636,12 @@ export default function useCheckout() {
     selectedState,
     selectedCity,
     watchedPostalCode,
-    watchedCouponCode,
+    couponCodeInput,
+    appliedCouponCode,
+    couponError,
+    handleCouponCodeChange,
+    applyCoupon,
+    isCouponApplying,
     watchedWalletAmount,
     watchedFullName,
     watchedDialCode,
@@ -1572,6 +1670,5 @@ export default function useCheckout() {
     saveCheckoutAddress,
     handleSaveShippingAddressOnly,
     submit,
-    isCouponDebouncing,
   };
 }

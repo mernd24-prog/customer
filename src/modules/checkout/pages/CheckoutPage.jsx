@@ -44,7 +44,6 @@ export default function CheckoutPage() {
     paymentOptions,
     addresses,
     addressLabels,
-    walletBalance,
     countries,
     states,
     cities,
@@ -73,9 +72,12 @@ export default function CheckoutPage() {
     deliverabilityBlockers,
     excludeBlockedItem,
     isBuyNowCheckout,
-    isCouponDebouncing,
-    watchedWalletAmount,
-    watchedCouponCode,
+    couponCodeInput,
+    couponError,
+    appliedCouponCode,
+    handleCouponCodeChange,
+    applyCoupon,
+    isCouponApplying,
     quoteShippingAddress,
   } = useCheckout();
 
@@ -312,14 +314,13 @@ export default function CheckoutPage() {
                   )}
 
                   <DiscountsSection
-                    register={register}
-                    errors={errors}
-                    walletBalance={walletBalance}
-                    setValue={setValue}
-                    watchedWalletAmount={watchedWalletAmount}
-                    watchedCouponCode={watchedCouponCode}
+                    couponCodeInput={couponCodeInput}
+                    couponError={couponError}
+                    appliedCouponCode={appliedCouponCode}
+                    onCouponCodeChange={handleCouponCodeChange}
+                    onApplyCoupon={applyCoupon}
+                    isCouponApplying={isCouponApplying}
                     quoteLoading={quoteLoading}
-                    isCouponDebouncing={isCouponDebouncing}
                   />
               </div>
 
@@ -334,7 +335,7 @@ export default function CheckoutPage() {
                   }
                   total={total}
                   quote={quoteData}
-                  quoteLoading={quoteLoading}
+                  quoteLoading={quoteLoading || isCouponApplying}
                   quoteError={quoteError}
                   loading={checkoutActionLoading}
                   paymentOptions={paymentOptions}
@@ -343,6 +344,7 @@ export default function CheckoutPage() {
                   getPaymentProviderLabel={getPaymentProviderLabel}
                   disabled={
                     Boolean(quoteError) ||
+                    isCouponApplying ||
                     deliverabilityBlockers.length > 0 ||
                     !isAddressAvailable ||
                     profileCompletionIssues.length > 0

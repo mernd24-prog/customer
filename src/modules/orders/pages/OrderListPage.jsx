@@ -112,7 +112,6 @@ export default function OrderListPage({ returnOnly = false }) {
   const isReturnOnly = Boolean(
     returnOnly || location.pathname === "/returns-refunds",
   );
-
   const {
     state,
     navigate,
