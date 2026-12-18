@@ -101,17 +101,20 @@ export default function HomeNewArrivals({ products = [], categories = [], loadin
           return (
             <article key={collection.key} className="min-w-0 overflow-hidden rounded-lg border border-[#CE9F2D]/60 bg-white">
               {isLoading ? (
-                <div className="flex min-h-[88px] flex-col justify-center gap-2 bg-[#1B1D60] px-3.5 py-3 motion-safe:animate-pulse" aria-hidden="true">
-                  <div className="h-4 w-10 rounded-full bg-white/20" />
-                  <div className="h-5 w-3/4 rounded bg-white/20" />
+                <div className="flex min-h-[88px] items-center justify-between gap-3 bg-[#1B1D60] px-3.5 py-3 motion-safe:animate-pulse" aria-hidden="true">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <div className="h-5 w-32 rounded bg-white/20" />
+                    <div className="h-4 w-10 shrink-0 rounded-full bg-white/20" />
+                  </div>
+                  <div className="h-4 w-12 shrink-0 rounded bg-white/20" />
                 </div>
               ) : (
-              <Link to={collection.href} className="flex min-h-[88px] items-center justify-between gap-3 bg-[#1B1D60] px-3.5 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#CE9F2D]">
-                <div className="min-w-0">
-                  <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-[#CE9F2D] px-2.5 py-1 text-[10px] font-medium leading-none"><span aria-hidden="true">✦</span>New</span>
-                  <h3 className="text-[13px] font-bold leading-5 sm:text-sm">{collection.title}</h3>
+              <Link to={collection.href} className="flex min-h-[88px] items-center justify-between gap-3 bg-[#1B1D60] px-3.5 py-3 text-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#CE9F2D]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <h3 className="min-w-0 truncate text-[13px] font-bold leading-5 text-white sm:text-sm">{collection.title}</h3>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#CE9F2D] px-2.5 py-1 text-[10px] font-medium leading-none text-white"><span aria-hidden="true">✦</span>New</span>
                 </div>
-                <span className="flex shrink-0 items-center gap-1 text-xs font-medium leading-4">See all <ArrowRight size={12} aria-hidden="true" /></span>
+                <span className="flex shrink-0 items-center gap-1 text-xs font-medium leading-4 text-white transition-colors hover:text-[#CE9F2D]">See all <ArrowRight size={12} aria-hidden="true" /></span>
               </Link>
               )}
               <div className="divide-y divide-[#EAD8B5]" aria-busy={isLoading}>
