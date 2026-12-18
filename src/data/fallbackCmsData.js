@@ -74,29 +74,28 @@ export const FALLBACK_HERO_SLIDES = [
   secondaryLink: "/categories",
 }));
 export const FALLBACK_PROMO_CARDS = [
-
   [
-    "diwali.webp",
-    "Diwali Special Collection",
-    "Celebrate the Festival of Lights with beautiful festive décor, traditional diyas, and special gifts for every occasion",
+    "gift1.jpg",
+    "Christmas Trees & Festive Décor",
+    "Bring home the magic of Christmas with a beautiful tree, glowing lights, and festive decorations.",
     "Explore now",
   ],
   [
-    "diwali3.webp",
-    "Diwali Festive Wear",
-    "Shine this Diwali with elegant ethnic outfits, vibrant colours, and timeless traditional styles.",
+    "pillow1.jpg",
+    "Christmas Cushion Covers",
+    "Give your home a cozy holiday refresh with cheerful cushions featuring Santa, snowflakes, and Christmas trees.",
     "Explore now",
   ],
   [
-    "diwali1.webp",
-    "Diwali Décor & Diyas",
-    "Brighten your home with decorative diyas, glowing lights, and beautiful festive decorations.",
+    "dummy4.jpg",
+    "Christmas Bells & Ornaments",
+    "Add a festive sparkle to your tree with golden bells, bright red bows, and classic Christmas decorations.",
     "Explore now",
   ],
   [
-    "diwali4.webp",
-    "Diwali Gifts & Hampers",
-    "Share the joy of Diwali with thoughtful gifts, festive hampers, and delightful treats for your loved ones.",
+    "girl.jpg",
+    "Santa Gifts & Decorations",
+    "Make the season merry with a jolly Santa decoration and thoughtful Christmas gifts for your loved ones.",
     "Explore now",
   ],
 ].map(([file, title, description, ctaLabel]) => ({
@@ -311,61 +310,60 @@ export const FALLBACK_FAQ_PAGE = {
     },
   ],
 };
-/* -------------------------------------------------------------------------- */ /* Become A Seller                                                            */ /* -------------------------------------------------------------------------- */ 
-const sellerStories =
+/* -------------------------------------------------------------------------- */ /* Become A Seller                                                            */ /* -------------------------------------------------------------------------- */
+const sellerStories = [
   [
-    [
-      "Sam Bhatia",
-      "The Bear House is a contemporary menswear brand offering premium shirts, T-shirts, trousers, and stylish everyday clothing. With a focus on modern designs, quality fabrics, and versatile fashion, the brand brings together comfort, sophistication, and effortless style for today's men.",
-      "SellerStory5.jpg",
-      "The Bear House",
-      "Recently achieved 3.2x growth",
-    ],
-    [
-      "Nisha Kapoor",
-      "The seller tools help us make better decisions every week.",
-      "SellerStory1.webp",
-      "Owner, Nivara Studio",
-      "18,000+ orders delivered",
-    ],
-    [
-      "Kabir Shah",
-      "Reliable payouts gave us the confidence to scale.",
-      "SellerStory2.webp",
-      "Director, K&S Essentials",
-      "200+ products listed",
-    ],
-    [
-      "Riya Malhotra",
-      "The marketplace helped our family-run brand find customers beyond our city.",
-      "SellerStory3.webp",
-      "Co-founder, Terra Crafts",
-      "42 cities reached",
-    ],
-    [
-      "Dev Arora",
-      "Sam Global made online selling feel approachable from day one.",
-      "SellerStory4.webp",
-      "Owner, Volt Avenue",
-      "4.8 average rating",
-    ],
-    [
-      "Meera Iyer",
-      "Simple tools and dependable support let us focus on our customers.",
-      "SellerStory5.webp",
-      "Founder, Studio Meera",
-      "2.5x monthly growth",
-    ],
-  ].map(([title, description, file, role, result]) => ({
-    title,
-    description,
-    image: image(
-      `/image/png/fallback/become-a-seller/${file}`,
-      `${title} - ${role}`,
-    ),
-    metadata: { role },
-    cta: { label: result },
-  }));
+    "Sam Bhatia",
+    "The Bear House is a contemporary menswear brand offering premium shirts, T-shirts, trousers, and stylish everyday clothing. With a focus on modern designs, quality fabrics, and versatile fashion, the brand brings together comfort, sophistication, and effortless style for today's men.",
+    "SellerStory5.jpg",
+    "The Bear House",
+    "Recently achieved 3.2x growth",
+  ],
+  [
+    "Nisha Kapoor",
+    "The seller tools help us make better decisions every week.",
+    "SellerStory1.webp",
+    "Owner, Nivara Studio",
+    "18,000+ orders delivered",
+  ],
+  [
+    "Kabir Shah",
+    "Reliable payouts gave us the confidence to scale.",
+    "SellerStory2.webp",
+    "Director, K&S Essentials",
+    "200+ products listed",
+  ],
+  [
+    "Riya Malhotra",
+    "The marketplace helped our family-run brand find customers beyond our city.",
+    "SellerStory3.webp",
+    "Co-founder, Terra Crafts",
+    "42 cities reached",
+  ],
+  [
+    "Dev Arora",
+    "Sam Global made online selling feel approachable from day one.",
+    "SellerStory4.webp",
+    "Owner, Volt Avenue",
+    "4.8 average rating",
+  ],
+  [
+    "Meera Iyer",
+    "Simple tools and dependable support let us focus on our customers.",
+    "SellerStory5.webp",
+    "Founder, Studio Meera",
+    "2.5x monthly growth",
+  ],
+].map(([title, description, file, role, result]) => ({
+  title,
+  description,
+  image: image(
+    `/image/png/fallback/become-a-seller/${file}`,
+    `${title} - ${role}`,
+  ),
+  metadata: { role },
+  cta: { label: result },
+}));
 export const FALLBACK_SELLER_PAGE = {
   title: "Grow Your Business\nWith Sam Global",
   excerpt:
@@ -418,82 +416,82 @@ export const FALLBACK_SELLER_PAGE = {
   ],
 };
 /* -------------------------------------------------------------------------- */ /* Seller Policy                                                              */ /* -------------------------------------------------------------------------- */ export const FALLBACK_SELLER_POLICY =
-{
-  title: "Seller Policy",
-  excerpt: "Seller Guidelines",
-  description:
-    "Our Seller Policy defines the standards and responsibilities that create a trusted experience for sellers and customers.",
-  image: image("/image/png/fallback/sellerPolicy.webp", "Seller Policy"),
-  cta: { label: "Become a Seller", url: "/become-a-seller" },
-  sections: [
-    [
-      "policy-highlights",
-      "Everything You Need To Sell Confidently",
-      "Our marketplace policies protect sellers and strengthen customer confidence.",
+  {
+    title: "Seller Policy",
+    excerpt: "Seller Guidelines",
+    description:
+      "Our Seller Policy defines the standards and responsibilities that create a trusted experience for sellers and customers.",
+    image: image("/image/png/fallback/sellerPolicy.webp", "Seller Policy"),
+    cta: { label: "Become a Seller", url: "/become-a-seller" },
+    sections: [
       [
+        "policy-highlights",
+        "Everything You Need To Sell Confidently",
+        "Our marketplace policies protect sellers and strengthen customer confidence.",
         [
-          "Genuine Products",
-          "Sell only authentic and legally sourced products.",
-        ],
-        [
-          "Accurate Listings",
-          "Provide correct titles, images, pricing and specifications.",
-        ],
-        ["Timely Shipping", "Dispatch orders within the promised timeline."],
-      ],
-    ],
-    [
-      "seller-responsibilities",
-      "Your Commitment Matters",
-      "Follow these responsibilities to provide a trusted shopping experience.",
-      [
-        [
-          "List Authentic Products",
-          "Upload only original products with complete details.",
-        ],
-        [
-          "Maintain Accurate Listings",
-          "Keep pricing, stock, and information updated.",
-        ],
-        [
-          "Process Orders Quickly",
-          "Accept, pack and dispatch every order on time.",
-        ],
-        [
-          "Support Customers",
-          "Respond professionally to customer queries and returns.",
+          [
+            "Genuine Products",
+            "Sell only authentic and legally sourced products.",
+          ],
+          [
+            "Accurate Listings",
+            "Provide correct titles, images, pricing and specifications.",
+          ],
+          ["Timely Shipping", "Dispatch orders within the promised timeline."],
         ],
       ],
-    ],
-    [
-      "account-compliance",
-      "Maintain a Healthy Seller Account",
-      "We monitor seller performance to ensure reliable service.",
       [
+        "seller-responsibilities",
+        "Your Commitment Matters",
+        "Follow these responsibilities to provide a trusted shopping experience.",
         [
-          "Good Standing",
-          "Maintain accurate listings, timely shipping, and quality service.",
-        ],
-        [
-          "Performance Review",
-          "Accounts are reviewed using fulfillment and satisfaction data.",
-        ],
-        [
-          "Policy Violations",
-          "Repeated violations can lead to account restrictions.",
+          [
+            "List Authentic Products",
+            "Upload only original products with complete details.",
+          ],
+          [
+            "Maintain Accurate Listings",
+            "Keep pricing, stock, and information updated.",
+          ],
+          [
+            "Process Orders Quickly",
+            "Accept, pack and dispatch every order on time.",
+          ],
+          [
+            "Support Customers",
+            "Respond professionally to customer queries and returns.",
+          ],
         ],
       ],
-    ],
-  ].map(([type, title, description, points]) => ({
-    type,
-    title,
-    description,
-    points: points.map(([pointTitle, pointDescription]) => ({
-      title: pointTitle,
-      description: pointDescription,
+      [
+        "account-compliance",
+        "Maintain a Healthy Seller Account",
+        "We monitor seller performance to ensure reliable service.",
+        [
+          [
+            "Good Standing",
+            "Maintain accurate listings, timely shipping, and quality service.",
+          ],
+          [
+            "Performance Review",
+            "Accounts are reviewed using fulfillment and satisfaction data.",
+          ],
+          [
+            "Policy Violations",
+            "Repeated violations can lead to account restrictions.",
+          ],
+        ],
+      ],
+    ].map(([type, title, description, points]) => ({
+      type,
+      title,
+      description,
+      points: points.map(([pointTitle, pointDescription]) => ({
+        title: pointTitle,
+        description: pointDescription,
+      })),
     })),
-  })),
-};
+  };
 /* -------------------------------------------------------------------------- */ /* About                                                                      */ /* -------------------------------------------------------------------------- */
 export const FALLBACK_ABOUT = {
   banner: {
@@ -525,7 +523,8 @@ export const FALLBACK_ABOUT = {
       },
       {
         title: "Consistency of Experience",
-        description: "Every touchpoint designed to deliver quality and reliability",
+        description:
+          "Every touchpoint designed to deliver quality and reliability",
         image: image("/image/png/fallback/icons/growth.png"),
       },
     ],
@@ -534,9 +533,11 @@ export const FALLBACK_ABOUT = {
     title: "Our Story",
     description:
       "Our journey is rooted in over 18 years of deep market experience—understanding how India shops, what drives decisions, and what creates lasting value. From building strong distribution networks to now creating a multi-category premium retail ecosystem, our evolution has been guided by one belief: \nGreat retail is built on execution, but remembered for experience.",
-    image: image("/image/png/fallback/become-a-seller/outStory.png", "Sam Global story"),
+    image: image(
+      "/image/png/fallback/become-a-seller/outStory.png",
+      "Sam Global story",
+    ),
   },
-
 
   brands: {
     title: "Experience Across Leading Brands",
@@ -544,7 +545,9 @@ export const FALLBACK_ABOUT = {
     points: ["Adidas", "Reebok", "Levi's", "Pepe Jeans", "Benetton"].map(
       (brand) => ({
         title: brand,
-        image: image(`/image/png/fallback/brands/${brand.toLowerCase().replace(/[^a-z]/g, "")}.png`),
+        image: image(
+          `/image/png/fallback/brands/${brand.toLowerCase().replace(/[^a-z]/g, "")}.png`,
+        ),
       }),
     ),
   },
@@ -562,12 +565,14 @@ export const FALLBACK_ABOUT = {
     points: [
       {
         title: "To our customers, we promise:",
-        description: "• Quality and curated selection \n• Seamless shopping experience \n• Trust and consistency",
+        description:
+          "• Quality and curated selection \n• Seamless shopping experience \n• Trust and consistency",
         image: image("/image/png/fallback/icons/dummy.png"),
       },
       {
         title: "To our partners, we offer:",
-        description: "• Scalable growth opportunities \n• Strong execution and performance \n• Structured and reliable retail expansion",
+        description:
+          "• Scalable growth opportunities \n• Strong execution and performance \n• Structured and reliable retail expansion",
         image: image("/image/png/fallback/icons/dummy1.png"),
       },
     ],
@@ -923,8 +928,7 @@ export const FALLBACK_POLICY_DATA = {
           },
           {
             title: "7. Updates to This Policy",
-            description:
-              "We may update this Cookie Policy from time to time.",
+            description: "We may update this Cookie Policy from time to time.",
             image: { url: "", alt: "", title: "", caption: "", type: "" },
             cta: { label: "", url: "", target: "_self" },
             sortOrder: 7,
@@ -964,7 +968,7 @@ export const FALLBACK_POLICY_DATA = {
           {
             title: "1. DEFINITIONS",
             description:
-              '“Platform” refers to the Sam Global website, mobile application, and related services\n“User” / “Customer” refers to any individual accessing or using the Platform\n“Seller” refers to third-party vendors offering products through the Platform (where applicable)\n“Services” refers to all functionalities provided through the Platform',
+              "“Platform” refers to the Sam Global website, mobile application, and related services\n“User” / “Customer” refers to any individual accessing or using the Platform\n“Seller” refers to third-party vendors offering products through the Platform (where applicable)\n“Services” refers to all functionalities provided through the Platform",
             image: {
               url: "",
               alt: "Definitions",
